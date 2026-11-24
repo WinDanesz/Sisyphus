@@ -1,12 +1,21 @@
 package com.windanesz.sisyphus.registry;
 
+import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
+import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.*;
 
@@ -123,6 +132,7 @@ public final class ModSounds {
     public static final SoundEvent ENTITY_WANDERING_TRADER_YES = sound("entity.wandering_trader.yes");
     public static final SoundEvent RECORD_PIGSTEP = sound("record.pigstep");
     public static final SoundEvent RECORD_OTHERSIDE = sound("record.otherside");
+    public static final SoundEvent RECORD_FLURRY = sound("record.flurry");
     public static final SoundEvent BLOCK_NETHER_WOOD_DOOR_OPEN = sound("block.nether_wood_door.open");
     public static final SoundEvent BLOCK_NETHER_WOOD_DOOR_CLOSE = sound("block.nether_wood_door.close");
     public static final SoundEvent BLOCK_NETHER_WOOD_TRAPDOOR_OPEN = sound("block.nether_wood_trapdoor.open");
@@ -176,6 +186,17 @@ public final class ModSounds {
 
         // Polished deepslate and the tiles play the deepslate and bricks recordings, set up in sounds.json as in vanilla
         blockSounds("deepslate", "deepslate_bricks", "polished_deepslate", "deepslate_tiles");
+
+        blockSounds("ice", "packed_ice", "frosted_ice");
+        sound("block.ice.ambient");
+        blockSounds("icicle", "ice_crystal", "brittle_ice");
+        sounds("block.icicle.land", "block.ice_crystal.ambient", "block.brittle_ice.crack");
+        sounds("event.mob_effect.freezing", "entity.player.hurt_freeze");
+        sounds("entity.ice_ball.throw", "entity.ice_ball.break");
+        mobSounds("frostbite", "ambient", "converted_to_zombie", "death", "hurt", "step", "throw");
+        blockSounds("powder_snow");
+        sounds("item.bucket.fill_powder_snow", "item.bucket.empty_powder_snow");
+        sounds("entity.zombie.converted_to_frostbite", "entity.husk.converted_to_zombie", "entity.skeleton.converted_to_stray");
     }
 
     private ModSounds() {
@@ -240,6 +261,35 @@ public final class ModSounds {
             return TYPES.get(wood + "_wood_hanging_sign");
         }
         return TYPES.get("hanging_sign");
+    }
+
+    public static void applyIceSounds() {
+        if (!Settings.gameplay.enableIceSounds) {
+            return;
+        }
+        setSoundType(Blocks.ICE, type("ice"));
+        setSoundType(Blocks.PACKED_ICE, type("packed_ice"));
+        setSoundType(Blocks.FROSTED_ICE, type("frosted_ice"));
+    }
+
+    private static void setSoundType(Block block, SoundType type) {
+        ReflectionHelper.setPrivateValue(Block.class, block, type, "blockSoundType", "field_149762_H");
+    }
+
+    // Lake ice creaks now and then where it covers water and the ice reaches 8 blocks out on every side
+    public static void playAmbientIce(World world, BlockPos pos, Random random) {
+        if (!Settings.gameplay.enableIceSounds || random.nextInt(10000) != 0 || world.getBlockState(pos.down()).getMaterial() != Material.WATER
+                || !world.isAirBlock(pos.up())) {
+            return;
+        }
+        for (EnumFacing facing : EnumFacing.Plane.HORIZONTAL) {
+            for (int distance = 1; distance <= 8; distance++) {
+                if (world.getBlockState(pos.offset(facing, distance)).getBlock() != Blocks.ICE) {
+                    return;
+                }
+            }
+        }
+        world.playSound(pos.getX(), pos.getY(), pos.getZ(), event("block.ice.ambient"), SoundCategory.AMBIENT, 1.0F, 1.0F, false);
     }
 
     public static Set<String> eventNames() {

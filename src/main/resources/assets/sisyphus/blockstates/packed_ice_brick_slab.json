@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "sisyphus:packed_ice_brick_half_slab"
+    },
+    "half=top": {
+      "model": "sisyphus:packed_ice_brick_upper_slab"
+    }
+  }
+}

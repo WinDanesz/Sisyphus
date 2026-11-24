@@ -7,6 +7,7 @@ import net.minecraft.util.JsonUtils;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.loot.*;
 import net.minecraft.world.storage.loot.conditions.LootCondition;
+import net.minecraft.world.storage.loot.conditions.RandomChance;
 import net.minecraft.world.storage.loot.functions.LootFunction;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -63,6 +64,21 @@ public final class ModLoot {
         entries.add(new LootEntryEmpty(40 - entries.size(), 0, new LootCondition[0], SisyphusBackport.MODID + "_nothing"));
         event.getTable().addPool(new LootPool(entries.toArray(new LootEntry[0]), new LootCondition[0], new RandomValueRange(1), new RandomValueRange(0),
                 SisyphusBackport.MODID + "_bastion_treasure"));
+    }
+
+    // As in the game: a pool of its own, 30% of the time
+    @SubscribeEvent
+    public static void onIglooLootLoad(LootTableLoadEvent event) {
+        if (!LootTableList.CHESTS_IGLOO_CHEST.equals(event.getName())) {
+            return;
+        }
+        Item disc = ModItems.getOrNull("music_disc_flurry");
+        if (disc == null) {
+            return;
+        }
+        LootEntry[] entries = {new LootEntryItem(disc, 1, 0, new LootFunction[0], new LootCondition[0], SisyphusBackport.MODID + "_flurry")};
+        event.getTable().addPool(new LootPool(entries, new LootCondition[]{new RandomChance(0.3F)}, new RandomValueRange(1), new RandomValueRange(0),
+                SisyphusBackport.MODID + "_flurry"));
     }
 
     @SubscribeEvent

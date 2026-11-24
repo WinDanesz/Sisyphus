@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "sisyphus:content_enabled",
+      "set": "calcite_blocks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "sisyphus:polished_calcite"
+    }
+  },
+  "result": {
+    "item": "sisyphus:polished_calcite_wall",
+    "count": 6
+  }
+}

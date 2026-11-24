@@ -69,7 +69,9 @@ public final class WanderingTraderTrades {
             new Trade(1, () -> new ItemStack(Blocks.RED_MUSHROOM, 3), 4),
             new Trade(1, () -> new ItemStack(Blocks.WATERLILY, 5), 2),
             new Trade(1, () -> new ItemStack(Blocks.SAND, 8, 0), 8),
-            new Trade(1, () -> new ItemStack(Blocks.SAND, 4, 1), 6)));
+            new Trade(1, () -> new ItemStack(Blocks.SAND, 4, 1), 6),
+            new Trade(1, () -> block("icicle", 2), 5),
+            new Trade(2, () -> block("ice_crystal", 1), 5)));
     private static final List<Trade> UNCOMMON = Collections.unmodifiableList(Arrays.asList(
             new Trade(1, () -> new ItemStack(Blocks.PACKED_ICE, 1), 6),
             new Trade(1, () -> new ItemStack(Items.GUNPOWDER, 4), 2),
@@ -81,6 +83,11 @@ public final class WanderingTraderTrades {
 
     private static ItemStack flower(String name, int count) {
         Block block = Settings.plants.enableFlowers ? ModBlocks.get(name) : null;
+        return block == null ? ItemStack.EMPTY : new ItemStack(block, count);
+    }
+
+    private static ItemStack block(String name, int count) {
+        Block block = ModBlocks.getOrNull(name);
         return block == null ? ItemStack.EMPTY : new ItemStack(block, count);
     }
 

@@ -52,19 +52,25 @@ public class MapGenLushCaverns extends MapGenBase {
     @Override
     public void generate(World world, int chunkX, int chunkZ, ChunkPrimer primer) {
         this.inner.generate(world, chunkX, chunkZ, primer);
-        if (Settings.allowsDimension(Settings.worldGeneration.lushCaves.dimensions, world) && Settings.worldGeneration.lushCaves.enabled && Settings.worldGeneration.lushCaves.enableBigCaves
-                && WorldGenLushCaves.ground() != null) {
-            this.carve(world.getSeed(), chunkX, chunkZ, primer);
+        Settings.LushCaves lush = Settings.worldGeneration.lushCaves;
+        boolean lushOn = Settings.allowsDimension(lush.dimensions, world) && lush.enabled && lush.enableBigCaves && WorldGenLushCaves.ground() != null;
+        boolean iceOn = WorldGenIceCaves.carvesBigCaves(world);
+        if (lushOn || iceOn) {
+            this.carve(world, chunkX, chunkZ, primer, lushOn, iceOn);
         }
     }
 
-    private void carve(long seed, int chunkX, int chunkZ, ChunkPrimer primer) {
+    // The ice caves get the same big caves, with their own settings
+    private void carve(World world, int chunkX, int chunkZ, ChunkPrimer primer, boolean lushOn, boolean iceOn) {
+        long seed = world.getSeed();
         int x0 = chunkX * 16;
         int z0 = chunkZ * 16;
         // The zones are big, so if none of the corners, the middles of the sides and the middle is in one, the chunk is not
         boolean inZone = false;
         for (int i = 0; i < 9 && !inZone; i++) {
-            inZone = WorldGenLushCaves.isLush(seed, x0 + Math.min(15, (i % 3) * 8), z0 + Math.min(15, (i / 3) * 8));
+            int x = x0 + Math.min(15, (i % 3) * 8);
+            int z = z0 + Math.min(15, (i / 3) * 8);
+            inZone = lushOn && WorldGenLushCaves.isLush(seed, x, z) || iceOn && WorldGenIceCaves.isIce(world, x, z);
         }
         if (!inZone) {
             return;
@@ -73,32 +79,58 @@ public class MapGenLushCaverns extends MapGenBase {
             this.shape = new CavernShape(seed);
             this.shapeSeed = seed;
         }
-        Settings.LushCaves settings = Settings.worldGeneration.lushCaves;
-        double base = CavernShape.baseBar(settings.bigCaveOpenness / 100.0D);
-        if (Double.isInfinite(base) && base > 0) {
-            return;
-        }
-        double threshold = WorldGenLushCaves.threshold();
-        int bottom = Math.max(1, settings.bigCaveMinHeight);
+        Settings.LushCaves lush = Settings.worldGeneration.lushCaves;
+        Settings.IceCaves ice = Settings.worldGeneration.iceCaves;
+        Zone lushZone = lushOn ? new Zone(lush.bigCaveOpenness, lush.bigCaveSize, lush.bigCaveMinHeight, lush.bigCaveMaxHeight, lush.bigCaveRoof,
+                WorldGenLushCaves.threshold()) : null;
+        // The halls of the lush caves, kept inside the height of the ice zone and clear of the lava below 11
+        Zone iceZone = iceOn ? new Zone(45.0D, 1.2D, Math.max(14, ice.minHeight + 6), ice.maxHeight - 2, WorldGenIceCaves.ROCK_ABOVE,
+                WorldGenIceCaves.threshold()) : null;
         IBlockState air = Blocks.AIR.getDefaultState();
         for (int lx = 0; lx < 16; lx++) {
             for (int lz = 0; lz < 16; lz++) {
                 int x = x0 + lx;
                 int z = z0 + lz;
-                double strength = WorldGenLushCaves.strength(seed, x, z);
-                if (strength < threshold) {
+                Zone zone = null;
+                double strength = lushZone != null ? WorldGenLushCaves.strength(seed, x, z) : 0.0D;
+                if (lushZone != null && strength >= lushZone.threshold) {
+                    zone = lushZone;
+                } else if (iceZone != null && WorldGenIceCaves.isIce(world, x, z)) {
+                    zone = iceZone;
+                    strength = WorldGenIceCaves.strength(seed, x, z);
+                }
+                if (zone == null || Double.isInfinite(zone.base) && zone.base > 0) {
                     continue;
                 }
-                double rise = (1.0D - Math.min(1.0D, (strength - threshold) / EDGE)) * EDGE_RISE;
-                int top = Math.min(Math.min(254, settings.bigCaveMaxHeight), groundTop(primer, lx, lz) - settings.bigCaveRoof);
-                for (int y = bottom; y <= top; y++) {
+                double rise = (1.0D - Math.min(1.0D, (strength - zone.threshold) / EDGE)) * EDGE_RISE;
+                int top = Math.min(Math.min(254, zone.maxHeight), groundTop(primer, lx, lz) - zone.roof);
+                for (int y = zone.minHeight; y <= top; y++) {
                     if (primer.getBlockState(lx, y, lz).getBlock() == Blocks.STONE
-                            && this.shape.density(x, y, z, settings.bigCaveSize) > CavernShape.bar(base, y, bottom, top) + rise
+                            && this.shape.density(x, y, z, zone.size) > CavernShape.bar(zone.base, y, zone.minHeight, top) + rise
                             && !nextToLiquid(primer, lx, y, lz)) {
                         primer.setBlockState(lx, y, lz, air);
                     }
                 }
             }
+        }
+    }
+
+    private static final class Zone {
+
+        final double base;
+        final double size;
+        final int minHeight;
+        final int maxHeight;
+        final int roof;
+        final double threshold;
+
+        Zone(double openness, double size, int minHeight, int maxHeight, int roof, double threshold) {
+            this.base = CavernShape.baseBar(openness / 100.0D);
+            this.size = size;
+            this.minHeight = Math.max(1, minHeight);
+            this.maxHeight = maxHeight;
+            this.roof = roof;
+            this.threshold = threshold;
         }
     }
 }

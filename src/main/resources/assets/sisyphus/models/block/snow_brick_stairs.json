@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "sisyphus:blocks/snow_bricks",
+    "top": "sisyphus:blocks/snow_bricks",
+    "side": "sisyphus:blocks/snow_bricks"
+  }
+}

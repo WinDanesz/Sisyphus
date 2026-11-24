@@ -59,7 +59,7 @@ public final class ModItems {
 
     // Bamboo is the exception: its item is an ItemBamboo of the same name, registered with the other items
     private static final Set<String> NO_BLOCK_ITEM = new HashSet<>(Arrays.asList("lit_deepslate_redstone_ore", "soul_fire", "sweet_berry_bush",
-            "bamboo", "bamboo_sapling", "cave_vines", "cave_vines_plant", "big_dripleaf_stem", "bubble_column"));
+            "bamboo", "bamboo_sapling", "cave_vines", "cave_vines_plant", "big_dripleaf_stem", "bubble_column", "powder_snow", "powder_snow_cauldron"));
 
     @Nullable
     private static Item.ToolMaterial netheriteTools;
@@ -152,6 +152,16 @@ public final class ModItems {
         }
         if (Settings.items.enableOtherside) {
             registerItem(registry, SisyphusBackport.MODID, OTHERSIDE, new ItemOtherside(), false);
+        }
+        if (Settings.items.enableMusicDiscFlurry) {
+            registerItem(registry, SisyphusBackport.MODID, "music_disc_flurry", new ItemRecord("flurry", ModSounds.RECORD_FLURRY) {
+            }, false);
+        }
+        if (Settings.items.enableIceBall) {
+            registerItem(registry, SisyphusBackport.MODID, "ice_ball", new ItemIceBall(), false);
+        }
+        if (Settings.buildingBlocks.enablePowderSnow) {
+            registerItem(registry, SisyphusBackport.MODID, "powder_snow_bucket", new ItemPowderSnowBucket(ModBlocks.get("powder_snow")), false);
         }
         registerNetheriteItems(registry);
         registerSmithingTemplates(registry);
@@ -392,6 +402,14 @@ public final class ModItems {
         // Follows the axolotl's option, not the dispensers' one
         if (Settings.mobs.enableAxolotls) {
             ItemAxolotlBucket.registerDispenserBehavior();
+        }
+        Item iceBall = getOrNull("ice_ball");
+        if (iceBall instanceof ItemIceBall) {
+            ((ItemIceBall) iceBall).registerDispenserBehavior();
+        }
+        Item powderSnowBucket = getOrNull("powder_snow_bucket");
+        if (powderSnowBucket instanceof ItemPowderSnowBucket) {
+            ((ItemPowderSnowBucket) powderSnowBucket).registerDispenserBehavior();
         }
         if (!Settings.gameplay.enableDispenserBehaviors) {
             return;

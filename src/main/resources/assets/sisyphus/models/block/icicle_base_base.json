@@ -1,0 +1,8 @@
+{
+    "parent": "sisyphus:block/template_icicle_base",
+    "textures": {
+        "cross": "sisyphus:blocks/icicle_base",
+        "side": "sisyphus:blocks/icicle_side",
+        "top": "sisyphus:blocks/icicle_top"
+    }
+}

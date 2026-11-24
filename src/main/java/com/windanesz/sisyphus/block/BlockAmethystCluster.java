@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.block;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.registry.ModSounds;
 import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
 import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
@@ -34,12 +35,16 @@ public class BlockAmethystCluster extends Block {
     private final int inset;
 
     public BlockAmethystCluster(String sound, int height, int inset, int light) {
-        super(Material.ROCK, MapColor.PURPLE);
+        this(Material.ROCK, MapColor.PURPLE, ModSounds.type(sound), height, inset, light);
+        this.setResistance(1.5F);
+    }
+
+    public BlockAmethystCluster(Material material, MapColor color, SoundType sound, int height, int inset, int light) {
+        super(material, color);
         this.height = height;
         this.inset = inset;
         this.setHardness(1.5F);
-        this.setResistance(1.5F);
-        this.setSoundType(ModSounds.type(sound));
+        this.setSoundType(sound);
         this.setLightLevel(light / 15.0F);
         this.setHarvestLevel("pickaxe", 0);
         this.setCreativeTab(CreativeTabs.DECORATIONS);

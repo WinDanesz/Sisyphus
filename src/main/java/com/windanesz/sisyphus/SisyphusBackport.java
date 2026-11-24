@@ -1,5 +1,6 @@
 package com.windanesz.sisyphus;
 
+import com.windanesz.sisyphus.capability.FreezeCapability;
 import com.windanesz.sisyphus.command.CommandRegistry;
 import com.windanesz.sisyphus.integration.ModdedDeepslateOres;
 import com.windanesz.sisyphus.integration.fletchery.SBFletcheryIntegration;
@@ -52,6 +53,7 @@ public class SisyphusBackport {
         SBOceanicExpanseIntegration.init();
         SBJEIIntegration.init();
         ModTileEntities.register();
+        FreezeCapability.register();
         MinecraftForge.TERRAIN_GEN_BUS.register(MapGenLushCaverns.class);
         WorldGenRuins.registerStructures();
         proxy.registerRenderers();
@@ -64,6 +66,9 @@ public class SisyphusBackport {
         GameRegistry.registerWorldGenerator(new WorldGenNetherFungi(), 6);
         GameRegistry.registerWorldGenerator(new WorldGenGeodes(), 7);
         GameRegistry.registerWorldGenerator(new WorldGenLushCaves(), 8);
+        // After the lush caves, which take the place of ice where they meet, and before the deepslate, which the stone left in the ice turns to
+        GameRegistry.registerWorldGenerator(new WorldGenIceCaves(), 9);
+        GameRegistry.registerWorldGenerator(new WorldGenPowderSnow(), 10);
         GameRegistry.registerWorldGenerator(new WorldGenAbandonedCamps(), Integer.MAX_VALUE - 1);
         // Runs last, so the ores of other mods are already there to be swapped
         GameRegistry.registerWorldGenerator(new WorldGenDeepslate(), Integer.MAX_VALUE);
@@ -76,6 +81,7 @@ public class SisyphusBackport {
         ModRecipes.registerSmelting();
         ModBlocks.registerFlammability();
         ModPotions.registerBrewing();
+        ModSounds.applyIceSounds();
     }
 
     @Mod.EventHandler

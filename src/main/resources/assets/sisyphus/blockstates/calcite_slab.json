@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "sisyphus:calcite_half_slab"
+    },
+    "half=top": {
+      "model": "sisyphus:calcite_upper_slab"
+    }
+  }
+}

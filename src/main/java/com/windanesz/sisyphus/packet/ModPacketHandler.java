@@ -20,6 +20,8 @@ public final class ModPacketHandler {
         net = NetworkRegistry.INSTANCE.newSimpleChannel(SisyphusBackport.MODID.toUpperCase());
         registerMessage(PacketServerSettings.class, PacketServerSettings.Message.class);
         registerMessage(PacketHangingSignEditor.class, PacketHangingSignEditor.Message.class);
+        registerMessage(PacketFreezeSync.class, PacketFreezeSync.Message.class);
+        registerMessage(PacketIceCaveFog.class, PacketIceCaveFog.Message.class);
     }
 
     private static <REQ extends IMessage, REPLY extends IMessage> void registerMessage(Class<? extends IMessageHandler<REQ, REPLY>> packet, Class<REQ> message) {

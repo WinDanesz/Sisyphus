@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "sisyphus:blocks/packed_ice_bricks"
+  }
+}

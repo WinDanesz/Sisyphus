@@ -5,7 +5,9 @@ import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.entity.item.EntityBambooChestRaft;
 import com.windanesz.sisyphus.entity.item.EntityBambooRaft;
+import com.windanesz.sisyphus.entity.item.EntityFallingIcicle;
 import com.windanesz.sisyphus.entity.living.*;
+import com.windanesz.sisyphus.entity.projectile.EntityIceBall;
 import com.windanesz.sisyphus.entity.projectile.EntityPiercingArrow;
 import com.windanesz.sisyphus.entity.projectile.EntityThrowingDisc;
 import com.windanesz.sisyphus.worldgen.BiomeBambooJungle;
@@ -25,6 +27,7 @@ import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.init.Blocks;
 import net.minecraft.tileentity.TileEntitySkull;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.init.Biomes;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.util.EnumHelper;
@@ -96,6 +99,9 @@ public final class ModEntities {
         if (Settings.mobs.enableStriders) {
             registry.register(mob(EntityStrider.class, "strider").egg(10236982, 5065037).build());
         }
+        if (Settings.mobs.enableFrostbite) {
+            registry.register(mob(EntityFrostbite.class, "frostbite").egg(0xC3E3F0, 0x5B8FA8).build());
+        }
         if (Settings.mobs.enableHoglins) {
             registry.register(mob(EntityHoglin.class, "hoglin").egg(13004373, 6251620).build());
             registry.register(mob(EntityZoglin.class, "zoglin").egg(13004373, 44975).build());
@@ -103,8 +109,15 @@ public final class ModEntities {
         if (Settings.items.crossbow.enabled) {
             registry.register(projectile(EntityPiercingArrow.class, "piercing_arrow").build());
         }
+        if (Settings.items.enableIceBall) {
+            registry.register(entry(EntityIceBall.class, "ice_ball").tracker(64, 10, true).build());
+        }
         if (Settings.items.throwingDiscs.enabled) {
             registry.register(projectile(EntityThrowingDisc.class, "throwing_disc").build());
+        }
+        if (Settings.buildingBlocks.enableIcicles) {
+            // Tracked as the falling blocks of the game are
+            registry.register(entry(EntityFallingIcicle.class, "falling_icicle").tracker(160, 20, true).build());
         }
         if (Settings.isContentEnabled("bamboo_wood")) {
             // Tracked as the boats of the game are
@@ -167,6 +180,12 @@ public final class ModEntities {
                     EntityRegistry.addSpawn(EntityPanda.class, 1, 1, 2, EnumCreatureType.CREATURE, biome);
                 }
             }
+            if (Settings.mobs.enableFrostbite) {
+                int weight = frostbiteWeight(biome);
+                if (weight > 0) {
+                    EntityRegistry.addSpawn(EntityFrostbite.class, weight, 4, 4, EnumCreatureType.MONSTER, biome);
+                }
+            }
             if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.NETHER)) {
                 if (Settings.mobs.enablePiglins) {
                     EntityRegistry.addSpawn(EntityPiglin.class, 15, 2, 4, EnumCreatureType.MONSTER, biome);
@@ -179,6 +198,18 @@ public final class ModEntities {
                 }
             }
         }
+    }
+
+    // The snowy biomes of 1.12 that match the ones Deep Freeze gives frostbites to
+    private static int frostbiteWeight(Biome biome) {
+        int weight = Settings.mobs.frostbiteSnowyWeight;
+        if (biome == Biomes.MUTATED_ICE_FLATS || biome == Biomes.FROZEN_OCEAN || biome == Biomes.FROZEN_RIVER) {
+            return weight;
+        }
+        if (biome == Biomes.ICE_PLAINS || biome == Biomes.ICE_MOUNTAINS) {
+            return weight * 2 / 5;
+        }
+        return 0;
     }
 
     private static void registerFishSpawns() {

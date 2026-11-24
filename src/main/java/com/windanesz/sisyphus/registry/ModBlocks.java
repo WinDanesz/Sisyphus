@@ -11,12 +11,20 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.registries.IForgeRegistry;
 
 import javax.annotation.Nonnull;
@@ -24,6 +32,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 @GameRegistry.ObjectHolder(SisyphusBackport.MODID)
 @Mod.EventBusSubscriber
@@ -635,9 +644,11 @@ public final class ModBlocks {
             registerBlock(registry, "large_amethyst_bud", new BlockAmethystCluster("large_amethyst_bud", 5, 3, 4));
             registerBlock(registry, "amethyst_cluster", new BlockAmethystCluster("amethyst_cluster", 7, 3, 5));
             registerBlock(registry, "tinted_glass", new BlockTintedGlass());
-            registerBlock(registry, "calcite", rock(MapColor.QUARTZ, ModSounds.type("calcite"), 0.75F, 0.75F));
             registerBlock(registry, "smooth_basalt", rock(MapColor.BLACK, ModSounds.type("basalt"), 1.25F, 4.2F));
         }
+        registerCalciteBlocks(registry);
+        registerIceAndSnowBricks(registry);
+        registerIceCaveBlocks(registry);
         if (Settings.plants.enableLushPlants) {
             registerBlock(registry, "rooted_dirt", new BlockRootedDirt());
             registerBlock(registry, "hanging_roots", new BlockHangingPlant("hanging_roots", true));
@@ -656,6 +667,95 @@ public final class ModBlocks {
             registerBlock(registry, "big_dripleaf", new BlockBigDripleaf());
             registerBlock(registry, "big_dripleaf_stem", new BlockBigDripleafStem());
             registerBlock(registry, "small_dripleaf", new BlockSmallDripleaf());
+        }
+    }
+
+    private static void registerCalciteBlocks(IForgeRegistry<Block> registry) {
+        if (!Settings.isContentEnabled("calcite")) {
+            return;
+        }
+        SoundType sound = ModSounds.type("calcite");
+        Block calcite = rock(MapColor.QUARTZ, sound, 0.75F, 0.75F);
+        registerBlock(registry, "calcite", calcite);
+        if (!Settings.buildingBlocks.enableCalciteBlocks) {
+            return;
+        }
+        Block pillar = new BlockAxis(Material.ROCK, MapColor.QUARTZ, sound, 0.75F, 0.75F);
+        pillar.setHarvestLevel("pickaxe", 0);
+        registerBlock(registry, "calcite_pillar", pillar);
+        registerBlockSet(registry, "calcite", calcite, sound, 0.75F, 0.75F);
+        Block polished = rock(MapColor.QUARTZ, sound, 0.75F, 0.75F);
+        registerBlock(registry, "polished_calcite", polished);
+        registerBlockSet(registry, "polished_calcite", polished, sound, 0.75F, 0.75F);
+        Block bricks = rock(MapColor.QUARTZ, sound, 0.75F, 0.75F);
+        registerBlock(registry, "polished_calcite_bricks", bricks);
+        registerBlockSet(registry, "polished_calcite_brick", bricks, sound, 0.75F, 0.75F);
+    }
+
+    // Stairs, slab and wall of a block that is registered already
+    private static void registerBlockSet(IForgeRegistry<Block> registry, String prefix, Block base, SoundType sound, float hardness, float resistance) {
+        registerBlockSet(registry, prefix, base, sound, hardness, resistance, Material.ROCK, "pickaxe");
+    }
+
+    private static void registerBlockSet(IForgeRegistry<Block> registry, String prefix, Block base, SoundType sound, float hardness, float resistance,
+                                         Material material, String tool) {
+        Block stairs = new BlockDeepslateTileStairs(base.getDefaultState(), sound);
+        Block slab = new BlockSlabBase(material, sound).setHardness(hardness).setResistance(resistance).setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
+        Block doubleSlab = new BlockDoubleSlabBase(material, slab, sound).setHardness(hardness).setResistance(resistance);
+        Block wall = new BlockDeepslateWall(base.getDefaultState(), sound);
+        for (Block block : new Block[]{stairs, slab, doubleSlab, wall}) {
+            block.setHarvestLevel(tool, 0);
+        }
+        registerBlock(registry, prefix + "_stairs", stairs);
+        registerBlock(registry, prefix + "_slab", slab);
+        registerBlock(registry, prefix + "_double_slab", doubleSlab);
+        registerBlock(registry, prefix + "_wall", wall);
+    }
+
+    private static void registerIceAndSnowBricks(IForgeRegistry<Block> registry) {
+        if (Settings.buildingBlocks.enablePackedIceBricks) {
+            SoundType sound = Settings.gameplay.enableIceSounds ? ModSounds.type("packed_ice") : SoundType.GLASS;
+            Block bricks = rock(MapColor.ICE, sound, 0.5F, 0.83F);
+            registerBlock(registry, "packed_ice_bricks", bricks);
+            registerBlockSet(registry, "packed_ice_brick", bricks, sound, 0.5F, 0.83F);
+            registerBlock(registry, "chiseled_packed_ice", rock(MapColor.ICE, sound, 0.5F, 0.83F));
+        }
+        if (Settings.buildingBlocks.enableSnowBricks) {
+            Block bricks = new BlockSimple(Material.CRAFTED_SNOW, MapColor.SNOW, SoundType.SNOW, 0.6F, 1.0F);
+            bricks.setHarvestLevel("shovel", 0);
+            registerBlock(registry, "snow_bricks", bricks);
+            registerBlockSet(registry, "snow_brick", bricks, SoundType.SNOW, 0.6F, 1.0F, Material.CRAFTED_SNOW, "shovel");
+        }
+    }
+
+    private static void registerIceCaveBlocks(IForgeRegistry<Block> registry) {
+        if (Settings.buildingBlocks.enableIcicles) {
+            registerBlock(registry, "icicle", new BlockIcicle());
+        }
+        if (Settings.buildingBlocks.enableIceCrystals) {
+            Block crystal = new BlockAmethystCluster(Material.GLASS, MapColor.ICE, ModSounds.type("ice_crystal"), 7, 3, 4) {
+                @Override
+                public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+                    drops.add(new ItemStack(this));
+                }
+
+                @Override
+                @SideOnly(Side.CLIENT)
+                public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random random) {
+                    if (random.nextInt(250) == 0 && world.getBlockState(pos.down()).getBlock() == Blocks.PACKED_ICE) {
+                        world.playSound(pos.getX(), pos.getY(), pos.getZ(), ModSounds.event("block.ice_crystal.ambient"), SoundCategory.AMBIENT, 1.0F, 1.0F,
+                                false);
+                    }
+                }
+            };
+            registerBlock(registry, "ice_crystal", crystal.setResistance(2.5F));
+        }
+        if (Settings.buildingBlocks.enableBrittleIce) {
+            registerBlock(registry, "brittle_ice", new BlockBrittleIce(ModSounds.type("brittle_ice")));
+        }
+        if (Settings.buildingBlocks.enablePowderSnow) {
+            registerBlock(registry, "powder_snow", new BlockPowderSnow());
+            registerBlock(registry, "powder_snow_cauldron", new BlockPowderSnowCauldron());
         }
     }
 

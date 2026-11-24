@@ -2,17 +2,22 @@ package com.windanesz.sisyphus.client;
 
 import com.windanesz.sisyphus.CommonProxy;
 import com.windanesz.sisyphus.Settings;
+import com.windanesz.sisyphus.capability.FreezeCapability;
 import com.windanesz.sisyphus.client.gui.GuiEditHangingSign;
 import com.windanesz.sisyphus.client.particle.ParticleCherryPetal;
 import com.windanesz.sisyphus.client.render.*;
 import com.windanesz.sisyphus.client.render.entity.*;
 import com.windanesz.sisyphus.entity.item.EntityBambooChestRaft;
 import com.windanesz.sisyphus.entity.item.EntityBambooRaft;
+import com.windanesz.sisyphus.entity.item.EntityFallingIcicle;
 import com.windanesz.sisyphus.entity.living.*;
+import com.windanesz.sisyphus.entity.projectile.EntityIceBall;
 import com.windanesz.sisyphus.entity.projectile.EntityPiercingArrow;
 import com.windanesz.sisyphus.entity.projectile.EntityThrowingDisc;
 import com.windanesz.sisyphus.item.ItemLeatherHorseArmor;
+import com.windanesz.sisyphus.packet.PacketFreezeSync;
 import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
+import com.windanesz.sisyphus.packet.PacketIceCaveFog;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
 import com.windanesz.sisyphus.packet.ServerSettings;
 import com.windanesz.sisyphus.registry.ModBlocks;
@@ -21,6 +26,8 @@ import com.windanesz.sisyphus.registry.ModItems;
 import com.windanesz.sisyphus.tileentity.*;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.RenderFallingBlock;
+import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.entity.RenderTippedArrow;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.EnumEnchantmentType;
@@ -80,6 +87,22 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void handleFreezeSyncPacket(PacketFreezeSync.Message message) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            FreezeCapability freeze = mc.world == null ? null : FreezeCapability.get(mc.world.getEntityByID(message.entityId));
+            if (freeze != null) {
+                freeze.setFromServer(message.ticksFrozen, message.hasEffect, message.converting);
+            }
+        });
+    }
+
+    @Override
+    public void handleIceCaveFogPacket(PacketIceCaveFog.Message message) {
+        Minecraft.getMinecraft().addScheduledTask(() -> IceCaveFog.setInside(message.inside));
+    }
+
+    @Override
     public void handleHangingSignEditorPacket(PacketHangingSignEditor.Message message) {
         Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(() -> {
@@ -121,6 +144,9 @@ public class ClientProxy extends CommonProxy {
             ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBrushable.class, new RenderBrushable());
             ClientRegistry.bindTileEntitySpecialRenderer(TileEntityDecoratedPot.class, new RenderDecoratedPot());
         }
+        if (Settings.buildingBlocks.enableIcicles) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityFallingIcicle.class, RenderFallingBlock::new);
+        }
         if (Settings.isContentEnabled("bamboo_wood")) {
             RenderingRegistry.registerEntityRenderingHandler(EntityBambooRaft.class, manager -> new RenderBambooRaft(manager, false));
             RenderingRegistry.registerEntityRenderingHandler(EntityBambooChestRaft.class, manager -> new RenderBambooRaft(manager, true));
@@ -155,12 +181,19 @@ public class ClientProxy extends CommonProxy {
         if (Settings.mobs.enableStriders) {
             RenderingRegistry.registerEntityRenderingHandler(EntityStrider.class, RenderStrider::new);
         }
+        if (Settings.mobs.enableFrostbite) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityFrostbite.class, RenderFrostbite::new);
+        }
         if (Settings.mobs.enableHoglins) {
             RenderingRegistry.registerEntityRenderingHandler(EntityHoglin.class, RenderHoglin<EntityHoglin>::new);
             RenderingRegistry.registerEntityRenderingHandler(EntityZoglin.class, RenderHoglin<EntityZoglin>::new);
         }
         if (Settings.items.crossbow.enabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityPiercingArrow.class, RenderTippedArrow::new);
+        }
+        if (Settings.items.enableIceBall) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityIceBall.class,
+                    manager -> new RenderSnowball<>(manager, ModItems.get("ice_ball"), Minecraft.getMinecraft().getRenderItem()));
         }
         if (Settings.items.throwingDiscs.enabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityThrowingDisc.class,

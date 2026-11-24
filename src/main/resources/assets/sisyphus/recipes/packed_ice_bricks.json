@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "sisyphus:content_enabled",
+      "set": "packed_ice_bricks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:packed_ice"
+    }
+  },
+  "result": {
+    "item": "sisyphus:packed_ice_bricks",
+    "count": 4
+  }
+}

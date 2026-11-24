@@ -112,6 +112,23 @@ public final class StonecutterRecipes {
         // Mud bricks
         add(mine("mud_bricks", 1), mine("mud_brick_slab", 2), mine("mud_brick_stairs", 1), mine("mud_brick_wall", 1));
 
+        // Calcite
+        add(mine("calcite", 1), mine("calcite_pillar", 1), mine("calcite_slab", 2), mine("calcite_stairs", 1), mine("calcite_wall", 1),
+                mine("polished_calcite", 1), mine("polished_calcite_slab", 2), mine("polished_calcite_stairs", 1), mine("polished_calcite_wall", 1),
+                mine("polished_calcite_bricks", 1), mine("polished_calcite_brick_slab", 2), mine("polished_calcite_brick_stairs", 1),
+                mine("polished_calcite_brick_wall", 1));
+        add(mine("polished_calcite", 1), mine("polished_calcite_slab", 2), mine("polished_calcite_stairs", 1), mine("polished_calcite_wall", 1),
+                mine("polished_calcite_bricks", 1), mine("polished_calcite_brick_slab", 2), mine("polished_calcite_brick_stairs", 1),
+                mine("polished_calcite_brick_wall", 1));
+        add(mine("polished_calcite_bricks", 1), mine("polished_calcite_brick_slab", 2), mine("polished_calcite_brick_stairs", 1),
+                mine("polished_calcite_brick_wall", 1));
+
+        // Packed ice
+        add(of(Blocks.PACKED_ICE, 0, 1), mine("packed_ice_bricks", 1), mine("packed_ice_brick_slab", 2), mine("packed_ice_brick_stairs", 1),
+                mine("packed_ice_brick_wall", 1), mine("chiseled_packed_ice", 1));
+        add(mine("packed_ice_bricks", 1), mine("packed_ice_brick_slab", 2), mine("packed_ice_brick_stairs", 1), mine("packed_ice_brick_wall", 1),
+                mine("chiseled_packed_ice", 1));
+
         // Prismarine
         add(of(Blocks.PRISMARINE, 0, 1), mine("prismarine_slab", 2), mine("prismarine_stairs", 1), mine("prismarine_wall", 1), of(Blocks.PRISMARINE, 1, 1));
         add(of(Blocks.PRISMARINE, 1, 1), mine("prismarine_brick_slab", 2), mine("prismarine_brick_stairs", 1));

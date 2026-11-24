@@ -1,0 +1,6 @@
+{
+    "parent": "sisyphus:block/template_icicle",
+    "textures": {
+        "cross": "sisyphus:blocks/icicle_tip_merge"
+    }
+}

@@ -241,6 +241,40 @@ public class Settings {
                 return buildingBlocks.enableCandles;
             case "amethyst":
                 return buildingBlocks.enableAmethyst;
+            case "calcite":
+                return buildingBlocks.enableAmethyst || buildingBlocks.enableCalciteBlocks;
+            case "calcite_blocks":
+                return buildingBlocks.enableCalciteBlocks;
+            case "packed_ice_bricks":
+                return buildingBlocks.enablePackedIceBricks;
+            case "snow_bricks":
+                return buildingBlocks.enableSnowBricks;
+            case "ice_sounds":
+                return gameplay.enableIceSounds;
+            case "icicles":
+                return buildingBlocks.enableIcicles;
+            case "ice_crystals":
+                return buildingBlocks.enableIceCrystals;
+            case "brittle_ice":
+                return buildingBlocks.enableBrittleIce;
+            case "freezing":
+                return items.enableFreezing;
+            case "ice_ball":
+                return items.enableIceBall;
+            case "freezing_potions":
+                return items.enableFreezing && items.enableIceBall;
+            case "frostbite":
+                return mobs.enableFrostbite;
+            case "ice_caves":
+                return worldGeneration.iceCaves.enabled;
+            case "jukebox_playlists":
+                return gameplay.enableJukeboxPlaylists;
+            case "music_disc_flurry":
+                return items.enableMusicDiscFlurry;
+            case "powder_snow":
+                return buildingBlocks.enablePowderSnow;
+            case "powder_snow_generation":
+                return buildingBlocks.enablePowderSnow && worldGeneration.enablePowderSnow;
             case "lush_plants":
                 return plants.enableLushPlants;
             case "cave_vines":
@@ -421,11 +455,53 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:building_blocks.enable_candles")
         public boolean enableCandles = true;
 
-        @Config.Comment("Master toggle for amethyst: the block, budding amethyst, the buds and clusters that grow on it, the shard, tinted glass, calcite and smooth basalt. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Master toggle for amethyst: the block, budding amethyst, the buds and clusters that grow on it, the shard, tinted glass, calcite (also there with the Calcite Block Set) and smooth basalt. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
         @Config.Name("Amethyst")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_amethyst")
         public boolean enableAmethyst = true;
+
+        @Config.Comment("Master toggle for the calcite blocks of Deep Freeze: calcite stairs, slab, wall and pillar, polished calcite and polished calcite bricks with their stairs, slabs and walls. It also turns calcite itself on when Amethyst is off. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Name("Calcite Block Set")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_calcite_blocks")
+        public boolean enableCalciteBlocks = true;
+
+        @Config.Comment("Master toggle for packed ice bricks of Deep Freeze, with their stairs, slab and wall, and chiseled packed ice. Unlike packed ice they are not slippery and need a pickaxe. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Name("Packed Ice Bricks")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_packed_ice_bricks")
+        public boolean enablePackedIceBricks = true;
+
+        @Config.Comment("Master toggle for snow bricks of Deep Freeze, with their stairs, slab and wall. They need a shovel. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Name("Snow Bricks")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_snow_bricks")
+        public boolean enableSnowBricks = true;
+
+        @Config.Comment("Master toggle for icicles of Deep Freeze: they hang from the roof of ice caves, grow under packed ice in the dark, melt and fall near light, and hurt what they fall on or what lands on their tip. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Name("Icicles")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_icicles")
+        public boolean enableIcicles = true;
+
+        @Config.Comment("Master toggle for ice crystals of Deep Freeze: small crystals of the ice caves that give a little light and chime on packed ice. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Name("Ice Crystals")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_ice_crystals")
+        public boolean enableIceCrystals = true;
+
+        @Config.Comment("Master toggle for brittle ice of Deep Freeze: ice of the crevasses in ice caves that cracks and breaks under mobs and players. Frostbites and strays do not break it. It needs Silk Touch to be picked up. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Name("Brittle Ice")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_brittle_ice")
+        public boolean enableBrittleIce = true;
+
+        @Config.Comment("Master toggle for powder snow of 1.17, its bucket and cauldron: you sink into it, move slowly and freeze, unless you wear leather armor; leather boots walk on it and climb through it, and it breaks any fall. Zombies, husks and skeletons left in it turn into frostbites, zombies and strays. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Name("Powder Snow")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:building_blocks.enable_powder_snow")
+        public boolean enablePowderSnow = true;
 
         @Config.Comment("Master toggle for mud, packed mud and mud bricks of 1.19, with the stairs, slab and wall of mud bricks, and making mud with a water bottle on dirt. The trail ruins are built of mud bricks, and are built of bricks when it is off. Requires a game restart. Default: true")
         @Config.Name("Mud")
@@ -744,6 +820,24 @@ public class Settings {
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_otherside")
         public boolean enableOtherside = true;
+
+        @Config.Comment("Master toggle for the Freezing effect of Deep Freeze: it fills a freeze meter over seven seconds, which slows down and then hurts every two seconds, frosts the screen and shows frozen hearts. Leather armor and fire keep it off, and undead, polar bears and snow golems cannot get it. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Name("Freezing")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:items.enable_freezing")
+        public boolean enableFreezing = true;
+
+        @Config.Comment("Master toggle for ice balls of Deep Freeze: they are thrown like snowballs without a cooldown and hurt more the faster they fly. Frostbites drop and throw them. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Name("Ice Balls")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:items.enable_ice_ball")
+        public boolean enableIceBall = true;
+
+        @Config.Comment("Master toggle for the music disc Flurry, by Hyper Potions, of Deep Freeze. It is found in the chests of igloo basements. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Name("Music Disc Flurry")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:items.enable_music_disc_flurry")
+        public boolean enableMusicDiscFlurry = true;
     }
 
     public static class Crossbow {
@@ -949,6 +1043,19 @@ public class Settings {
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_striders")
         public boolean enableStriders = true;
+
+        @Config.Comment("Master toggle for the frostbite of Deep Freeze: a zombie of the ice caves and snowy biomes whose hits freeze, a quarter of which throw ice balls from afar, and which turns back into a zombie when it drowns. When disabled, it is not registered and does not spawn. Requires a game restart. Default: true")
+        @Config.Name("Frostbites")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:mobs.enable_frostbite")
+        public boolean enableFrostbite = true;
+
+        @Config.Comment("How often frostbites spawn in ice spikes, frozen oceans and frozen rivers, next to the 100 of a zombie. They spawn at two fifths of it in ice plains and ice mountains. Requires a game restart. Default: 25")
+        @Config.Name("Frostbite Spawn Weight in Snowy Biomes")
+        @Config.RequiresMcRestart
+        @Config.RangeInt(min = 0, max = 200)
+        @Config.LangKey("settings.sisyphus:mobs.frostbite_snowy_weight")
+        public int frostbiteSnowyWeight = 25;
     }
 
     public static class WorldGeneration {
@@ -962,6 +1069,17 @@ public class Settings {
         @Config.Name("Suspicious Sand in Deserts")
         @Config.LangKey("settings.sisyphus:world_generation.enable_desert_archaeology")
         public boolean enableDesertArchaeology = true;
+
+        @Config.Comment("Generate strips of powder snow on the snowy hills and mountains, as on the snowy slopes and groves of 1.18, one to three blocks deep. Only in new chunks, and only with Powder Snow on. Default: true")
+        @Config.Name("Powder Snow")
+        @Config.LangKey("settings.sisyphus:world_generation.enable_powder_snow")
+        public boolean enablePowderSnow = true;
+
+        @Config.Comment("How much of the ground of the snowy hills and mountains is powder snow, in percent. Default: 10.4")
+        @Config.Name("Powder Snow Coverage")
+        @Config.RangeDouble(min = 0.0D, max = 100.0D)
+        @Config.LangKey("settings.sisyphus:world_generation.powder_snow_coverage")
+        public double powderSnowCoverage = 10.4D;
 
         @Config.Comment("The biomes added to the Overworld and how often they are picked. Only in new chunks.")
         @Config.Name("Biomes")
@@ -997,6 +1115,11 @@ public class Settings {
         @Config.Name("Lush Caves")
         @Config.LangKey("settings.sisyphus:lush_caves")
         public LushCaves lushCaves = new LushCaves();
+
+        @Config.Comment("Whether the ice caves of Deep Freeze are made, and how: under which biomes, how much of them, their size and height, their big caves, how thickly they are decorated and what spawns in them. All of it is for new chunks, and none of it needs a restart.")
+        @Config.Name("Ice Caves")
+        @Config.LangKey("settings.sisyphus:ice_caves")
+        public IceCaves iceCaves = new IceCaves();
 
         @Config.Comment("The bamboo, sweet berry bushes and flowers that grow in the wild in the biomes of the game. Each also needs its plant to be turned on. For new chunks, and none of it needs a restart.")
         @Config.Name("Wild Plants")
@@ -1327,6 +1450,81 @@ public class Settings {
         public int[] dimensions = new int[]{-1};
     }
 
+    public static class IceCaves {
+
+        @Config.Comment("Generate ice caves in new chunks: zones about a hundred blocks across under the biomes listed below, where the rock turns to packed ice and calcite, with big caves, icicles, ice crystals, snow and crevasses of brittle ice. Frostbites and strays spawn in them. Each part is only there when its content is turned on. Default: true")
+        @Config.Name("Enabled")
+        @Config.LangKey("settings.sisyphus:ice_caves.enabled")
+        public boolean enabled = true;
+
+        @Config.Comment("The biomes ice caves are made under: a biome type in capitals, such as SNOWY, MOUNTAIN or OCEAN, or a biome by its name, such as minecraft:ice_flats, or every biome of a mod, such as somemod:*. Default: SNOWY")
+        @Config.Name("Biomes")
+        @Config.LangKey("settings.sisyphus:ice_caves.biomes")
+        public String[] biomes = {"SNOWY"};
+
+        @Config.Comment("Biomes ice caves are never made under, in the same form as Biomes. They win over Biomes.")
+        @Config.Name("Excluded Biomes")
+        @Config.LangKey("settings.sisyphus:ice_caves.excluded_biomes")
+        public String[] excludedBiomes = new String[0];
+
+        @Config.Comment("The dimensions, by number, that ice caves are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. Default: 0")
+        @Config.Name("Dimensions")
+        @Config.LangKey("settings.sisyphus:ice_caves.dimensions")
+        public int[] dimensions = new int[]{0};
+
+        @Config.Comment("How much of the ground of those biomes has ice caves under it, in percent. Default: 15.0")
+        @Config.Name("Zone Coverage")
+        @Config.RangeDouble(min = 0.0D, max = 100.0D)
+        @Config.LangKey("settings.sisyphus:ice_caves.zone_coverage")
+        public double zoneCoverage = 15.0D;
+
+        @Config.Comment("How big the ice zones are: 1 is about a hundred blocks across, 2 twice as wide. They cover as much ground as before, so bigger zones are fewer. Default: 1.0")
+        @Config.Name("Zone Size")
+        @Config.RangeDouble(min = 0.25D, max = 4.0D)
+        @Config.LangKey("settings.sisyphus:ice_caves.zone_size")
+        public double zoneSize = 1.0D;
+
+        @Config.Comment("The lowest height of the ice caves. Default: 8")
+        @Config.Name("Lowest Height")
+        @Config.RangeInt(min = 1, max = 250)
+        @Config.LangKey("settings.sisyphus:ice_caves.min_height")
+        public int minHeight = 8;
+
+        @Config.Comment("The highest height of the ice caves. Ten blocks of rock always stay between them and the ground. Default: 56")
+        @Config.Name("Highest Height")
+        @Config.RangeInt(min = 1, max = 250)
+        @Config.LangKey("settings.sisyphus:ice_caves.max_height")
+        public int maxHeight = 56;
+
+        @Config.Comment("Carve big open caves in the ice zones, like the caves of 1.18, as well as the narrow tunnels of 1.12. The large icicles and crevasses need them. Default: true")
+        @Config.Name("Big Caves")
+        @Config.LangKey("settings.sisyphus:ice_caves.enable_big_caves")
+        public boolean enableBigCaves = true;
+
+        @Config.Comment("How thickly the ice caves are decorated with large icicles, icicle clusters, ice crystals, snow and crevasses: 1 is as in Deep Freeze, 2 twice as many, 0 none. Default: 1.0")
+        @Config.Name("Decoration")
+        @Config.RangeDouble(min = 0.0D, max = 4.0D)
+        @Config.LangKey("settings.sisyphus:ice_caves.decoration")
+        public double decoration = 1.0D;
+
+        @Config.Comment("How often frostbites spawn in ice caves, next to the 50 of a zombie and the 100 of a creeper. Default: 50")
+        @Config.Name("Frostbite Spawn Weight")
+        @Config.RangeInt(min = 0, max = 200)
+        @Config.LangKey("settings.sisyphus:ice_caves.frostbite_weight")
+        public int frostbiteWeight = 50;
+
+        @Config.Comment("How often strays spawn in ice caves, next to the 50 of a zombie and the 100 of a creeper. Default: 10")
+        @Config.Name("Stray Spawn Weight")
+        @Config.RangeInt(min = 0, max = 200)
+        @Config.LangKey("settings.sisyphus:ice_caves.stray_weight")
+        public int strayWeight = 10;
+
+        @Config.Comment("Tint the fog dark blue while you are in an ice cave. Default: true")
+        @Config.Name("Fog")
+        @Config.LangKey("settings.sisyphus:ice_caves.fog")
+        public boolean fog = true;
+    }
+
     public static class LushCaves {
 
         @Config.Comment("Generate lush caves in the Overworld, in new chunks: zones about a hundred blocks across, about one part in fourteen of the world, with big open caves carved in them, which are covered in moss, cave vines, spore blossoms, azaleas, pools and dripleaves, with rooted azalea trees. They are zones of the caves that are there, and not biomes. Each part is only there when its content is turned on. Default: true")
@@ -1526,6 +1724,29 @@ public class Settings {
         @Config.Name("Hostile Mobs Spawn Only in Darkness")
         @Config.LangKey("settings.sisyphus:gameplay.enable_dark_only_spawning")
         public boolean enableDarkOnlySpawning = false;
+
+        @Config.Comment("Ice, packed ice and frosted ice sound like ice, not glass, as in Deep Freeze, and the ice of a frozen lake creaks now and then. Packed ice bricks and brittle ice use the same sounds. Requires a game restart. Default: true")
+        @Config.Name("Ice Sounds")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:gameplay.enable_ice_sounds")
+        public boolean enableIceSounds = true;
+
+        @Config.Comment("A single chest or trapped chest on a jukebox feeds it its music discs one after the other, and puts each back when its song is over, as in Deep Freeze. The jukebox gets the look it has in Deep Freeze too. Requires a game restart. Default: true")
+        @Config.Name("Jukebox Playlists")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:gameplay.enable_jukebox_playlists")
+        public boolean enableJukeboxPlaylists = true;
+
+        @Config.Comment("How long the song of a music disc of another mod is, in seconds, when it cannot be read from its sound file. Default: 180")
+        @Config.Name("Default Song Length")
+        @Config.RangeInt(min = 10, max = 3600)
+        @Config.LangKey("settings.sisyphus:gameplay.jukebox_default_song_length")
+        public int jukeboxDefaultSongLength = 180;
+
+        @Config.Comment("How long the songs of music discs are, in seconds, as 'modid:item=seconds', for discs whose length is not right.")
+        @Config.Name("Song Lengths")
+        @Config.LangKey("settings.sisyphus:gameplay.jukebox_song_lengths")
+        public String[] jukeboxSongLengths = new String[0];
     }
 
     public static class Extras {

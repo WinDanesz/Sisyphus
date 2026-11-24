@@ -1,0 +1,33 @@
+{
+    "conditions": [
+        {
+            "type": "sisyphus:content_enabled",
+            "set": "advancements"
+        },
+        {
+            "type": "sisyphus:content_enabled",
+            "set": "powder_snow"
+        }
+    ],
+    "parent": "minecraft:adventure/sleep_in_bed",
+    "display": {
+        "icon": {
+            "item": "minecraft:leather_boots"
+        },
+        "title": {
+            "translate": "advancements.sisyphus.light_as_a_rabbit.title"
+        },
+        "description": {
+            "translate": "advancements.sisyphus.light_as_a_rabbit.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "done": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

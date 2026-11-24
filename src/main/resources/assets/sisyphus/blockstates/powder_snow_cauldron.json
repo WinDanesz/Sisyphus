@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "level=0": {
+            "model": "cauldron_empty"
+        },
+        "level=1": {
+            "model": "sisyphus:powder_snow_cauldron_level1"
+        },
+        "level=2": {
+            "model": "sisyphus:powder_snow_cauldron_level2"
+        },
+        "level=3": {
+            "model": "sisyphus:powder_snow_cauldron_level3"
+        }
+    }
+}

@@ -8,13 +8,18 @@
     "mixins": [
         "MixinBlockEnchantmentTable",
         "MixinBlockFlowerPot",
+        "MixinBlockIce",
+        "MixinBlockJukebox",
         "MixinBlockMagma",
+        "MixinBlockSnow",
         "MixinBlockSoulSand",
         "MixinCommandLocate",
         "MixinDesertPyramid",
+        "MixinEntity",
         "MixinEntityBoat",
         "MixinForgeHooks",
         "MixinItemStack",
+        "MixinTileEntityJukebox",
         "MixinVillagePieces",
         "MixinWorldGenDesertWells",
         "MixinWorldServer"

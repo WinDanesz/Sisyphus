@@ -67,7 +67,7 @@ public class WorldGenLushCaves implements IWorldGenerator {
         return strength(seed, x, z, settings().zoneSize);
     }
 
-    private static double strength(long seed, int x, int z, double size) {
+    static double strength(long seed, int x, int z, double size) {
         return 0.75D * noise(seed, x, z, FIRST_SCALE * size) + 0.25D * noise(seed ^ 0x5DEECE66DL, x, z, SECOND_SCALE * size);
     }
 
@@ -75,6 +75,13 @@ public class WorldGenLushCaves implements IWorldGenerator {
      * Sampled once, with its own seed. About 0.75 for the default coverage of 7.5%.
      */
     public static double threshold() {
+        return threshold(settings().zoneCoverage / 100.0D);
+    }
+
+    /**
+     * The strength above which this share of all places is.
+     */
+    static double threshold(double share) {
         if (zoneQuantiles == null) {
             double[] samples = new double[400 * 400];
             int i = 0;
@@ -85,7 +92,7 @@ public class WorldGenLushCaves implements IWorldGenerator {
             }
             zoneQuantiles = new Quantiles(samples);
         }
-        return zoneQuantiles.top(settings().zoneCoverage / 100.0D);
+        return zoneQuantiles.top(share);
     }
 
     public static boolean isLush(long seed, int x, int z) {

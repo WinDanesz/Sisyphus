@@ -1,0 +1,48 @@
+{
+    "conditions": [
+        {
+            "type": "sisyphus:content_enabled",
+            "set": "advancements"
+        },
+        {
+            "type": "sisyphus:content_enabled",
+            "set": "frostbite"
+        },
+        {
+            "type": "sisyphus:content_enabled",
+            "set": "ice_ball"
+        }
+    ],
+    "parent": "minecraft:adventure/kill_a_mob",
+    "display": {
+        "icon": {
+            "item": "sisyphus:ice_ball"
+        },
+        "title": {
+            "translate": "advancements.sisyphus.what_goes_around_comes_around.title"
+        },
+        "description": {
+            "translate": "advancements.sisyphus.what_goes_around_comes_around.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "kill_frostbite_with_ice_ball": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "entity": {
+                    "type": "sisyphus:frostbite"
+                },
+                "killing_blow": {
+                    "is_projectile": true,
+                    "direct_entity": {
+                        "type": "sisyphus:ice_ball"
+                    }
+                }
+            }
+        }
+    }
+}
