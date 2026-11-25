@@ -1026,7 +1026,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:mobs.enable_wandering_trader")
         public boolean enableWanderingTrader = true;
 
-        @Config.Comment("Master toggle for the piglin: bartering, hunting and turning into zombified piglins, which are drawn with their new model. When disabled, it is not registered and does not spawn. Requires a game restart. Default: true")
+        @Config.Comment("Master toggle for the piglin: bartering, hunting, turning into zombified piglins, which are drawn with their new model, and guarding minecarts with chests, as in 1.16.2. When disabled, it is not registered and does not spawn. Requires a game restart. Default: true")
         @Config.Name("Piglins")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_piglins")
@@ -1747,6 +1747,57 @@ public class Settings {
         @Config.Name("Song Lengths")
         @Config.LangKey("settings.sisyphus:gameplay.jukebox_song_lengths")
         public String[] jukeboxSongLengths = new String[0];
+
+        @Config.Comment("Mobs riding a minecart, a boat or another mob no longer despawn, as in 1.16. Default: true")
+        @Config.Name("Riding Mobs Don't Despawn")
+        @Config.LangKey("settings.sisyphus:gameplay.enable_riding_mobs_persist")
+        public boolean enableRidingMobsPersist = true;
+
+        @Config.Comment("Minecarts and rails: how they drop and are crafted, where rails go, how riders push a cart, and the improved movement of 1.21 with its top speed.")
+        @Config.Name("Minecarts")
+        @Config.LangKey("settings.sisyphus:minecarts")
+        public Minecarts minecarts = new Minecarts();
+    }
+
+    public static class Minecarts {
+
+        @Config.Comment("Minecarts move as in the Minecart Improvements experiment of 1.21: they follow the track smoothly, turn along curves, keep their speed when they fly off a ramp and tilt in the air, settle between two slopes, and can't be placed on top of each other. It changes how existing tracks and contraptions behave, so it is off by default, as in vanilla. Only vanilla minecarts move this way. Requires a game restart. Default: false")
+        @Config.Name("Improved Movement")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:minecarts.enable_improved_movement")
+        public boolean enableImprovedMovement = false;
+
+        @Config.Comment("The top speed of minecarts, in blocks per second, with Improved Movement on. 8 is the speed they have now. A minecart going very fast can outrun the loading of chunks. Default: 8")
+        @Config.Name("Max Speed")
+        @Config.RangeInt(min = 1, max = 1000)
+        @Config.LangKey("settings.sisyphus:minecarts.max_speed")
+        public int maxSpeed = 8;
+
+        @Config.Comment("Your view turns with a minecart you ride as it goes round a curve. Only with Improved Movement on. This is your own option, not the server's. Default: false")
+        @Config.Name("Rotate with Minecarts")
+        @Config.LangKey("settings.sisyphus:minecarts.rotate_with_minecarts")
+        public boolean rotateWithMinecarts = false;
+
+        @Config.Comment("A broken minecart with chest, furnace, hopper or TNT drops itself as one item, not a minecart and a block, and these are crafted from the minecart and the block in any arrangement, as in 1.19. Requires a game restart. Default: true")
+        @Config.Name("Drop Whole")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:minecarts.enable_whole_drops")
+        public boolean enableWholeDrops = true;
+
+        @Config.Comment("Rails can be placed on glass, ice, glowstone, sea lanterns, leaves and any other block with a full top, and a rail placed on its own points the way you look, as in 1.15. Default: true")
+        @Config.Name("Rail Placement")
+        @Config.LangKey("settings.sisyphus:minecarts.enable_rail_placement")
+        public boolean enableRailPlacement = true;
+
+        @Config.Comment("Pressing a movement key while riding a stopped minecart only nudges it, in the direction you press, and mobs riding a minecart no longer push it, as in 1.14. When disabled, pressing forward pushes it hard toward where you look, as before. Default: true")
+        @Config.Name("Slower Pushing")
+        @Config.LangKey("settings.sisyphus:minecarts.enable_slow_pushing")
+        public boolean enableSlowPushing = true;
+
+        @Config.Comment("A minecart with furnace keeps pushing along the track round every curve and no longer stalls on some of them, as in 1.15. Default: true")
+        @Config.Name("Furnace Minecarts Take Corners")
+        @Config.LangKey("settings.sisyphus:minecarts.enable_furnace_corners")
+        public boolean enableFurnaceCorners = true;
     }
 
     public static class Extras {

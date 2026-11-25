@@ -15,6 +15,7 @@ import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.*;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityMinecartChest;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntityWitherSkeleton;
@@ -167,6 +168,13 @@ public class EntityPiglin extends EntityMob {
             return;
         }
         if (isChest(event.getWorld().getBlockState(event.getPos()).getBlock()) && (!event.getEntityPlayer().isSneaking() || event.getItemStack().isEmpty())) {
+            EntityPiglin.angerNearby(event.getEntityPlayer(), true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onOpenChestMinecart(PlayerInteractEvent.EntityInteract event) {
+        if (Settings.mobs.enablePiglins && !event.getWorld().isRemote && event.getTarget() instanceof EntityMinecartChest) {
             EntityPiglin.angerNearby(event.getEntityPlayer(), true);
         }
     }

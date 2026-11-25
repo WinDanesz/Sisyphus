@@ -23,25 +23,29 @@ public class PacketServerSettings implements IMessageHandler<PacketServerSetting
 
         public boolean showBrushingInJei = true;
         public int discWindUp;
+        public boolean improvedMinecarts;
 
         public Message() {
         }
 
-        public Message(boolean showBrushingInJei, int discWindUp) {
+        public Message(boolean showBrushingInJei, int discWindUp, boolean improvedMinecarts) {
             this.showBrushingInJei = showBrushingInJei;
             this.discWindUp = discWindUp;
+            this.improvedMinecarts = improvedMinecarts;
         }
 
         @Override
         public void fromBytes(ByteBuf buf) {
             this.showBrushingInJei = buf.readBoolean();
             this.discWindUp = buf.readUnsignedByte();
+            this.improvedMinecarts = buf.readBoolean();
         }
 
         @Override
         public void toBytes(ByteBuf buf) {
             buf.writeBoolean(this.showBrushingInJei);
             buf.writeByte(this.discWindUp);
+            buf.writeBoolean(this.improvedMinecarts);
         }
     }
 }

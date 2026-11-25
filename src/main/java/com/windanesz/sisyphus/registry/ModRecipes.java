@@ -20,6 +20,7 @@ import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 import net.minecraftforge.registries.IForgeRegistry;
 
 @Mod.EventBusSubscriber
@@ -41,6 +42,17 @@ public final class ModRecipes {
             registry.register(new LeatherHorseArmorDyeRecipe().setRegistryName(SisyphusBackport.MODID, "leather_horse_armor_dyeing"));
         }
         registerBookshelfRecipes(registry);
+        if (Settings.gameplay.minecarts.enableWholeDrops) {
+            registerMinecartRecipes(registry);
+        }
+    }
+
+    // Shapeless, as in 1.19, under the vanilla names so that they take the place of the shaped ones
+    private static void registerMinecartRecipes(IForgeRegistry<IRecipe> registry) {
+        registry.register(new ShapelessOreRecipe(null, Items.CHEST_MINECART, Blocks.CHEST, Items.MINECART).setRegistryName(new ResourceLocation("minecraft", "chest_minecart")));
+        registry.register(new ShapelessOreRecipe(null, Items.FURNACE_MINECART, Blocks.FURNACE, Items.MINECART).setRegistryName(new ResourceLocation("minecraft", "furnace_minecart")));
+        registry.register(new ShapelessOreRecipe(null, Items.HOPPER_MINECART, Blocks.HOPPER, Items.MINECART).setRegistryName(new ResourceLocation("minecraft", "hopper_minecart")));
+        registry.register(new ShapelessOreRecipe(null, Items.TNT_MINECART, Blocks.TNT, Items.MINECART).setRegistryName(new ResourceLocation("minecraft", "tnt_minecart")));
     }
 
     private static void registerBookshelfRecipes(IForgeRegistry<IRecipe> registry) {

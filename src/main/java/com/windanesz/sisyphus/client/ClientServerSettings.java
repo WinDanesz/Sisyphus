@@ -24,7 +24,7 @@ public final class ClientServerSettings {
     @SubscribeEvent
     public static void onDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
-            ServerSettings.setFromServer(null, null);
+            ServerSettings.setFromServer(null, null, null);
             apply();
         });
     }

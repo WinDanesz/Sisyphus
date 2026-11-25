@@ -350,6 +350,13 @@ public final class ModEventHandler {
         }
     }
 
+    @SubscribeEvent
+    public static void onAllowDespawn(LivingSpawnEvent.AllowDespawn event) {
+        if (Settings.gameplay.enableRidingMobsPersist && event.getEntityLiving().isRiding()) {
+            event.setResult(Event.Result.DENY);
+        }
+    }
+
     private static final class Food {
         static final Set<Item> HORSE = ImmutableSet.of(Items.GOLDEN_CARROT, Items.GOLDEN_APPLE);
         static final Set<Item> LLAMA = ImmutableSet.of(Item.getItemFromBlock(Blocks.HAY_BLOCK));

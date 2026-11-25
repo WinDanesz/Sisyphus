@@ -33,6 +33,8 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
@@ -168,20 +170,23 @@ public class BlockIcicle extends Block {
 
     // Every piece from here down to the tip falls; the tip hurts more the longer the icicle is
     private void fall(World world, BlockPos start) {
+        // Read every piece before removing any, since the shape of each depends on its neighbours
+        List<IBlockState> pieces = new ArrayList<>();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(start);
-        IBlockState state = world.getBlockState(pos);
-        while (isStalactite(state)) {
-            IBlockState actual = state.getActualState(world, pos);
-            boolean tip = isTip(actual, true);
-            float damage = tip ? Math.max(1 + start.getY() - pos.getY(), 6) : 0.0F;
-            EntityFallingIcicle entity = new EntityFallingIcicle(world, pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, actual, damage);
-            world.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
-            world.spawnEntity(entity);
-            if (tip) {
+        for (IBlockState state = world.getBlockState(pos); isStalactite(state); state = world.getBlockState(pos.move(EnumFacing.DOWN))) {
+            IBlockState actual = state.getActualState(world, pos).withProperty(ATTACHED, false);
+            pieces.add(actual);
+            if (isTip(actual, true)) {
                 break;
             }
-            pos.move(EnumFacing.DOWN);
-            state = world.getBlockState(pos);
+        }
+        for (int i = 0; i < pieces.size(); i++) {
+            IBlockState actual = pieces.get(i);
+            BlockPos piece = start.down(i);
+            float damage = isTip(actual, true) ? Math.max(1 + i, 6) : 0.0F;
+            EntityFallingIcicle entity = new EntityFallingIcicle(world, piece.getX() + 0.5D, piece.getY(), piece.getZ() + 0.5D, actual, damage);
+            world.setBlockState(piece, Blocks.AIR.getDefaultState(), 2);
+            world.spawnEntity(entity);
         }
     }
 

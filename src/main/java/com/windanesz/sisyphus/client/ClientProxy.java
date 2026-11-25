@@ -18,12 +18,14 @@ import com.windanesz.sisyphus.item.ItemLeatherHorseArmor;
 import com.windanesz.sisyphus.packet.PacketFreezeSync;
 import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
 import com.windanesz.sisyphus.packet.PacketIceCaveFog;
+import com.windanesz.sisyphus.packet.PacketMinecartSteps;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
 import com.windanesz.sisyphus.packet.ServerSettings;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.registry.ModEnchantments;
 import com.windanesz.sisyphus.registry.ModItems;
 import com.windanesz.sisyphus.tileentity.*;
+import com.windanesz.sisyphus.util.MinecartMovement;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderFallingBlock;
@@ -81,7 +83,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void handleServerSettingsPacket(PacketServerSettings.Message message) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
-            ServerSettings.setFromServer(message.showBrushingInJei, message.discWindUp);
+            ServerSettings.setFromServer(message.showBrushingInJei, message.discWindUp, message.improvedMinecarts);
             ClientServerSettings.apply();
         });
     }
@@ -100,6 +102,17 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void handleIceCaveFogPacket(PacketIceCaveFog.Message message) {
         Minecraft.getMinecraft().addScheduledTask(() -> IceCaveFog.setInside(message.inside));
+    }
+
+    @Override
+    public void handleMinecartStepsPacket(PacketMinecartSteps.Message message) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            MinecartMovement movement = mc.world == null ? null : MinecartMovement.of(mc.world.getEntityByID(message.entityId));
+            if (movement != null) {
+                movement.receiveSteps(message.steps);
+            }
+        });
     }
 
     @Override

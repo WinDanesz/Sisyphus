@@ -22,16 +22,21 @@ public final class ServerSettings {
     @Nullable
     private static Integer serverDiscWindUp;
 
+    @Nullable
+    private static Boolean serverImprovedMinecarts;
+
     private ServerSettings() {
     }
 
-    public static void setFromServer(@Nullable Boolean showBrushingInJei, @Nullable Integer discWindUp) {
+    public static void setFromServer(@Nullable Boolean showBrushingInJei, @Nullable Integer discWindUp, @Nullable Boolean improvedMinecarts) {
         serverShowsBrushingInJei = showBrushingInJei;
         serverDiscWindUp = discWindUp;
+        serverImprovedMinecarts = improvedMinecarts;
     }
 
     private static PacketServerSettings.Message current() {
-        return new PacketServerSettings.Message(Settings.compatibility.showBrushingInJei, Settings.items.throwingDiscs.windUp);
+        return new PacketServerSettings.Message(Settings.compatibility.showBrushingInJei, Settings.items.throwingDiscs.windUp,
+                Settings.gameplay.minecarts.enableImprovedMovement);
     }
 
     public static boolean showBrushingInJei() {
@@ -45,6 +50,14 @@ public final class ServerSettings {
     public static int discWindUp() {
         Integer server = serverDiscWindUp;
         return server != null ? server : Settings.items.throwingDiscs.windUp;
+    }
+
+    /**
+     * Both sides must agree, or the client would draw a cart moving one way while the server moves it the other.
+     */
+    public static boolean improvedMinecarts() {
+        Boolean server = serverImprovedMinecarts;
+        return server != null ? server : Settings.gameplay.minecarts.enableImprovedMovement;
     }
 
     @SubscribeEvent
