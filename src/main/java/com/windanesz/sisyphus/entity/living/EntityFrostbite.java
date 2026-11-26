@@ -8,6 +8,7 @@ import com.windanesz.sisyphus.registry.ModPotions;
 import com.windanesz.sisyphus.registry.ModSounds;
 import com.windanesz.sisyphus.util.MobConversion;
 import net.minecraft.block.material.Material;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IRangedAttackMob;
@@ -161,7 +162,12 @@ public class EntityFrostbite extends EntityZombie implements IRangedAttackMob {
 
     @Override
     public boolean attackEntityAsMob(Entity target) {
+        boolean wasBurning = target.isBurning();
         boolean hit = super.attackEntityAsMob(target);
+        // A zombie burning in daylight sets what it punches alight; a frostbite's hit freezes instead
+        if (hit && !wasBurning && EnchantmentHelper.getFireAspectModifier(this) == 0) {
+            target.extinguish();
+        }
         if (hit && target instanceof EntityLivingBase && Settings.items.enableFreezing) {
             ((EntityLivingBase) target).addPotionEffect(new PotionEffect(ModPotions.FREEZING, FREEZING_TICKS_ON_HIT));
         }
