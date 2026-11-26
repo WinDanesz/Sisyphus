@@ -236,7 +236,7 @@ public class BlockBigDripleaf extends Block implements IGrowable {
 
     @Override
     public boolean canGrow(World world, BlockPos pos, IBlockState state, boolean isClient) {
-        return world.isAirBlock(pos.up()) && pos.getY() < 250 && height(world, pos) < MAX_HEIGHT;
+        return world.isAirBlock(pos.up()) && pos.getY() < world.getHeight() - 6 && height(world, pos) < MAX_HEIGHT;
     }
 
     @Override

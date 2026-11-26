@@ -70,7 +70,7 @@ final class IceCaveFeatures {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(origin);
         for (int i = 1; i <= range; i++) {
             pos.move(direction);
-            if (pos.getY() < 0 || pos.getY() > 255) {
+            if (pos.getY() < 0 || pos.getY() >= world.getHeight()) {
                 return null;
             }
             IBlockState state = world.getBlockState(pos);
@@ -199,7 +199,7 @@ final class IceCaveFeatures {
                     BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(this.root.add(dx, 0, dz));
                     boolean leftRock = false;
                     int maxY = this.pointingUp ? world.getHeight(pos.getX(), pos.getZ()) : Integer.MAX_VALUE;
-                    for (int i = 0; i < height && pos.getY() < maxY && pos.getY() > 0 && pos.getY() < 255; i++) {
+                    for (int i = 0; i < height && pos.getY() < maxY && pos.getY() > 0 && pos.getY() < world.getHeight() - 1; i++) {
                         BlockPos at = wind.offset(pos);
                         IBlockState state = world.getBlockState(at);
                         if (isEmptyOrWaterOrLava(state)) {
@@ -272,7 +272,7 @@ final class IceCaveFeatures {
             return;
         }
         Integer ceiling = null;
-        for (int i = 1; i <= 32 && pos.getY() + i < 256; i++) {
+        for (int i = 1; i <= 32 && pos.getY() + i < world.getHeight(); i++) {
             BlockPos at = pos.up(i);
             if (!world.isAirBlock(at)) {
                 ceiling = isEmptyOrWater(world.getBlockState(at)) ? null : at.getY();

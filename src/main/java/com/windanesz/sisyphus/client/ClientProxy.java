@@ -111,7 +111,7 @@ public class ClientProxy extends CommonProxy {
                 // So that the grass and leaves are tinted again
                 int x = message.chunkX << 4;
                 int z = message.chunkZ << 4;
-                mc.world.markBlockRangeForRenderUpdate(x, 0, z, x + 15, 255, z + 15);
+                mc.world.markBlockRangeForRenderUpdate(x, 0, z, x + 15, mc.world.getHeight() - 1, z + 15);
             }
         });
     }

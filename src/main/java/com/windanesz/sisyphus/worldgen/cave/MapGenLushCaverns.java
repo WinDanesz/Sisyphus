@@ -38,8 +38,8 @@ public class MapGenLushCaverns extends MapGenBase {
         }
     }
 
-    private static int groundTop(ChunkPrimer primer, int lx, int lz) {
-        for (int y = 255; y > 0; y--) {
+    private static int groundTop(ChunkPrimer primer, int lx, int lz, int height) {
+        for (int y = height - 1; y > 0; y--) {
             IBlockState state = primer.getBlockState(lx, y, lz);
             if (state.getMaterial() != Material.AIR && !state.getMaterial().isLiquid()) {
                 return y;
@@ -48,13 +48,13 @@ public class MapGenLushCaverns extends MapGenBase {
         return 0;
     }
 
-    private static boolean nextToLiquid(ChunkPrimer primer, int lx, int y, int lz) {
-        return isLiquid(primer, lx, y + 1, lz) || isLiquid(primer, lx, y - 1, lz) || isLiquid(primer, lx - 1, y, lz)
-                || isLiquid(primer, lx + 1, y, lz) || isLiquid(primer, lx, y, lz - 1) || isLiquid(primer, lx, y, lz + 1);
+    private static boolean nextToLiquid(ChunkPrimer primer, int lx, int y, int lz, int height) {
+        return isLiquid(primer, lx, y + 1, lz, height) || isLiquid(primer, lx, y - 1, lz, height) || isLiquid(primer, lx - 1, y, lz, height)
+                || isLiquid(primer, lx + 1, y, lz, height) || isLiquid(primer, lx, y, lz - 1, height) || isLiquid(primer, lx, y, lz + 1, height);
     }
 
-    private static boolean isLiquid(ChunkPrimer primer, int lx, int y, int lz) {
-        return lx >= 0 && lx < 16 && lz >= 0 && lz < 16 && y >= 0 && y < 256 && primer.getBlockState(lx, y, lz).getMaterial().isLiquid();
+    private static boolean isLiquid(ChunkPrimer primer, int lx, int y, int lz, int height) {
+        return lx >= 0 && lx < 16 && lz >= 0 && lz < 16 && y >= 0 && y < height && primer.getBlockState(lx, y, lz).getMaterial().isLiquid();
     }
 
     @Override
@@ -91,6 +91,8 @@ public class MapGenLushCaverns extends MapGenBase {
 
     private void carve(World world, int chunkX, int chunkZ, ChunkPrimer primer, Map<CaveZone, Zone> zones) {
         long seed = world.getSeed();
+        // Expanded World Height makes the primer as tall as the tallest dimension, so this always fits in it
+        int height = world.getHeight();
         int x0 = chunkX * 16;
         int z0 = chunkZ * 16;
         // The zones are big, so if none of the corners, the middles of the sides and the middle is in one, the chunk is not
@@ -132,11 +134,11 @@ public class MapGenLushCaverns extends MapGenBase {
                     }
                     rise = edgeRise(grid, owner, lx, lz);
                 }
-                int top = Math.min(Math.min(254, zone.maxHeight), groundTop(primer, lx, lz) - zone.roof);
+                int top = Math.min(Math.min(height - 2, zone.maxHeight), groundTop(primer, lx, lz, height) - zone.roof);
                 for (int y = zone.minHeight; y <= top; y++) {
                     if (primer.getBlockState(lx, y, lz).getBlock() == Blocks.STONE
                             && this.shape.density(x, y, z, zone.size) > CavernShape.bar(zone.base, y, zone.minHeight, top) + rise
-                            && !nextToLiquid(primer, lx, y, lz)) {
+                            && !nextToLiquid(primer, lx, y, lz, height)) {
                         primer.setBlockState(lx, y, lz, air);
                     }
                 }

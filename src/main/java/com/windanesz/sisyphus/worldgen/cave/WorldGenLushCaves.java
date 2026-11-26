@@ -440,7 +440,7 @@ public class WorldGenLushCaves implements IWorldGenerator {
                 // the column of rooted dirt goes up from the roof, for as long as there is rock for it to take the place of
                 for (int up = 0; up < 100; up++) {
                     BlockPos at = ceiling.add(dx, up, dz);
-                    if (at.getY() > 250 || !isGround(world.getBlockState(at))) {
+                    if (at.getY() > world.getHeight() - 6 || !isGround(world.getBlockState(at))) {
                         break;
                     }
                     world.setBlockState(at, rooted.getDefaultState(), 2);
