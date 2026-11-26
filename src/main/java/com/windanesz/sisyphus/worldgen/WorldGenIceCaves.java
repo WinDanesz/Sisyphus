@@ -12,6 +12,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockRedstoneOre;
 import net.minecraft.block.BlockStone;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
@@ -327,11 +328,12 @@ public class WorldGenIceCaves implements IWorldGenerator {
         boolean[] shell = new boolean[18 * 18 * height];
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         // Every ore keeps the stone on its six sides, so it stays in a pocket of rock inside the ice, about as big as the stone blob the game
-        // wraps each ore of an ice cave in
+        // wraps each ore of an ice cave in. Lava does too: the game's lava lakes come after the ice and line themselves with stone
         for (int lx = -1; lx <= 16; lx++) {
             for (int lz = -1; lz <= 16; lz++) {
                 for (int y = bottom - 1; y <= top + 1; y++) {
-                    if (isOre(world.getBlockState(pos.setPos(x0 + lx, y, z0 + lz)))) {
+                    IBlockState state = world.getBlockState(pos.setPos(x0 + lx, y, z0 + lz));
+                    if (state.getMaterial() == Material.LAVA || isOre(state)) {
                         for (int dx = -1; dx <= 1; dx++) {
                             for (int dz = -1; dz <= 1; dz++) {
                                 for (int dy = -1; dy <= 1; dy++) {
