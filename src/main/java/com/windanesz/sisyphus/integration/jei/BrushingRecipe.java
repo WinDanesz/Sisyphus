@@ -1,6 +1,6 @@
 package com.windanesz.sisyphus.integration.jei;
 
-import com.windanesz.sisyphus.worldgen.ArchaeologyLoot;
+import com.windanesz.sisyphus.item.ArchaeologyLoot;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;
 import mezz.jei.api.recipe.IRecipeWrapper;

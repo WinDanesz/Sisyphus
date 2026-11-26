@@ -1,8 +1,8 @@
 package com.windanesz.sisyphus.api;
 
 import com.google.common.base.Preconditions;
-import com.windanesz.sisyphus.worldgen.WorldGenIceCaves;
-import com.windanesz.sisyphus.worldgen.WorldGenLushCaves;
+import com.windanesz.sisyphus.worldgen.cave.WorldGenIceCaves;
+import com.windanesz.sisyphus.worldgen.cave.WorldGenLushCaves;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.Loader;

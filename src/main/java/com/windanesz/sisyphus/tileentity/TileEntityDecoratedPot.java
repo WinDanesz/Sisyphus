@@ -1,6 +1,6 @@
 package com.windanesz.sisyphus.tileentity;
 
-import com.windanesz.sisyphus.worldgen.ArchaeologyLoot;
+import com.windanesz.sisyphus.item.ArchaeologyLoot;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;

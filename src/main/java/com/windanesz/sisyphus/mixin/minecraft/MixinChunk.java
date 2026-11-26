@@ -1,7 +1,7 @@
 package com.windanesz.sisyphus.mixin.minecraft;
 
-import com.windanesz.sisyphus.worldgen.CaveColumns;
-import com.windanesz.sisyphus.worldgen.CaveColumnsHolder;
+import com.windanesz.sisyphus.worldgen.cave.CaveColumns;
+import com.windanesz.sisyphus.worldgen.cave.CaveColumnsHolder;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeProvider;

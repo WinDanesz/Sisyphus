@@ -10,7 +10,7 @@ import com.windanesz.sisyphus.entity.living.*;
 import com.windanesz.sisyphus.entity.projectile.EntityIceBall;
 import com.windanesz.sisyphus.entity.projectile.EntityPiercingArrow;
 import com.windanesz.sisyphus.entity.projectile.EntityThrowingDisc;
-import com.windanesz.sisyphus.worldgen.BiomeBambooJungle;
+import com.windanesz.sisyphus.worldgen.biome.BiomeBambooJungle;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSkull;
 import net.minecraft.block.material.Material;

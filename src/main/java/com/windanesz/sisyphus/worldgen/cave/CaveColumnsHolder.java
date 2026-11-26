@@ -1,4 +1,4 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.cave;
 
 import javax.annotation.Nullable;
 

@@ -1,7 +1,8 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.biome;
 
 import com.windanesz.sisyphus.block.BlockPinkPetals;
 import com.windanesz.sisyphus.registry.ModBlocks;
+import com.windanesz.sisyphus.worldgen.WorldGenCherryTree;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.block.state.IBlockState;

@@ -1,9 +1,9 @@
 package com.windanesz.sisyphus.recipe;
 
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.item.ArchaeologyLoot;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.tileentity.TileEntityDecoratedPot;
-import com.windanesz.sisyphus.worldgen.ArchaeologyLoot;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;

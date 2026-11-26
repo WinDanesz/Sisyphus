@@ -1,4 +1,8 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.cave;
+
+import com.windanesz.sisyphus.worldgen.CavernNoise;
+import com.windanesz.sisyphus.worldgen.Quantiles;
+
 
 /**
  * Two noises, one large and one smaller, stretched so that the caves are wider than high. A place is open where they add up to more than a

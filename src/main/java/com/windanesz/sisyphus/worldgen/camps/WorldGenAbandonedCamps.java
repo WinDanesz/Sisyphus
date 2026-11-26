@@ -2,7 +2,6 @@ package com.windanesz.sisyphus.worldgen.camps;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
-import com.windanesz.sisyphus.worldgen.SiteProgress;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -290,7 +289,7 @@ public class WorldGenAbandonedCamps implements IWorldGenerator {
      * A plan is made from the biomes alone and the ground can still turn it down, so missing chunks are generated here.
      */
     private static boolean isBuilt(World world, Camp camp) {
-        SiteProgress progress = SiteProgress.get(world, PROGRESS);
+        SiteProgressManager progress = SiteProgressManager.get(world, PROGRESS);
         Boolean outcome = progress.outcome(camp.key());
         if (outcome != null) {
             return outcome;
@@ -334,7 +333,7 @@ public class WorldGenAbandonedCamps implements IWorldGenerator {
                     continue;
                 }
                 int bit = camp.chunkBit(chunkX, chunkZ);
-                SiteProgress progress = SiteProgress.get(world, PROGRESS);
+                SiteProgressManager progress = SiteProgressManager.get(world, PROGRESS);
                 if (bit >= 0 && progress.decorate(camp.key(), bit, camp.fullMask())) {
                     progress.record(camp.key(), build(world, camp));
                 }
@@ -354,7 +353,7 @@ public class WorldGenAbandonedCamps implements IWorldGenerator {
             this.z = z;
             this.rotation = rotation;
             this.seed = seed;
-            this.chunks = SiteProgress.chunksUnder(x - REACH, z - REACH, x + REACH, z + REACH);
+            this.chunks = SiteProgressManager.chunksUnder(x - REACH, z - REACH, x + REACH, z + REACH);
         }
 
         String key() {

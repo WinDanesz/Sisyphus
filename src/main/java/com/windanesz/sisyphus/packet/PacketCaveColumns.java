@@ -1,7 +1,7 @@
 package com.windanesz.sisyphus.packet;
 
 import com.windanesz.sisyphus.SisyphusBackport;
-import com.windanesz.sisyphus.worldgen.CaveColumns;
+import com.windanesz.sisyphus.worldgen.cave.CaveColumns;
 import io.netty.buffer.ByteBuf;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;

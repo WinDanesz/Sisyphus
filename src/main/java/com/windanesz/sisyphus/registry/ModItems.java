@@ -7,7 +7,6 @@ import com.windanesz.sisyphus.entity.item.EntityBambooChestRaft;
 import com.windanesz.sisyphus.entity.item.EntityBambooRaft;
 import com.windanesz.sisyphus.entity.living.EntityStrider;
 import com.windanesz.sisyphus.item.*;
-import com.windanesz.sisyphus.worldgen.ArchaeologyLoot;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.BlockDoor;

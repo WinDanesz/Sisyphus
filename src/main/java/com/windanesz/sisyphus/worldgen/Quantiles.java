@@ -2,16 +2,16 @@ package com.windanesz.sisyphus.worldgen;
 
 import java.util.Arrays;
 
-final class Quantiles {
+public final class Quantiles {
 
     private final double[] sorted;
 
-    Quantiles(double[] samples) {
+    public Quantiles(double[] samples) {
         this.sorted = samples.clone();
         Arrays.sort(this.sorted);
     }
 
-    double top(double share) {
+    public double top(double share) {
         if (share <= 0.0D) {
             return Double.POSITIVE_INFINITY;
         }

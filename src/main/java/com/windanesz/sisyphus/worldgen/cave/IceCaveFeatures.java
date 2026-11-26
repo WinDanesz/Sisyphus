@@ -1,4 +1,4 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.cave;
 
 import com.windanesz.sisyphus.block.BlockIcicle;
 import com.windanesz.sisyphus.registry.ModBlocks;

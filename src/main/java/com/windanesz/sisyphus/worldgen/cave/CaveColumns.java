@@ -1,4 +1,4 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.cave;
 
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.api.CaveZone;

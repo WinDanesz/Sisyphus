@@ -1,6 +1,7 @@
 package com.windanesz.sisyphus.worldgen;
 
 import com.windanesz.sisyphus.Settings;
+import com.windanesz.sisyphus.item.ArchaeologyLoot;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.tileentity.TileEntityBrushable;
 import net.minecraft.block.Block;

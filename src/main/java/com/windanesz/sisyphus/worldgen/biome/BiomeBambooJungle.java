@@ -1,5 +1,6 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.biome;
 
+import com.windanesz.sisyphus.worldgen.WorldGenWildPlants;
 import net.minecraft.block.BlockDirt;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;

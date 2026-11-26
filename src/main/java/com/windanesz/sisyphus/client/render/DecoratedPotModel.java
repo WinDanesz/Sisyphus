@@ -1,7 +1,7 @@
 package com.windanesz.sisyphus.client.render;
 
 import com.windanesz.sisyphus.SisyphusBackport;
-import com.windanesz.sisyphus.worldgen.ArchaeologyLoot;
+import com.windanesz.sisyphus.item.ArchaeologyLoot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;

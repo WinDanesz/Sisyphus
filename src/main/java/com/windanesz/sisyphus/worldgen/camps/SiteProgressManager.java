@@ -1,4 +1,4 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.camps;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -11,20 +11,20 @@ import java.util.Map;
 /**
  * For sites that are built whole once all their chunks are decorated, such as the abandoned camps.
  */
-public final class SiteProgress extends WorldSavedData {
+public final class SiteProgressManager extends WorldSavedData {
 
     private final Map<String, Long> decorated = new HashMap<>();
     private final Map<String, Boolean> built = new HashMap<>();
 
-    public SiteProgress(String name) {
+    public SiteProgressManager(String name) {
         super(name);
     }
 
-    public static SiteProgress get(World world, String name) {
+    public static SiteProgressManager get(World world, String name) {
         MapStorage storage = world.getPerWorldStorage();
-        SiteProgress progress = (SiteProgress) storage.getOrLoadData(SiteProgress.class, name);
+        SiteProgressManager progress = (SiteProgressManager) storage.getOrLoadData(SiteProgressManager.class, name);
         if (progress == null) {
-            progress = new SiteProgress(name);
+            progress = new SiteProgressManager(name);
             storage.setData(name, progress);
         }
         return progress;

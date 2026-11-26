@@ -1,4 +1,4 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.item;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

@@ -1,4 +1,4 @@
-package com.windanesz.sisyphus.worldgen;
+package com.windanesz.sisyphus.worldgen.cave;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
@@ -8,6 +8,7 @@ import com.windanesz.sisyphus.api.CavesAPI;
 import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
+import com.windanesz.sisyphus.worldgen.CavernNoise;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockRedstoneOre;

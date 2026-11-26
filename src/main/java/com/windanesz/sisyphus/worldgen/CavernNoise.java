@@ -5,14 +5,14 @@ import java.util.Random;
 /**
  * Between about -1 and 1.
  */
-final class CavernNoise {
+public final class CavernNoise {
 
     private final int[] perm = new int[512];
     private final double offsetX;
     private final double offsetY;
     private final double offsetZ;
 
-    CavernNoise(long seed) {
+    public CavernNoise(long seed) {
         Random random = new Random(seed);
         this.offsetX = random.nextDouble() * 256.0D;
         this.offsetY = random.nextDouble() * 256.0D;
@@ -47,7 +47,7 @@ final class CavernNoise {
         return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);
     }
 
-    double get(double x, double y, double z) {
+    public double get(double x, double y, double z) {
         x += this.offsetX;
         y += this.offsetY;
         z += this.offsetZ;

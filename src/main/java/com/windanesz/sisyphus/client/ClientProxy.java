@@ -26,7 +26,7 @@ import com.windanesz.sisyphus.registry.ModEnchantments;
 import com.windanesz.sisyphus.registry.ModItems;
 import com.windanesz.sisyphus.tileentity.*;
 import com.windanesz.sisyphus.util.MinecartMovement;
-import com.windanesz.sisyphus.worldgen.CaveColumnsHolder;
+import com.windanesz.sisyphus.worldgen.cave.CaveColumnsHolder;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderFallingBlock;
