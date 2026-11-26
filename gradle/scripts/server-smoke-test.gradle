@@ -73,7 +73,7 @@ class SmokeTestInput extends InputStream {
 
     /** Run once the server has started: /locate finds the structures of the mod, which a mixin adds to it, every loot table of the mod is loaded, then the areas are generated */
     static final List<String> SMOKE_COMMANDS = ['locate TrailRuins', 'locate OceanRuins', 'locate RuinedPortal', 'locate AbandonedCamp', 'smoketest_loot'] +
-            AREAS.collect { "smoketest_generate ${it.join(' ')}".toString() } + ['smoketest_height']
+            AREAS.collect { "smoketest_generate ${it.join(' ')}".toString() } + ['smoketest_height', "smoketest_shift ${AREAS[0].drop(1).join(' ')}".toString()]
 
     final SmokeTestConsole console
     private final long deadline
@@ -255,6 +255,25 @@ tasks.register('serverSmokeTest', runTaskType, dedicatedServer).configure { task
             problems << 'the world height was not checked'
         } else if (!height.endsWith("height ${expectedHeight}, top block kept".toString())) {
             problems << "expected an overworld ${expectedHeight} blocks tall: ${height.substring(height.indexOf('Smoke test height: ')).trim()}"
+        }
+
+        // With Expanded World Height a new world is raised by 64: sea at 127, bedrock only at the new floor, and diamonds from the floor up to
+        // 16 above the old one, as in the latest Minecraft
+        String shiftLine = consoleLines.find { it.contains('Smoke test shift: ') }
+        if (shiftLine == null) {
+            problems << 'the terrain shift was not checked'
+        } else {
+            String shift = shiftLine.substring(shiftLine.indexOf('Smoke test shift: ')).trim()
+            logger.lifecycle(shift)
+            def number = { String label -> (shift =~ /${label} (-?\d+)/)[0][1] as int }
+            if (expandedHeightJar) {
+                if (number('shift') != 64 || number('sea level') != 127) problems << "expected a world raised by 64 with the sea at 127: ${shift}"
+                if (number('bedrock old floor') != 0) problems << "bedrock was left at the old floor: ${shift}"
+                if (number('diamonds') == 0 || number('below the shift') == 0) problems << "no diamonds below the old floor: ${shift}"
+                if (number('to') > 80) problems << "diamonds above y 80, the top of their band: ${shift}"
+            } else if (number('shift') != 0 || number('sea level') != 63) {
+                problems << "expected a world that is not raised, with the sea at 63: ${shift}"
+            }
         }
 
         // Errors of the mod itself in the server log. Two threads sometimes write onto one line, so only the text after the ERROR
