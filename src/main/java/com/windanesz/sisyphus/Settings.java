@@ -2,6 +2,7 @@ package com.windanesz.sisyphus;
 
 import com.windanesz.sisyphus.integration.fletchery.SBFletcheryIntegration;
 import com.windanesz.sisyphus.registry.ModBiomes;
+import com.windanesz.sisyphus.worldgen.WorldGenOres;
 import net.minecraft.world.World;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
@@ -301,6 +302,7 @@ public class Settings {
             if (event.getModID().equals(SisyphusBackport.MODID)) {
                 ConfigManager.sync(SisyphusBackport.MODID, Config.Type.INSTANCE);
                 ModBiomes.updateIceCaveMonsters();
+                WorldGenOres.clearBands();
             }
         }
     }
@@ -1128,6 +1130,11 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:wild_plants")
         public WildPlants wildPlants = new WildPlants();
 
+        @Config.Comment("The ores of worlds raised with Expanded World Height. For new chunks, and none of it needs a restart.")
+        @Config.Name("Ore Bands")
+        @Config.LangKey("settings.sisyphus:ores")
+        public Ores ores = new Ores();
+
         @Config.Comment("The ores, stones and crimson and warped patches that are put into the Nether. Each also needs its block to be turned on. For new chunks, and none of it needs a restart.")
         @Config.Name("Nether")
         @Config.LangKey("settings.sisyphus:nether_generation")
@@ -1875,5 +1882,45 @@ public class Settings {
         @Config.RangeInt(min = 0, max = 192)
         @Config.LangKey("settings.sisyphus:compatibility.terrain_shift")
         public int terrainShift = 64;
+    }
+
+    public static class Ores {
+
+        @Config.Comment("In worlds raised with Expanded World Height, make the ores of the Overworld from Bands in place of those of 1.12, which only reach the old bottom of the world. Raised worlds only; others keep the ores of 1.12. Default: true")
+        @Config.Name("Enabled")
+        @Config.LangKey("settings.sisyphus:ores.enabled")
+        public boolean enabled = true;
+
+        @Config.Comment("The ore bands of raised worlds, one per line: block, vein size, uniform or trapezoid, lowest height, highest height, tries per chunk, air discard chance and, if any, the biome types it is limited to. The block is a name with an optional metadata, as minecraft:stone:1. Heights count from the old bottom of the world, which is Terrain Shift blocks above the bedrock, so they can be negative and are the heights of the latest Minecraft at a shift of 64. A trapezoid is most common halfway and thins out to both ends; a height outside the world makes nothing, as in the latest Minecraft. Tries are a number, a range as 0-1, or 1/9 for one try in nine chunks. The air discard chance is how often a block of the vein that would touch air is left out. Biome types are those of the Forge biome dictionary, joined with |, as MOUNTAIN or MESA. Veins replace stone, granite, diorite and andesite, and below the deepslate level they turn to deepslate ores. The defaults are the ores of Minecraft 26.3, without copper and tuff, which this mod does not have.")
+        @Config.Name("Bands")
+        @Config.LangKey("settings.sisyphus:ores.bands")
+        public String[] bands = {
+                "minecraft:coal_ore, 17, uniform, 136, 320, 30, 0",
+                "minecraft:coal_ore, 17, trapezoid, 0, 192, 20, 0.5",
+                "minecraft:iron_ore, 9, trapezoid, 80, 384, 90, 0",
+                "minecraft:iron_ore, 9, trapezoid, -24, 56, 10, 0",
+                "minecraft:iron_ore, 4, uniform, -64, 72, 10, 0",
+                "minecraft:gold_ore, 9, trapezoid, -64, 32, 4, 0.5",
+                "minecraft:gold_ore, 9, uniform, -64, -48, 0-1, 0.5",
+                "minecraft:gold_ore, 9, uniform, 32, 256, 50, 0, MESA",
+                "minecraft:redstone_ore, 8, uniform, -64, 15, 4, 0",
+                "minecraft:redstone_ore, 8, trapezoid, -96, -32, 8, 0",
+                "minecraft:diamond_ore, 4, trapezoid, -144, 16, 7, 0.5",
+                "minecraft:diamond_ore, 8, uniform, -64, -4, 2, 0.5",
+                "minecraft:diamond_ore, 12, trapezoid, -144, 16, 1/9, 0.7",
+                "minecraft:diamond_ore, 8, trapezoid, -144, 16, 4, 1",
+                "minecraft:lapis_ore, 7, trapezoid, -32, 32, 2, 0",
+                "minecraft:lapis_ore, 7, uniform, -64, 64, 4, 1",
+                "minecraft:emerald_ore, 3, trapezoid, -16, 480, 100, 0, MOUNTAIN",
+                "minecraft:monster_egg:0, 9, uniform, -64, 63, 14, 0, MOUNTAIN",
+                "minecraft:dirt, 33, uniform, 0, 160, 7, 0",
+                "minecraft:gravel, 33, uniform, -64, 320, 14, 0",
+                "minecraft:stone:1, 64, uniform, 64, 128, 1/6, 0",
+                "minecraft:stone:1, 64, uniform, 0, 60, 2, 0",
+                "minecraft:stone:3, 64, uniform, 64, 128, 1/6, 0",
+                "minecraft:stone:3, 64, uniform, 0, 60, 2, 0",
+                "minecraft:stone:5, 64, uniform, 64, 128, 1/6, 0",
+                "minecraft:stone:5, 64, uniform, 0, 60, 2, 0"
+        };
     }
 }

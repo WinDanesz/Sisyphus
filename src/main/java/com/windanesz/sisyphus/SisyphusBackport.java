@@ -17,6 +17,7 @@ import com.windanesz.sisyphus.worldgen.WorldGenDeepslate;
 import com.windanesz.sisyphus.worldgen.WorldGenGeodes;
 import com.windanesz.sisyphus.worldgen.WorldGenNetherFungi;
 import com.windanesz.sisyphus.worldgen.WorldGenNetherOres;
+import com.windanesz.sisyphus.worldgen.WorldGenOres;
 import com.windanesz.sisyphus.worldgen.WorldGenPowderSnow;
 import com.windanesz.sisyphus.worldgen.camps.WorldGenAbandonedCamps;
 import com.windanesz.sisyphus.worldgen.cave.MapGenLushCaverns;
@@ -64,12 +65,15 @@ public class SisyphusBackport {
         ModTileEntities.register();
         FreezeCapability.register();
         MinecraftForge.TERRAIN_GEN_BUS.register(MapGenLushCaverns.class);
+        MinecraftForge.ORE_GEN_BUS.register(WorldGenOres.class);
         WorldGenRuins.registerStructures();
         proxy.registerRenderers();
     }
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        // First, where the ores of 1.12 are made, so the caves after it cut through them
+        GameRegistry.registerWorldGenerator(new WorldGenOres(), 0);
         GameRegistry.registerWorldGenerator(new WorldGenRuins(), 4);
         GameRegistry.registerWorldGenerator(new WorldGenNetherOres(), 5);
         GameRegistry.registerWorldGenerator(new WorldGenNetherFungi(), 6);
