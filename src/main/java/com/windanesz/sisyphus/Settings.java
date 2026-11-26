@@ -1604,11 +1604,11 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:lush_caves.roof_moss")
         public double roofMoss = 92.0D;
 
-        @Config.Comment("How many of the blocks of the roof have a cave vine under them, in percent. Default: 32")
+        @Config.Comment("How many of the blocks of the roof have a cave vine under them, in percent. Default: 27.2")
         @Config.Name("Cave Vines")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.cave_vines")
-        public double caveVines = 32.0D;
+        public double caveVines = 27.2D;
 
         @Config.Comment("How many of the blocks of a cave vine have glow berries, in percent. Default: 30")
         @Config.Name("Glow Berries")
@@ -1622,11 +1622,11 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:lush_caves.longest_cave_vine")
         public int longestCaveVine = 20;
 
-        @Config.Comment("How many of the blocks of the roof have a spore blossom under them, in percent. Default: 2.5")
+        @Config.Comment("How many of the blocks of the roof have a spore blossom under them, in percent. Default: 2.125")
         @Config.Name("Spore Blossoms")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.spore_blossoms")
-        public double sporeBlossoms = 2.5D;
+        public double sporeBlossoms = 2.125D;
 
         @Config.Comment("How many of the blocks of the roof have glow lichen under them, and how many of the floors have some on a wall above them, in percent. Default: 3")
         @Config.Name("Glow Lichen")
@@ -1640,11 +1640,11 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:lush_caves.floor_moss")
         public double floorMoss = 95.0D;
 
-        @Config.Comment("How much of the moss on the floor has a plant on it, in percent: grass, moss carpet, tall grass and azaleas. Default: 80")
+        @Config.Comment("How much of the moss on the floor has a plant on it, in percent: grass, moss carpet, tall grass and azaleas. Default: 68")
         @Config.Name("Floor Plants")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.floor_plants")
-        public double floorPlants = 80.0D;
+        public double floorPlants = 68.0D;
 
         @Config.Comment("How many of the floors are the middle of a pool of water on clay, in percent. A pool covers a lot of floor, so a little goes a long way. Default: 0.8")
         @Config.Name("Clay Pools")
