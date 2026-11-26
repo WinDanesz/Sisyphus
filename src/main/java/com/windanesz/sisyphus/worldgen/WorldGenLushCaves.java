@@ -1,6 +1,11 @@
 package com.windanesz.sisyphus.worldgen;
 
 import com.windanesz.sisyphus.Settings;
+import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.api.BigCaves;
+import com.windanesz.sisyphus.api.CaveZone;
+import com.windanesz.sisyphus.api.CavesAPI;
+import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.block.*;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import net.minecraft.block.Block;
@@ -10,10 +15,13 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.IChunkGenerator;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.IWorldGenerator;
 
 import java.util.*;
@@ -99,6 +107,38 @@ public class WorldGenLushCaves implements IWorldGenerator {
         return strength(seed, x, z) >= threshold();
     }
 
+    public static final CaveZone ZONE = new CaveZone() {
+        private final ResourceLocation name = new ResourceLocation(SisyphusBackport.MODID, "lush_caves");
+
+        @Override
+        public ResourceLocation getName() {
+            return this.name;
+        }
+
+        @Override
+        public boolean claims(World world, int x, int z) {
+            return settings().enabled && Settings.allowsDimension(settings().dimensions, world) && ground() != null && isLush(world.getSeed(), x, z);
+        }
+
+        @Override
+        public boolean contains(World world, BlockPos pos) {
+            return pos.getY() >= settings().minHeight && pos.getY() <= settings().maxHeight && !world.canSeeSky(pos);
+        }
+
+        @Override
+        public BigCaves getBigCaves(World world) {
+            Settings.LushCaves settings = settings();
+            if (!settings.enabled || !settings.enableBigCaves || !Settings.allowsDimension(settings.dimensions, world) || ground() == null) {
+                return null;
+            }
+            return new BigCaves(settings.bigCaveOpenness, settings.bigCaveSize, settings.bigCaveMinHeight, settings.bigCaveMaxHeight, settings.bigCaveRoof);
+        }
+    };
+
+    private static boolean ownsColumn(World world, int x, int z) {
+        return CavesAPI.getColumnZone(world, x, z) == ZONE;
+    }
+
     static Block ground() {
         if (Settings.buildingBlocks.enableMoss && ModBlocks.moss_block != null) {
             return ModBlocks.moss_block;
@@ -117,7 +157,7 @@ public class WorldGenLushCaves implements IWorldGenerator {
                 || block == Blocks.CLAY) {
             return true;
         }
-        return block != Blocks.AIR && (block == deepslate || block == rootedDirt || block == ModBlocks.moss_block);
+        return block != Blocks.AIR && (block == deepslate || block == rootedDirt || block == ModBlocks.moss_block || WorldGenIceCaves.isOreDictStone(state));
     }
 
     private static boolean isWater(IBlockState state) {
@@ -432,7 +472,7 @@ public class WorldGenLushCaves implements IWorldGenerator {
         }
         boolean[] lush = new boolean[256];
         for (int i = 0; i < 256; i++) {
-            lush[i] = isLush(seed, x0 + (i & 15), z0 + (i >> 4));
+            lush[i] = ownsColumn(world, x0 + (i & 15), z0 + (i >> 4));
         }
         deepslate = block("deepslate");
         rootedDirt = block("rooted_dirt");
@@ -451,9 +491,10 @@ public class WorldGenLushCaves implements IWorldGenerator {
         for (int i = (int) trees + (random.nextDouble() < trees - (int) trees ? 1 : 0); i > 0; i--) {
             int x = x0 + 3 + random.nextInt(10);
             int z = z0 + 3 + random.nextInt(10);
-            if (isLush(seed, x, z)) {
+            if (ownsColumn(world, x, z)) {
                 rootedAzaleaTree(world, random, x, z);
             }
         }
+        MinecraftForge.EVENT_BUS.post(new DecorateCaveEvent(world, random, new ChunkPos(chunkX, chunkZ), ZONE));
     }
 }

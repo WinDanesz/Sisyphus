@@ -2,7 +2,10 @@ package com.windanesz.sisyphus.worldgen;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
-import com.windanesz.sisyphus.entity.living.EntityFrostbite;
+import com.windanesz.sisyphus.api.BigCaves;
+import com.windanesz.sisyphus.api.CaveZone;
+import com.windanesz.sisyphus.api.CavesAPI;
+import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketIceCaveFog;
 import com.windanesz.sisyphus.registry.ModBlocks;
@@ -11,26 +14,29 @@ import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockRedstoneOre;
 import net.minecraft.block.BlockStone;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.entity.monster.EntityStray;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.event.world.WorldEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.IWorldGenerator;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.oredict.OreDictionary;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -38,6 +44,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 /**
  * The ice caves of Deep Freeze are zones here rather than a biome: under snowy biomes, the rock of a zone turns to bands of packed ice and
@@ -59,7 +67,9 @@ public class WorldGenIceCaves implements IWorldGenerator {
     private static final double ICICLE_CLUSTERS = 11.0D;
     private static final double CREVASSES = 3.0D;
     private static final double SNOW_PATCHES = 5.0D;
-    private static final Map<Block, Boolean> ORES = new HashMap<>();
+    private static final Map<IBlockState, Boolean> ORES = new HashMap<>();
+    private static final Map<IBlockState, Boolean> STONES = new HashMap<>();
+    private static final Pattern STONE_NAME = Pattern.compile("stone([A-Z][a-z]+)?");
     private static final Map<Biome, Boolean> BIOMES = new HashMap<>();
     private static String[] biomesRead;
     private static String[] excludedBiomesRead;
@@ -69,8 +79,6 @@ public class WorldGenIceCaves implements IWorldGenerator {
     private static CavernNoise bandSmall;
     private static long bandSeed;
     private static double bandScale;
-    private static Biome.SpawnListEntry frostbiteSpawn;
-    private static Biome.SpawnListEntry straySpawn;
 
     private static Settings.IceCaves settings() {
         return Settings.worldGeneration.iceCaves;
@@ -84,22 +92,47 @@ public class WorldGenIceCaves implements IWorldGenerator {
         return WorldGenLushCaves.strength(seed ^ SALT, x, z, settings().zoneSize);
     }
 
-    static boolean carvesBigCaves(World world) {
-        return settings().enabled && settings().enableBigCaves && Settings.allowsDimension(settings().dimensions, world);
+    public static final CaveZone ZONE = new CaveZone() {
+        private final ResourceLocation name = new ResourceLocation(SisyphusBackport.MODID, "ice_caves");
+
+        @Override
+        public ResourceLocation getName() {
+            return this.name;
+        }
+
+        @Override
+        public boolean claims(World world, int x, int z) {
+            return claimsColumn(world, x, z);
+        }
+
+        @Override
+        public boolean contains(World world, BlockPos pos) {
+            return pos.getY() >= settings().minHeight && pos.getY() <= settings().maxHeight && !world.canSeeSky(pos);
+        }
+
+        // The halls of the lush caves, kept inside the height of the ice zone and clear of the lava below 11
+        @Override
+        public BigCaves getBigCaves(World world) {
+            Settings.IceCaves settings = settings();
+            if (!settings.enabled || !settings.enableBigCaves || !Settings.allowsDimension(settings.dimensions, world)) {
+                return null;
+            }
+            return new BigCaves(45.0D, 1.2D, Math.max(14, settings.minHeight + 6), settings.maxHeight - 2, ROCK_ABOVE);
+        }
+    };
+
+    // Lush zones, and those of other mods, take the place of ice ones where they meet
+    public static boolean isIce(World world, int x, int z) {
+        return CavesAPI.getColumnZone(world, x, z) == ZONE;
     }
 
-    // Lush zones take the place of ice ones where they meet
-    public static boolean isIce(World world, int x, int z) {
+    private static boolean claimsColumn(World world, int x, int z) {
         Settings.IceCaves settings = settings();
         if (!settings.enabled || !Settings.allowsDimension(settings.dimensions, world)) {
             return false;
         }
         long seed = world.getSeed();
         if (strength(seed, x, z) < threshold()) {
-            return false;
-        }
-        Settings.LushCaves lush = Settings.worldGeneration.lushCaves;
-        if (lush.enabled && Settings.allowsDimension(lush.dimensions, world) && WorldGenLushCaves.ground() != null && WorldGenLushCaves.isLush(seed, x, z)) {
             return false;
         }
         return isIceBiome(world.getBiomeProvider().getBiome(new BlockPos(x, 0, z), Biomes.PLAINS));
@@ -165,10 +198,6 @@ public class WorldGenIceCaves implements IWorldGenerator {
         return (int) count + (random.nextDouble() < count - (int) count ? 1 : 0);
     }
 
-    public static boolean isInIceCave(World world, BlockPos pos) {
-        return pos.getY() >= settings().minHeight && pos.getY() <= settings().maxHeight && !world.canSeeSky(pos) && isIce(world, pos.getX(), pos.getZ());
-    }
-
     @Nullable
     private static IBlockState state(String name) {
         Block block = ModBlocks.getOrNull(name);
@@ -223,7 +252,7 @@ public class WorldGenIceCaves implements IWorldGenerator {
             return type == BlockStone.EnumType.STONE || type == BlockStone.EnumType.GRANITE || type == BlockStone.EnumType.DIORITE
                     || type == BlockStone.EnumType.ANDESITE;
         }
-        return block == Blocks.DIRT || block == Blocks.GRAVEL;
+        return block == Blocks.DIRT || block == Blocks.GRAVEL || isOreDictStone(state);
     }
 
     private static boolean isIceOrCalcite(@Nullable IBlockState state) {
@@ -235,13 +264,34 @@ public class WorldGenIceCaves implements IWorldGenerator {
         if (block == Blocks.STONE || block == Blocks.AIR) {
             return false;
         }
-        return ORES.computeIfAbsent(block, b -> {
-            if (b instanceof BlockOre || b instanceof BlockRedstoneOre) {
+        return ORES.computeIfAbsent(state, s -> {
+            if (block instanceof BlockOre || block instanceof BlockRedstoneOre) {
                 return true;
             }
-            String path = b.getRegistryName() == null ? "" : b.getRegistryName().getPath();
-            return path.endsWith("_ore") || path.startsWith("ore_") || path.contains("_ore_") || path.equals("ore");
+            String path = block.getRegistryName() == null ? "" : block.getRegistryName().getPath();
+            return path.endsWith("_ore") || path.startsWith("ore_") || path.contains("_ore_") || path.equals("ore")
+                    || hasOreName(s, name -> name.startsWith("ore"));
         });
+    }
+
+    // Rock from other mods, by the ore dictionary's "stone" plus at most one word, which leaves out the likes of "stoneGranitePolished"
+    static boolean isOreDictStone(IBlockState state) {
+        return state.getBlock() != Blocks.AIR && STONES.computeIfAbsent(state, s -> hasOreName(s, name -> STONE_NAME.matcher(name).matches()));
+    }
+
+    // Ores and stone keep their item damage equal to their meta, unlike what damageDropped gives for lapis ore
+    private static boolean hasOreName(IBlockState state, Predicate<String> test) {
+        Block block = state.getBlock();
+        Item item = Item.getItemFromBlock(block);
+        if (item == Items.AIR) {
+            return false;
+        }
+        for (int id : OreDictionary.getOreIDs(new ItemStack(item, 1, block.getMetaFromState(state)))) {
+            if (test.test(OreDictionary.getOreName(id))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -280,6 +330,7 @@ public class WorldGenIceCaves implements IWorldGenerator {
         }
         this.replaceRock(world, ice, tops, x0, z0, bottom, top, calcite == null ? packedIce : calcite, packedIce);
         this.decorate(world, random, ice, x0, z0, bottom, top);
+        MinecraftForge.EVENT_BUS.post(new DecorateCaveEvent(world, random, new ChunkPos(chunkX, chunkZ), ZONE));
     }
 
     private void replaceRock(World world, boolean[] ice, int[] tops, int x0, int z0, int bottom, int top, IBlockState calcite, IBlockState packedIce) {
@@ -439,27 +490,6 @@ public class WorldGenIceCaves implements IWorldGenerator {
         return null;
     }
 
-    // The same entry each time, as the spawner checks the one it picked against the list again
-    @SubscribeEvent
-    public static void onPotentialSpawns(WorldEvent.PotentialSpawns event) {
-        Settings.IceCaves settings = settings();
-        if (event.getType() != EnumCreatureType.MONSTER || !settings.enabled || !isInIceCave(event.getWorld(), event.getPos())) {
-            return;
-        }
-        if (Settings.mobs.enableFrostbite && settings.frostbiteWeight > 0) {
-            if (frostbiteSpawn == null || frostbiteSpawn.itemWeight != settings.frostbiteWeight) {
-                frostbiteSpawn = new Biome.SpawnListEntry(EntityFrostbite.class, settings.frostbiteWeight, 4, 4);
-            }
-            event.getList().add(frostbiteSpawn);
-        }
-        if (settings.strayWeight > 0) {
-            if (straySpawn == null || straySpawn.itemWeight != settings.strayWeight) {
-                straySpawn = new Biome.SpawnListEntry(EntityStray.class, settings.strayWeight, 4, 4);
-            }
-            event.getList().add(straySpawn);
-        }
-    }
-
     // The client does not know the seed, so the server tells it when the fog turns blue
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -467,7 +497,7 @@ public class WorldGenIceCaves implements IWorldGenerator {
         if (event.phase != TickEvent.Phase.END || player.world.isRemote || player.ticksExisted % 20 != 0 || !(player instanceof EntityPlayerMP)) {
             return;
         }
-        boolean inside = settings().enabled && settings().fog && isInIceCave(player.world, new BlockPos(player.posX, player.posY + player.getEyeHeight(), player.posZ));
+        boolean inside = settings().enabled && settings().fog && CavesAPI.getZone(player.world, new BlockPos(player.posX, player.posY + player.getEyeHeight(), player.posZ)) == ZONE;
         Boolean before = IN_CAVE.put(player, inside);
         if (before == null ? inside : before != inside) {
             ModPacketHandler.net.sendTo(new PacketIceCaveFog.Message(inside), (EntityPlayerMP) player);
