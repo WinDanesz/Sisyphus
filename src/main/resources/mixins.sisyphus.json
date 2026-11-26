@@ -15,6 +15,7 @@
         "MixinBlockRailBaseRail",
         "MixinBlockSnow",
         "MixinBlockSoulSand",
+        "MixinChunk",
         "MixinCommandLocate",
         "MixinDesertPyramid",
         "MixinEntity",

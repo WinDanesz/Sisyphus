@@ -38,7 +38,7 @@ public final class WanderingTraderAnimator extends AzEntityAnimator<EntityWander
     @Override
     public void registerControllers(AzAnimationControllerContainer<EntityWanderingTrader> container) {
         AzBlendSpace1D.<EntityWanderingTrader>builder(this, "locomotion")
-                .input((entity, partialTicks) -> entity.gaitSpeed())
+                .input((entity, partialTicks) -> Gait.speed(entity))
                 .sample(0.0D, "idle")
                 .sample(1.5D, "walk")
                 .smoothing(5.0D)

@@ -6,16 +6,13 @@ import com.windanesz.sisyphus.api.BigCaves;
 import com.windanesz.sisyphus.api.CaveZone;
 import com.windanesz.sisyphus.api.CavesAPI;
 import com.windanesz.sisyphus.api.DecorateCaveEvent;
-import com.windanesz.sisyphus.packet.ModPacketHandler;
-import com.windanesz.sisyphus.packet.PacketIceCaveFog;
+import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockRedstoneOre;
 import net.minecraft.block.BlockStone;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -33,9 +30,6 @@ import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.IWorldGenerator;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
 import javax.annotation.Nullable;
@@ -43,16 +37,9 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-import java.util.WeakHashMap;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
-/**
- * The ice caves of Deep Freeze are zones here rather than a biome: under snowy biomes, the rock of a zone turns to bands of packed ice and
- * calcite, with every ore kept in a shell of stone, and is then decorated with large icicles, snow, ice crystals, icicle clusters and
- * crevasses. The big caves are carved by {@link MapGenLushCaverns}.
- */
-@Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
 public class WorldGenIceCaves implements IWorldGenerator {
 
     private static final long SALT = 0x1CEC4E5L;
@@ -73,7 +60,6 @@ public class WorldGenIceCaves implements IWorldGenerator {
     private static final Map<Biome, Boolean> BIOMES = new HashMap<>();
     private static String[] biomesRead;
     private static String[] excludedBiomesRead;
-    private static final Map<EntityPlayer, Boolean> IN_CAVE = new WeakHashMap<>();
 
     private static CavernNoise bandLarge;
     private static CavernNoise bandSmall;
@@ -93,11 +79,9 @@ public class WorldGenIceCaves implements IWorldGenerator {
     }
 
     public static final CaveZone ZONE = new CaveZone() {
-        private final ResourceLocation name = new ResourceLocation(SisyphusBackport.MODID, "ice_caves");
-
         @Override
-        public ResourceLocation getName() {
-            return this.name;
+        public Biome getBiome() {
+            return ModBiomes.ice_caves;
         }
 
         @Override
@@ -106,8 +90,13 @@ public class WorldGenIceCaves implements IWorldGenerator {
         }
 
         @Override
-        public boolean contains(World world, BlockPos pos) {
-            return pos.getY() >= settings().minHeight && pos.getY() <= settings().maxHeight && !world.canSeeSky(pos);
+        public int getMinY(World world) {
+            return settings().minHeight;
+        }
+
+        @Override
+        public int getMaxY(World world) {
+            return settings().maxHeight;
         }
 
         // The halls of the lush caves, kept inside the height of the ice zone and clear of the lava below 11
@@ -488,19 +477,5 @@ public class WorldGenIceCaves implements IWorldGenerator {
             }
         }
         return null;
-    }
-
-    // The client does not know the seed, so the server tells it when the fog turns blue
-    @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        EntityPlayer player = event.player;
-        if (event.phase != TickEvent.Phase.END || player.world.isRemote || player.ticksExisted % 20 != 0 || !(player instanceof EntityPlayerMP)) {
-            return;
-        }
-        boolean inside = settings().enabled && settings().fog && CavesAPI.getZone(player.world, new BlockPos(player.posX, player.posY + player.getEyeHeight(), player.posZ)) == ZONE;
-        Boolean before = IN_CAVE.put(player, inside);
-        if (before == null ? inside : before != inside) {
-            ModPacketHandler.net.sendTo(new PacketIceCaveFog.Message(inside), (EntityPlayerMP) player);
-        }
     }
 }

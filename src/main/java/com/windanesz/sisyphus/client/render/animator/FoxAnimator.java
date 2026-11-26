@@ -47,7 +47,7 @@ public final class FoxAnimator extends AzEntityAnimator<EntityFox> {
     @Override
     public void registerControllers(AzAnimationControllerContainer<EntityFox> container) {
         AzBlendSpace1D.<EntityFox>builder(this, "locomotion")
-                .input((entity, partialTicks) -> entity.gaitSpeed())
+                .input((entity, partialTicks) -> Gait.speed(entity))
                 .sample(0.0D, "idle")
                 .sample(2.0D, "walk")
                 .sample(5.0D, "run")

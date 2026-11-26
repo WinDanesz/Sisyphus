@@ -55,7 +55,6 @@ public class EntityFox extends EntityAnimal {
     private int eatTicks;
     private int crouchTicks;
     private int faceplantTicks;
-    private float gait;
 
     public EntityFox(World world) {
         super(world);
@@ -169,22 +168,6 @@ public class EntityFox extends EntityAnimal {
     }
 
     /**
-     * In blocks per second, from the last tick.
-     */
-    public double groundSpeed() {
-        double dx = this.posX - this.prevPosX;
-        double dz = this.posZ - this.prevPosZ;
-        return Math.sqrt(dx * dx + dz * dz) * 20.0D;
-    }
-
-    /**
-     * Eased on the client, raw on the server.
-     */
-    public double gaitSpeed() {
-        return this.world.isRemote ? this.gait : this.groundSpeed();
-    }
-
-    /**
      * 0 for red, 1 for white.
      */
     public int getFoxType() {
@@ -221,8 +204,6 @@ public class EntityFox extends EntityAnimal {
     public void onLivingUpdate() {
         super.onLivingUpdate();
         if (this.world.isRemote) {
-            double raw = this.groundSpeed();
-            this.gait += ((raw < 0.4D ? 0.0F : (float) raw) - this.gait) * 0.25F;
             return;
         }
         if (!this.isEntityAlive()) {

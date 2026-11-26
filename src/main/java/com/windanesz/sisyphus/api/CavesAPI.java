@@ -1,14 +1,13 @@
 package com.windanesz.sisyphus.api;
 
 import com.google.common.base.Preconditions;
-import com.windanesz.sisyphus.worldgen.CaveSpawns;
 import com.windanesz.sisyphus.worldgen.WorldGenIceCaves;
 import com.windanesz.sisyphus.worldgen.WorldGenLushCaves;
-import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.LoaderState;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -26,10 +25,18 @@ public final class CavesAPI {
 
     private CavesAPI() {} // no instances
 
+    // A zone added once worlds can load would change who owns columns partway through a world
+    private static void checkLoading() {
+        Preconditions.checkState(!Loader.instance().hasReachedState(LoaderState.AVAILABLE),
+                "Cave zones must be registered during init or postInit, once their biomes are registered");
+    }
+
     // Zones get a column in the order they were registered, before the lush caves and then the ice caves
     public static void registerZone(@Nonnull CaveZone zone) {
-        ResourceLocation name = Preconditions.checkNotNull(zone.getName(), "Cave zone %s has a null name", zone);
-        Preconditions.checkArgument(ZONES.stream().noneMatch(z -> z.getName().equals(name)), "A cave zone named %s is already registered", name);
+        checkLoading();
+        Biome biome = Preconditions.checkNotNull(zone.getBiome(), "Cave zone %s has a null biome", zone);
+        Preconditions.checkArgument(ForgeRegistries.BIOMES.containsValue(biome), "The biome of cave zone %s is not registered", zone);
+        Preconditions.checkArgument(ZONES.stream().noneMatch(z -> z.getBiome() == biome), "A cave zone with the biome %s is already registered", biome.getRegistryName());
         ZONES.add(ZONES.size() - 2, zone);
     }
 
@@ -39,29 +46,15 @@ public final class CavesAPI {
         return Collections.unmodifiableList(ZONES);
     }
 
+    // Server worlds only, for world generation: the client is never sent the seed the zones are placed by. Elsewhere ask World.getBiome
     @Nullable
     public static CaveZone getColumnZone(@Nonnull World world, int x, int z) {
+        Preconditions.checkArgument(!world.isRemote, "Cave zones can only be looked up in server worlds, as the client does not know the seed");
         for (CaveZone zone : ZONES) {
             if (zone.claims(world, x, z)) {
                 return zone;
             }
         }
         return null;
-    }
-
-    @Nullable
-    public static CaveZone getZone(@Nonnull World world, @Nonnull BlockPos pos) {
-        CaveZone zone = getColumnZone(world, pos.getX(), pos.getZ());
-        return zone != null && zone.contains(world, pos) ? zone : null;
-    }
-
-    // The cave counterpart of EntityRegistry.addSpawn, as the zones are not biomes
-    public static void addSpawn(@Nonnull CaveZone zone, @Nonnull EnumCreatureType type, @Nonnull Biome.SpawnListEntry entry) {
-        Preconditions.checkNotNull(type, "Can't add a cave spawn with a null creature type to %s", zone.getName());
-        Preconditions.checkNotNull(entry.entityClass, "Can't add a cave spawn with a null entity class to %s", zone.getName());
-        Preconditions.checkArgument(ZONES.contains(zone), "Register the cave zone %s before adding spawns to it", zone.getName());
-        Preconditions.checkArgument(entry.itemWeight > 0 && entry.minGroupCount > 0 && entry.maxGroupCount >= entry.minGroupCount,
-                "Invalid cave spawn for %s: weight %s, group %s-%s", entry.entityClass, entry.itemWeight, entry.minGroupCount, entry.maxGroupCount);
-        CaveSpawns.add(zone, type, entry);
     }
 }

@@ -56,7 +56,7 @@ public final class PandaAnimator extends AzEntityAnimator<EntityPanda> {
     @Override
     public void registerControllers(AzAnimationControllerContainer<EntityPanda> container) {
         AzBlendSpace1D.<EntityPanda>builder(this, "locomotion")
-                .input((entity, partialTicks) -> entity.gaitSpeed())
+                .input((entity, partialTicks) -> Gait.speed(entity))
                 .sample(0.0D, "idle")
                 .sample(2.0D, "walk")
                 .smoothing(5.0D)

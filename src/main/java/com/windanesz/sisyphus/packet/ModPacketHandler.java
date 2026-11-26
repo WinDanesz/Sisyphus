@@ -21,7 +21,7 @@ public final class ModPacketHandler {
         registerMessage(PacketServerSettings.class, PacketServerSettings.Message.class);
         registerMessage(PacketHangingSignEditor.class, PacketHangingSignEditor.Message.class);
         registerMessage(PacketFreezeSync.class, PacketFreezeSync.Message.class);
-        registerMessage(PacketIceCaveFog.class, PacketIceCaveFog.Message.class);
+        registerMessage(PacketCaveColumns.class, PacketCaveColumns.Message.class);
         registerMessage(PacketMinecartSteps.class, PacketMinecartSteps.Message.class);
     }
 

@@ -1,8 +1,8 @@
 package com.windanesz.sisyphus;
 
+import com.windanesz.sisyphus.packet.PacketCaveColumns;
 import com.windanesz.sisyphus.packet.PacketFreezeSync;
 import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
-import com.windanesz.sisyphus.packet.PacketIceCaveFog;
 import com.windanesz.sisyphus.packet.PacketMinecartSteps;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
 import net.minecraft.world.World;
@@ -33,7 +33,7 @@ public class CommonProxy {
     public void handleFreezeSyncPacket(PacketFreezeSync.Message message) {
     }
 
-    public void handleIceCaveFogPacket(PacketIceCaveFog.Message message) {
+    public void handleCaveColumnsPacket(PacketCaveColumns.Message message) {
     }
 
     public void handleMinecartStepsPacket(PacketMinecartSteps.Message message) {

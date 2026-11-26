@@ -1,6 +1,7 @@
 package com.windanesz.sisyphus;
 
 import com.windanesz.sisyphus.integration.fletchery.SBFletcheryIntegration;
+import com.windanesz.sisyphus.registry.ModBiomes;
 import net.minecraft.world.World;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
@@ -299,6 +300,7 @@ public class Settings {
         public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
             if (event.getModID().equals(SisyphusBackport.MODID)) {
                 ConfigManager.sync(SisyphusBackport.MODID, Config.Type.INSTANCE);
+                ModBiomes.updateIceCaveMonsters();
             }
         }
     }
@@ -1527,7 +1529,7 @@ public class Settings {
 
     public static class LushCaves {
 
-        @Config.Comment("Generate lush caves in the Overworld, in new chunks: zones about a hundred blocks across, about one part in fourteen of the world, with big open caves carved in them, which are covered in moss, cave vines, spore blossoms, azaleas, pools and dripleaves, with rooted azalea trees. They are zones of the caves that are there, and not biomes. Each part is only there when its content is turned on. Default: true")
+        @Config.Comment("Generate lush caves in the Overworld, in new chunks: zones about a hundred blocks across, about one part in fourteen of the world, with big open caves carved in them, which are covered in moss, cave vines, spore blossoms, azaleas, pools and dripleaves, with rooted azalea trees. Their caves are the Lush Caves biome. Each part is only there when its content is turned on. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:lush_caves.enabled")
         public boolean enabled = true;

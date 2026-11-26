@@ -1,12 +1,12 @@
 package com.windanesz.sisyphus.worldgen;
 
 import com.windanesz.sisyphus.Settings;
-import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.api.BigCaves;
 import com.windanesz.sisyphus.api.CaveZone;
 import com.windanesz.sisyphus.api.CavesAPI;
 import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.block.*;
+import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
@@ -15,10 +15,10 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraftforge.common.MinecraftForge;
@@ -26,9 +26,6 @@ import net.minecraftforge.fml.common.IWorldGenerator;
 
 import java.util.*;
 
-/**
- * Lush caves are zones here rather than a biome: areas roughly a hundred blocks across, covering about one part in fourteen of the world.
- */
 public class WorldGenLushCaves implements IWorldGenerator {
 
     private static final double FIRST_SCALE = 192.0D;
@@ -108,11 +105,9 @@ public class WorldGenLushCaves implements IWorldGenerator {
     }
 
     public static final CaveZone ZONE = new CaveZone() {
-        private final ResourceLocation name = new ResourceLocation(SisyphusBackport.MODID, "lush_caves");
-
         @Override
-        public ResourceLocation getName() {
-            return this.name;
+        public Biome getBiome() {
+            return ModBiomes.lush_caves;
         }
 
         @Override
@@ -121,8 +116,13 @@ public class WorldGenLushCaves implements IWorldGenerator {
         }
 
         @Override
-        public boolean contains(World world, BlockPos pos) {
-            return pos.getY() >= settings().minHeight && pos.getY() <= settings().maxHeight && !world.canSeeSky(pos);
+        public int getMinY(World world) {
+            return settings().minHeight;
+        }
+
+        @Override
+        public int getMaxY(World world) {
+            return settings().maxHeight;
         }
 
         @Override

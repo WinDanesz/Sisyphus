@@ -45,7 +45,6 @@ public class EntityWanderingTrader extends EntityAgeable implements INpc, IMerch
     private static final DataParameter<Boolean> UNHAPPY = EntityDataManager.createKey(EntityWanderingTrader.class, DataSerializers.BOOLEAN);
 
     private int unhappyTicks;
-    private float gait;
 
     @Nullable
     private EntityPlayer customer;
@@ -66,22 +65,6 @@ public class EntityWanderingTrader extends EntityAgeable implements INpc, IMerch
     protected void entityInit() {
         super.entityInit();
         this.dataManager.register(UNHAPPY, false);
-    }
-
-    /**
-     * In blocks per second, from the last tick.
-     */
-    public double groundSpeed() {
-        double dx = this.posX - this.prevPosX;
-        double dz = this.posZ - this.prevPosZ;
-        return Math.sqrt(dx * dx + dz * dz) * 20.0D;
-    }
-
-    /**
-     * Eased on the client, raw on the server.
-     */
-    public double gaitSpeed() {
-        return this.world.isRemote ? this.gait : this.groundSpeed();
     }
 
     public boolean isUnhappy() {
@@ -225,8 +208,6 @@ public class EntityWanderingTrader extends EntityAgeable implements INpc, IMerch
     public void onLivingUpdate() {
         super.onLivingUpdate();
         if (this.world.isRemote) {
-            double raw = this.groundSpeed();
-            this.gait += ((raw < 0.4D ? 0.0F : (float) raw) - this.gait) * 0.25F;
             return;
         }
         if (this.needsLlamas && this.world instanceof WorldServer) {
