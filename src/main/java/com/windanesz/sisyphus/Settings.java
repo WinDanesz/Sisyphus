@@ -1960,5 +1960,10 @@ public class Settings {
         @Config.Name("Noodle Caves")
         @Config.LangKey("settings.sisyphus:caves.noodle_caves")
         public boolean noodleCaves = true;
+
+        @Config.Comment("Fill the caves with water and lava at their own levels, with stone rims between them and lava lakes deep down. Turned off, the caves stay dry, with lava at the very bottom. Default: true")
+        @Config.Name("Aquifers")
+        @Config.LangKey("settings.sisyphus:caves.aquifers")
+        public boolean aquifers = true;
     }
 }

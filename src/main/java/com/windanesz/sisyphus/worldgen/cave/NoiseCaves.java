@@ -4,6 +4,7 @@ import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.worldgen.OctaveNoise;
 import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
+import com.windanesz.sisyphus.worldgen.TerrainSurface;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -48,6 +49,11 @@ public final class NoiseCaves {
     private static long passNanos;
     private static int passes;
 
+    final long seed;
+    final OctaveNoise aquiferBarrier;
+    final OctaveNoise aquiferFloodedness;
+    final OctaveNoise aquiferSpread;
+    final OctaveNoise aquiferLava;
     private final OctaveNoise caveCheese;
     private final OctaveNoise caveEntrance;
     private final OctaveNoise caveLayer;
@@ -70,6 +76,11 @@ public final class NoiseCaves {
     private final OctaveNoise noodleRidgeB;
 
     NoiseCaves(long seed) {
+        this.seed = seed;
+        this.aquiferBarrier = new OctaveNoise(seed, "aquifer_barrier", -3, 1);
+        this.aquiferFloodedness = new OctaveNoise(seed, "aquifer_fluid_level_floodedness", -7, 1);
+        this.aquiferSpread = new OctaveNoise(seed, "aquifer_fluid_level_spread", -5, 1);
+        this.aquiferLava = new OctaveNoise(seed, "aquifer_lava", -1, 1);
         this.caveCheese = new OctaveNoise(seed, "cave_cheese", -8, 0.5, 1, 2, 1, 2, 1, 0, 2, 0);
         this.caveEntrance = new OctaveNoise(seed, "cave_entrance", -7, 0.4, 0.5, 1);
         this.caveLayer = new OctaveNoise(seed, "cave_layer", -8, 1);
@@ -104,9 +115,14 @@ public final class NoiseCaves {
         return current;
     }
 
-    public static void carve(World world, ChunkPrimer primer, int chunkX, int chunkZ, Biome[] biomes) {
+    public static void carve(World world, ChunkPrimer primer, int chunkX, int chunkZ, Biome[] biomes, int seaLevel, IBlockState oceanBlock) {
         long start = System.nanoTime();
-        new Pass(of(world), primer, chunkX, chunkZ, TerrainShiftManager.of(world), world.getHeight(), biomes).run();
+        NoiseCaves noises = of(world);
+        int shift = TerrainShiftManager.of(world);
+        int height = world.getHeight();
+        Aquifer aquifer = new Aquifer(noises, chunkX, chunkZ, -shift, height - 1 - shift, seaLevel, oceanBlock,
+                Settings.worldGeneration.caves.aquifers ? TerrainSurface.of(world)::surface : null);
+        new Pass(noises, primer, chunkX, chunkZ, shift, height, biomes, aquifer).run();
         passNanos += System.nanoTime() - start;
         passes++;
     }
@@ -190,6 +206,7 @@ public final class NoiseCaves {
         private final int floor;
         private final int height;
         private final Biome[] biomes;
+        private final Aquifer aquifer;
         private final boolean cheeseCaves;
         private final boolean pillars;
         private final boolean spaghettiCaves;
@@ -202,7 +219,7 @@ public final class NoiseCaves {
         int rows;
         double[][] parts;
 
-        Pass(NoiseCaves noises, ChunkPrimer primer, int chunkX, int chunkZ, int shift, int height, Biome[] biomes) {
+        Pass(NoiseCaves noises, ChunkPrimer primer, int chunkX, int chunkZ, int shift, int height, Biome[] biomes, Aquifer aquifer) {
             this.noises = noises;
             this.primer = primer;
             this.x0 = chunkX * 16;
@@ -211,6 +228,7 @@ public final class NoiseCaves {
             this.floor = -shift;
             this.height = height;
             this.biomes = biomes;
+            this.aquifer = aquifer;
             Settings.Caves settings = Settings.worldGeneration.caves;
             this.cheeseCaves = settings.cheeseCaves;
             this.pillars = settings.pillars;
@@ -383,12 +401,11 @@ public final class NoiseCaves {
             }
         }
 
-        private IBlockState fill(int y) {
-            return y < this.floor + 10 ? Blocks.LAVA.getDefaultState() : Blocks.AIR.getDefaultState();
-        }
-
         void open(int lx, int wy, int lz, double density, boolean grass, Biome biome) {
-            IBlockState fill = this.fill(wy - this.shift);
+            IBlockState fill = this.aquifer.computeSubstance(this.x0 + lx, wy - this.shift, this.z0 + lz, density);
+            if (fill == null) {
+                return;
+            }
             boolean air = fill.getMaterial() == Material.AIR;
             if (air && this.nextToTerrainLiquid(lx, wy, lz)) {
                 return;
