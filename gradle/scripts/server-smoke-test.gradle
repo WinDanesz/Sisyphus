@@ -24,6 +24,9 @@ sourceSets {
     }
 }
 
+// With expanded_height_jar set, the server also loads Expanded World Height (see dependencies.gradle) and checks for a 512-block overworld
+def expandedHeightJar = findProperty('expanded_height_jar')?.toString()
+
 dependencies {
     // Only on the classpath of this server, not of runClient or runServer
     serverSmokeTestRuntime rfg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718')
@@ -70,7 +73,7 @@ class SmokeTestInput extends InputStream {
 
     /** Run once the server has started: /locate finds the structures of the mod, which a mixin adds to it, every loot table of the mod is loaded, then the areas are generated */
     static final List<String> SMOKE_COMMANDS = ['locate TrailRuins', 'locate OceanRuins', 'locate RuinedPortal', 'locate AbandonedCamp', 'smoketest_loot'] +
-            AREAS.collect { "smoketest_generate ${it.join(' ')}".toString() }
+            AREAS.collect { "smoketest_generate ${it.join(' ')}".toString() } + ['smoketest_height']
 
     final SmokeTestConsole console
     private final long deadline
@@ -243,6 +246,15 @@ tasks.register('serverSmokeTest', runTaskType, dedicatedServer).configure { task
                     problems << "the overworld area has no blocks of the mod: ${report.trim()}"
                 }
             }
+        }
+
+        // A block of the mod placed at the top of the overworld stays there, at 256 or at the 512 of Expanded World Height
+        String height = consoleLines.find { it.contains('Smoke test height: ') }
+        int expectedHeight = expandedHeightJar ? 512 : 256
+        if (height == null) {
+            problems << 'the world height was not checked'
+        } else if (!height.endsWith("height ${expectedHeight}, top block kept".toString())) {
+            problems << "expected an overworld ${expectedHeight} blocks tall: ${height.substring(height.indexOf('Smoke test height: ')).trim()}"
         }
 
         // Errors of the mod itself in the server log. Two threads sometimes write onto one line, so only the text after the ERROR
