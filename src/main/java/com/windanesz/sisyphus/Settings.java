@@ -525,7 +525,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:deepslate.enable_deepslate_generation")
         public boolean enableDeepslateGeneration = true;
 
-        @Config.Comment("The Y-level at which deepslate generation starts. Blocks below this level will be replaced with deepslate variants. Default: 20")
+        @Config.Comment("The Y-level at which deepslate generation starts. Blocks below this level will be replaced with deepslate variants. In worlds raised with Expanded World Height it counts from the old bottom of the world, and everything below that is deepslate too; 8 is the level of the latest Minecraft there. Default: 20")
         @Config.Name("Y-Level Threshold")
         @Config.RangeInt(min = 0, max = 255)
         @Config.LangKey("settings.sisyphus:deepslate.deepslate_y_threshold")
@@ -1864,5 +1864,16 @@ public class Settings {
         @Config.Name("Oceanic Expanse Integration")
         @Config.LangKey("settings.sisyphus:compatibility.oceanic_expanse_integration")
         public boolean oceanicExpanseIntegration = true;
+
+        @Config.Comment("When Expanded World Height makes the Overworld tall enough, raise new worlds by Terrain Shift blocks: the land, the sea, the ocean monuments and woodland mansions move up, the ores follow Ore Bands under World Generation, and the room left at the bottom is stone and deepslate down to the bedrock, as the deep layer of 1.18 and later. Worlds made before keep their shape. Default: true")
+        @Config.Name("Expanded World Height Integration")
+        @Config.LangKey("settings.sisyphus:compatibility.expanded_world_height_integration")
+        public boolean expandedWorldHeightIntegration = true;
+
+        @Config.Comment("How many blocks new worlds are raised by with Expanded World Height. At 64, y 0 of 1.18 and later is y 64 here, so the heights in this file, which count from there, are those of the latest Minecraft. It is never more than the height of the Overworld has room for. Only new worlds. Default: 64")
+        @Config.Name("Terrain Shift")
+        @Config.RangeInt(min = 0, max = 192)
+        @Config.LangKey("settings.sisyphus:compatibility.terrain_shift")
+        public int terrainShift = 64;
     }
 }

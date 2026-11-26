@@ -92,7 +92,7 @@ settings.sisyphus:deepslate.enable_deepslate=Deepslate
 settings.sisyphus:deepslate.enable_deepslate.tooltip=Master toggle for all deepslate content. When disabled, no deepslate blocks, items, recipes or ore dictionary entries are registered and deepslate world generation is skipped.
 settings.sisyphus:deepslate.enable_deepslate_generation=Deepslate Generation
 settings.sisyphus:deepslate.deepslate_y_threshold=Y-Level Threshold
-settings.sisyphus:deepslate.deepslate_y_threshold.tooltip=The Y-level at which deepslate generation starts. Blocks below this level will be replaced with deepslate variants.
+settings.sisyphus:deepslate.deepslate_y_threshold.tooltip=The Y-level at which deepslate generation starts. Blocks below this level will be replaced with deepslate variants. In worlds raised with Expanded World Height it counts from the old bottom of the world, and everything below that is deepslate too; 8 is the level of the latest Minecraft there.
 settings.sisyphus:deepslate.deepslate_transition_range=Transition Range
 settings.sisyphus:deepslate.deepslate_transition_range.tooltip=The range (in blocks) over which deepslate gradually replaces stone around the Y-threshold. 0 = instant transition, higher values = more gradual.
 settings.sisyphus:deepslate.deepslate_dimensions=Dimensions
@@ -513,6 +513,10 @@ settings.sisyphus:compatibility.fletchery_integration=Fletchery Integration
 settings.sisyphus:compatibility.fletchery_integration.tooltip=When Fletchery is installed, its fletching table, which has a screen, takes the place of the plain one of this mod, with the same recipe, in the recipes and in the villages. Set to false to keep the plain one.
 settings.sisyphus:compatibility.oceanic_expanse_integration=Oceanic Expanse Integration
 settings.sisyphus:compatibility.oceanic_expanse_integration.tooltip=When Oceanic Expanse is installed, ocean ruins get its drowned, which stay where they are put. Set to false to leave them out.
+settings.sisyphus:compatibility.expanded_world_height_integration=Expanded World Height Integration
+settings.sisyphus:compatibility.expanded_world_height_integration.tooltip=When Expanded World Height makes the Overworld tall enough, raise new worlds by Terrain Shift blocks: the land, the sea, the ocean monuments and woodland mansions move up, the ores follow Ore Bands under World Generation, and the room left at the bottom is stone and deepslate down to the bedrock, as the deep layer of 1.18 and later. Worlds made before keep their shape.
+settings.sisyphus:compatibility.terrain_shift=Terrain Shift
+settings.sisyphus:compatibility.terrain_shift.tooltip=How many blocks new worlds are raised by with Expanded World Height. At 64, y 0 of 1.18 and later is y 64 here, so the heights in this file, which count from there, are those of the latest Minecraft. It is never more than the height of the Overworld has room for. Only new worlds.
 
 tile.sisyphus:deepslate.name=Deepslate
 tile.sisyphus:cobbled_deepslate.name=Cobbled Deepslate

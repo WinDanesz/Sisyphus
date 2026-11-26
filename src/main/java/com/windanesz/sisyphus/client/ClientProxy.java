@@ -85,7 +85,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void handleServerSettingsPacket(PacketServerSettings.Message message) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
-            ServerSettings.setFromServer(message.showBrushingInJei, message.discWindUp, message.improvedMinecarts);
+            ServerSettings.setFromServer(message.showBrushingInJei, message.discWindUp, message.improvedMinecarts, message.terrainShift);
             ClientServerSettings.apply();
         });
     }

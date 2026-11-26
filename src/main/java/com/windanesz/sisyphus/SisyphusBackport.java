@@ -3,6 +3,7 @@ package com.windanesz.sisyphus;
 import com.windanesz.sisyphus.capability.FreezeCapability;
 import com.windanesz.sisyphus.command.CommandRegistry;
 import com.windanesz.sisyphus.integration.ModdedDeepslateOres;
+import com.windanesz.sisyphus.integration.expandedheight.SBExpandedHeightIntegration;
 import com.windanesz.sisyphus.integration.fletchery.SBFletcheryIntegration;
 import com.windanesz.sisyphus.integration.futuremc.SBFutureMCIntegration;
 import com.windanesz.sisyphus.integration.jei.SBJEIIntegration;
@@ -58,6 +59,7 @@ public class SisyphusBackport {
         SBFletcheryIntegration.init();
         SBFutureMCIntegration.init();
         SBOceanicExpanseIntegration.init();
+        SBExpandedHeightIntegration.init();
         SBJEIIntegration.init();
         ModTileEntities.register();
         FreezeCapability.register();

@@ -24,14 +24,16 @@ public class PacketServerSettings implements IMessageHandler<PacketServerSetting
         public boolean showBrushingInJei = true;
         public int discWindUp;
         public boolean improvedMinecarts;
+        public int terrainShift;
 
         public Message() {
         }
 
-        public Message(boolean showBrushingInJei, int discWindUp, boolean improvedMinecarts) {
+        public Message(boolean showBrushingInJei, int discWindUp, boolean improvedMinecarts, int terrainShift) {
             this.showBrushingInJei = showBrushingInJei;
             this.discWindUp = discWindUp;
             this.improvedMinecarts = improvedMinecarts;
+            this.terrainShift = terrainShift;
         }
 
         @Override
@@ -39,6 +41,7 @@ public class PacketServerSettings implements IMessageHandler<PacketServerSetting
             this.showBrushingInJei = buf.readBoolean();
             this.discWindUp = buf.readUnsignedByte();
             this.improvedMinecarts = buf.readBoolean();
+            this.terrainShift = buf.readUnsignedByte();
         }
 
         @Override
@@ -46,6 +49,7 @@ public class PacketServerSettings implements IMessageHandler<PacketServerSetting
             buf.writeBoolean(this.showBrushingInJei);
             buf.writeByte(this.discWindUp);
             buf.writeBoolean(this.improvedMinecarts);
+            buf.writeByte(this.terrainShift);
         }
     }
 }

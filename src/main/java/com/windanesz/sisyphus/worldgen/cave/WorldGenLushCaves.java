@@ -9,6 +9,7 @@ import com.windanesz.sisyphus.block.*;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.Quantiles;
+import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import com.windanesz.sisyphus.worldgen.WorldGenAzaleaTree;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
@@ -167,16 +168,16 @@ public class WorldGenLushCaves implements IWorldGenerator {
     }
 
     private static int top(World world, int x, int z) {
-        return Math.min(settings().maxHeight, world.getHeight(x, z) - 5);
+        return Math.min(settings().maxHeight + TerrainShiftManager.of(world), world.getHeight(x, z) - 5);
     }
 
-    private static int bottom() {
-        return Math.max(1, settings().minHeight);
+    private static int bottom(World world) {
+        return Math.max(1, settings().minHeight + TerrainShiftManager.of(world));
     }
 
     private static void poolsInColumn(World world, Random random, int x, int z) {
         double pools = settings().clayPools;
-        for (int y = top(world, x, z); y >= bottom(); y--) {
+        for (int y = top(world, x, z); y >= bottom(world); y--) {
             BlockPos floor = new BlockPos(x, y, z);
             if (chance(random, pools) && isGround(world.getBlockState(floor)) && world.isAirBlock(floor.up())
                     && world.isAirBlock(floor.up(2))) {
@@ -186,7 +187,7 @@ public class WorldGenLushCaves implements IWorldGenerator {
     }
 
     private static void decorateColumn(World world, Random random, int x, int z) {
-        for (int y = top(world, x, z); y >= bottom(); y--) {
+        for (int y = top(world, x, z); y >= bottom(world); y--) {
             BlockPos pos = new BlockPos(x, y, z);
             IBlockState state = world.getBlockState(pos);
             if (!isGround(state)) {
@@ -399,8 +400,8 @@ public class WorldGenLushCaves implements IWorldGenerator {
         if (rooted == null || hanging == null) {
             return;
         }
-        int top = Math.min(settings().maxHeight, world.getHeight(x, z) - 6);
-        for (int y = top; y > bottom() + 4; y--) {
+        int top = Math.min(settings().maxHeight + TerrainShiftManager.of(world), world.getHeight(x, z) - 6);
+        for (int y = top; y > bottom(world) + 4; y--) {
             BlockPos air = new BlockPos(x, y, z);
             BlockPos ceiling = air.up();
             if (!world.isAirBlock(air) || !isGround(world.getBlockState(ceiling))) {

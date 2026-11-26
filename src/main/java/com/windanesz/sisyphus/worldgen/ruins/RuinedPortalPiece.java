@@ -2,6 +2,7 @@ package com.windanesz.sisyphus.worldgen.ruins;
 
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.registry.ModBlocks;
+import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -349,7 +350,8 @@ public class RuinedPortalPiece extends StructureComponent {
                 }
                 break;
             case IN_MOUNTAIN:
-                start = withinInterval(random, 70, height - ySpan);
+                // y 70 of the latest Minecraft, where the old bottom of a raised world is y 0
+                start = withinInterval(random, 70 + TerrainShiftManager.of(world), height - ySpan);
                 break;
             case UNDERGROUND:
                 start = withinInterval(random, MIN_Y, height - ySpan);

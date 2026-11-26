@@ -5,6 +5,7 @@ import com.windanesz.sisyphus.api.CaveZone;
 import com.windanesz.sisyphus.api.CavesAPI;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketCaveColumns;
+import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -97,10 +98,12 @@ public final class CaveColumns {
         Biome[] biomes = new Biome[zones.size()];
         int[] minY = new int[zones.size()];
         int[] maxY = new int[zones.size()];
+        // Zone heights count from the old bottom of a raised world, as the rest of the config does
+        int shift = TerrainShiftManager.of(world);
         for (int i = 0; i < zones.size(); i++) {
             biomes[i] = zones.get(i).getBiome();
-            minY[i] = zones.get(i).getMinY(world);
-            maxY[i] = zones.get(i).getMaxY(world);
+            minY[i] = zones.get(i).getMinY(world) + shift;
+            maxY[i] = zones.get(i).getMaxY(world) + shift;
         }
         return new CaveColumns(biomes, minY, maxY, columns);
     }

@@ -9,6 +9,7 @@ import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.CavernNoise;
+import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockRedstoneOre;
@@ -305,13 +306,14 @@ public class WorldGenIceCaves implements IWorldGenerator {
         }
         boolean[] ice = new boolean[256];
         int[] tops = new int[256];
-        int bottom = Math.max(1, settings.minHeight);
+        int shift = TerrainShiftManager.of(world);
+        int bottom = Math.max(1, settings.minHeight + shift);
         int top = 0;
         for (int i = 0; i < 256; i++) {
             int x = x0 + (i & 15);
             int z = z0 + (i >> 4);
             ice[i] = isIce(world, x, z);
-            tops[i] = Math.min(settings.maxHeight, world.getHeight(x, z) - ROCK_ABOVE);
+            tops[i] = Math.min(settings.maxHeight + shift, world.getHeight(x, z) - ROCK_ABOVE);
             if (ice[i]) {
                 top = Math.max(top, tops[i]);
             }

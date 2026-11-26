@@ -133,7 +133,8 @@ public class WorldGenDeepslate implements IWorldGenerator {
         };
         int x = chunkX * 16;
         int z = chunkZ * 16;
-        convert(grid, world.getSeed(), x, z, x + REACH, z + REACH, Settings.deepslate.deepslateYThreshold, Settings.deepslate.deepslateTransitionRange, WorldGenDeepslate::deepslateFor);
+        int threshold = Settings.deepslate.deepslateYThreshold + TerrainShiftManager.of(world);
+        convert(grid, world.getSeed(), x, z, x + REACH, z + REACH, threshold, Settings.deepslate.deepslateTransitionRange, WorldGenDeepslate::deepslateFor);
     }
 
     /**

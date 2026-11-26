@@ -2,6 +2,7 @@ package com.windanesz.sisyphus.packet;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
@@ -25,18 +26,23 @@ public final class ServerSettings {
     @Nullable
     private static Boolean serverImprovedMinecarts;
 
+    private static int serverTerrainShift;
+
     private ServerSettings() {
     }
 
-    public static void setFromServer(@Nullable Boolean showBrushingInJei, @Nullable Integer discWindUp, @Nullable Boolean improvedMinecarts) {
+    public static void setFromServer(@Nullable Boolean showBrushingInJei, @Nullable Integer discWindUp, @Nullable Boolean improvedMinecarts, int terrainShift) {
         serverShowsBrushingInJei = showBrushingInJei;
         serverDiscWindUp = discWindUp;
         serverImprovedMinecarts = improvedMinecarts;
+        serverTerrainShift = terrainShift;
     }
 
     private static PacketServerSettings.Message current() {
+        MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
+        int terrainShift = server == null ? 0 : TerrainShiftManager.of(server.getWorld(0));
         return new PacketServerSettings.Message(Settings.compatibility.showBrushingInJei, Settings.items.throwingDiscs.windUp,
-                Settings.gameplay.minecarts.enableImprovedMovement);
+                Settings.gameplay.minecarts.enableImprovedMovement, terrainShift);
     }
 
     public static boolean showBrushingInJei() {
@@ -58,6 +64,10 @@ public final class ServerSettings {
     public static boolean improvedMinecarts() {
         Boolean server = serverImprovedMinecarts;
         return server != null ? server : Settings.gameplay.minecarts.enableImprovedMovement;
+    }
+
+    public static int terrainShift() {
+        return serverTerrainShift;
     }
 
     @SubscribeEvent

@@ -89,8 +89,9 @@ public class WorldGenGeodes implements IWorldGenerator {
             return;
         }
         // The heights that the center of a geode is at, both included
-        int minY = Math.min(Settings.worldGeneration.geodes.minHeight, Settings.worldGeneration.geodes.maxHeight);
-        int maxY = Math.max(Settings.worldGeneration.geodes.minHeight, Settings.worldGeneration.geodes.maxHeight);
+        int shift = TerrainShiftManager.of(world);
+        int minY = Math.min(Settings.worldGeneration.geodes.minHeight, Settings.worldGeneration.geodes.maxHeight) + shift;
+        int maxY = Math.max(Settings.worldGeneration.geodes.minHeight, Settings.worldGeneration.geodes.maxHeight) + shift;
         BlockPos center = new BlockPos(chunkX * 16 + 8 + random.nextInt(16), minY + random.nextInt(maxY - minY + 1), chunkZ * 16 + 8 + random.nextInt(16));
         generate(world, random, center);
     }
