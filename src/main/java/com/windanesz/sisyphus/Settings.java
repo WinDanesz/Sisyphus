@@ -1135,6 +1135,11 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:ores")
         public Ores ores = new Ores();
 
+        @Config.Comment("The caves of worlds raised with Expanded World Height: noise caves, aquifers and the carvers of the latest Minecraft, in place of the caves and ravines of 1.12. For new chunks, and none of it needs a restart.")
+        @Config.Name("Caves")
+        @Config.LangKey("settings.sisyphus:caves")
+        public Caves caves = new Caves();
+
         @Config.Comment("The ores, stones and crimson and warped patches that are put into the Nether. Each also needs its block to be turned on. For new chunks, and none of it needs a restart.")
         @Config.Name("Nether")
         @Config.LangKey("settings.sisyphus:nether_generation")
@@ -1922,5 +1927,38 @@ public class Settings {
                 "minecraft:stone:5, 64, uniform, 64, 128, 1/6, 0",
                 "minecraft:stone:5, 64, uniform, 0, 60, 2, 0"
         };
+    }
+
+    public static class Caves {
+
+        @Config.Comment("In worlds raised with Expanded World Height, make the caves of the latest Minecraft from the bedrock up, in place of the caves and ravines of 1.12: big cheese caves with pillars, long spaghetti tunnels, thin noodle caves, cave entrances on the surface, underground lakes of water and lava at their own levels, and the tunnels and canyons of 1.18 and later. Raised worlds only; others keep the caves of 1.12. The big caves of lush and ice zones are carved either way. Default: true")
+        @Config.Name("Enabled")
+        @Config.LangKey("settings.sisyphus:caves.enabled")
+        public boolean enabled = true;
+
+        @Config.Comment("The huge open caverns. Default: true")
+        @Config.Name("Cheese Caves")
+        @Config.LangKey("settings.sisyphus:caves.cheese_caves")
+        public boolean cheeseCaves = true;
+
+        @Config.Comment("The stone pillars from floor to ceiling in the cheese caves. Default: true")
+        @Config.Name("Pillars")
+        @Config.LangKey("settings.sisyphus:caves.pillars")
+        public boolean pillars = true;
+
+        @Config.Comment("The long, wide winding tunnels, some of which open onto the surface. Default: true")
+        @Config.Name("Spaghetti Caves")
+        @Config.LangKey("settings.sisyphus:caves.spaghetti_caves")
+        public boolean spaghettiCaves = true;
+
+        @Config.Comment("The openings from the surface down into the caves, besides the spaghetti tunnels that reach it. Default: true")
+        @Config.Name("Cave Entrances")
+        @Config.LangKey("settings.sisyphus:caves.cave_entrances")
+        public boolean caveEntrances = true;
+
+        @Config.Comment("The thin, squiggly tunnels, one to five blocks wide. Default: true")
+        @Config.Name("Noodle Caves")
+        @Config.LangKey("settings.sisyphus:caves.noodle_caves")
+        public boolean noodleCaves = true;
     }
 }

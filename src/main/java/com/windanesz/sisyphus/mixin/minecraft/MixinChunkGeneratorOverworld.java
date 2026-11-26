@@ -1,6 +1,7 @@
 package com.windanesz.sisyphus.mixin.minecraft;
 
 import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
+import com.windanesz.sisyphus.worldgen.cave.NoiseCaves;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.Chunk;
@@ -21,6 +22,9 @@ public abstract class MixinChunkGeneratorOverworld {
     @Final
     private World world;
 
+    @Shadow
+    private Biome[] biomesForGeneration;
+
     // The biomes fill the oceans and lay the beaches by the sea level, and the terrain is not raised yet at that point
     @Inject(method = "replaceBiomeBlocks", at = @At("HEAD"))
     private void sisyphus$lowerSeaLevel(int x, int z, ChunkPrimer primer, Biome[] biomes, CallbackInfo ci) {
@@ -35,6 +39,9 @@ public abstract class MixinChunkGeneratorOverworld {
     @Redirect(method = "generateChunk", at = @At(value = "NEW", target = "(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)Lnet/minecraft/world/chunk/Chunk;"))
     private Chunk sisyphus$raiseTerrain(World world, ChunkPrimer primer, int x, int z) {
         TerrainShiftManager.shiftPrimer(world, primer, x, z);
+        if (NoiseCaves.active(world)) {
+            NoiseCaves.carve(world, primer, x, z, this.biomesForGeneration);
+        }
         return new Chunk(world, primer, x, z);
     }
 }

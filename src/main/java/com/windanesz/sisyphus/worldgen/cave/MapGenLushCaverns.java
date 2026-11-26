@@ -35,6 +35,8 @@ public class MapGenLushCaverns extends MapGenBase {
     public static void onInitMapGen(InitMapGenEvent event) {
         if (event.getType() == InitMapGenEvent.EventType.CAVE && !(event.getNewGen() instanceof MapGenLushCaverns)) {
             event.setNewGen(new MapGenLushCaverns(event.getNewGen()));
+        } else if (event.getType() == InitMapGenEvent.EventType.RAVINE && !(event.getNewGen() instanceof Ravines)) {
+            event.setNewGen(new Ravines(event.getNewGen()));
         }
     }
 
@@ -59,7 +61,9 @@ public class MapGenLushCaverns extends MapGenBase {
 
     @Override
     public void generate(World world, int chunkX, int chunkZ, ChunkPrimer primer) {
-        this.inner.generate(world, chunkX, chunkZ, primer);
+        if (!NoiseCaves.active(world)) {
+            this.inner.generate(world, chunkX, chunkZ, primer);
+        }
         Map<CaveZone, Zone> zones = new HashMap<>();
         for (CaveZone zone : CavesAPI.getZones()) {
             BigCaves caves = zone.getBigCaves(world);
@@ -142,6 +146,23 @@ public class MapGenLushCaverns extends MapGenBase {
                         primer.setBlockState(lx, y, lz, air);
                     }
                 }
+            }
+        }
+    }
+
+    // Noise caves take the place of the ravines of 1.12 in the worlds they run in
+    private static final class Ravines extends MapGenBase {
+
+        private final MapGenBase inner;
+
+        Ravines(MapGenBase inner) {
+            this.inner = inner;
+        }
+
+        @Override
+        public void generate(World world, int chunkX, int chunkZ, ChunkPrimer primer) {
+            if (!NoiseCaves.active(world)) {
+                this.inner.generate(world, chunkX, chunkZ, primer);
             }
         }
     }

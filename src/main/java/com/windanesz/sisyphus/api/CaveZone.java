@@ -20,7 +20,7 @@ public interface CaveZone {
 
     int getMaxY(@Nonnull World world);
 
-    // The big caves carved into this zone's columns as chunks are generated, besides the tunnels of 1.12, or null for none. They are only
+    // The big caves carved into this zone's columns as chunks are generated, besides the other caves of the world, or null for none. They are only
     // carved by chunk generators that fire Forge's CAVE map gen event, which in vanilla is only the overworld one, and only out of stone
     @Nullable
     default BigCaves getBigCaves(@Nonnull World world) {
