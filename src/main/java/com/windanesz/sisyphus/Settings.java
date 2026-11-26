@@ -1965,5 +1965,23 @@ public class Settings {
         @Config.Name("Aquifers")
         @Config.LangKey("settings.sisyphus:caves.aquifers")
         public boolean aquifers = true;
+
+        @Config.Comment("In what percent of chunks the tunnels of 1.18 and later start, between the bottom and height 180. Default: 15.0")
+        @Config.Name("Tunnel Chance")
+        @Config.RangeDouble(min = 0.0D, max = 100.0D)
+        @Config.LangKey("settings.sisyphus:caves.tunnel_chance")
+        public double tunnelChance = 15.0D;
+
+        @Config.Comment("In what percent of chunks more of those tunnels start, below height 47. Default: 7.0")
+        @Config.Name("Deep Tunnel Chance")
+        @Config.RangeDouble(min = 0.0D, max = 100.0D)
+        @Config.LangKey("settings.sisyphus:caves.deep_tunnel_chance")
+        public double deepTunnelChance = 7.0D;
+
+        @Config.Comment("In what percent of chunks a canyon starts, between heights 10 and 67. Default: 1.0")
+        @Config.Name("Canyon Chance")
+        @Config.RangeDouble(min = 0.0D, max = 100.0D)
+        @Config.LangKey("settings.sisyphus:caves.canyon_chance")
+        public double canyonChance = 1.0D;
     }
 }

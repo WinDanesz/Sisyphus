@@ -9,7 +9,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
@@ -117,12 +116,14 @@ public final class NoiseCaves {
 
     public static void carve(World world, ChunkPrimer primer, int chunkX, int chunkZ, Biome[] biomes, int seaLevel, IBlockState oceanBlock) {
         long start = System.nanoTime();
+        Settings.Caves settings = Settings.worldGeneration.caves;
         NoiseCaves noises = of(world);
         int shift = TerrainShiftManager.of(world);
         int height = world.getHeight();
-        Aquifer aquifer = new Aquifer(noises, chunkX, chunkZ, -shift, height - 1 - shift, seaLevel, oceanBlock,
-                Settings.worldGeneration.caves.aquifers ? TerrainSurface.of(world)::surface : null);
-        new Pass(noises, primer, chunkX, chunkZ, shift, height, biomes, aquifer).run();
+        Aquifer aquifer = new Aquifer(noises, chunkX, chunkZ, -shift, height - 1 - shift, seaLevel, oceanBlock, settings.aquifers ? TerrainSurface.of(world)::surface : null);
+        Pass pass = new Pass(noises, primer, chunkX, chunkZ, shift, height, biomes, aquifer);
+        pass.run();
+        pass.applyMask(CaveCarvers.mask(world.getSeed(), chunkX, chunkZ, -shift, height, settings.tunnelChance, settings.deepTunnelChance, settings.canyonChance));
         passNanos += System.nanoTime() - start;
         passes++;
     }
@@ -397,6 +398,29 @@ public final class NoiseCaves {
                 double density = this.density(lx, y, lz, top - this.shift + 0.5D - y);
                 if (density <= 0.0D) {
                     this.open(lx, wy, lz, density, grass, biome);
+                }
+            }
+        }
+
+        // As the latest Minecraft fills what its carvers dig, through the aquifer at density 0, but leaving air alone
+        void applyMask(CaveCarvers.Mask mask) {
+            BitSet bits = mask.bits;
+            for (int lx = 0; lx < 16; lx++) {
+                for (int lz = 0; lz < 16; lz++) {
+                    Biome biome = this.biomes[lz * 16 + lx];
+                    boolean grass = false;
+                    int base = (lx * 16 + lz) * mask.depth;
+                    for (int i = bits.previousSetBit(base + mask.depth - 1); i >= base; i = bits.previousSetBit(i - 1)) {
+                        int wy = i - base + mask.floor + this.shift;
+                        IBlockState state = this.primer.getBlockState(lx, wy, lz);
+                        if (!carvable(state, this.primer.getBlockState(lx, wy + 1, lz), biome)) {
+                            continue;
+                        }
+                        if (state.getBlock() == Blocks.GRASS || state.getBlock() == Blocks.MYCELIUM) {
+                            grass = true;
+                        }
+                        this.open(lx, wy, lz, 0.0D, grass, biome);
+                    }
                 }
             }
         }
