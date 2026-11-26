@@ -38,8 +38,6 @@ public final class NoiseCaves {
     private static final int CELL_Y = 8;
     // What a turned-off part is set to, as the latest Minecraft does for the parts it leaves out
     private static final double OFF = 1.0E6D;
-    // How fast the stand-in for sloped_cheese grows per block under the surface
-    private static final double DEPTH_RATE = 0.17D;
 
     @Nullable
     private static World cavesWorld;
@@ -213,6 +211,10 @@ public final class NoiseCaves {
         private final boolean spaghettiCaves;
         private final boolean caveEntrances;
         private final boolean noodleCaves;
+        private final double size;
+        private final double cheeseShift;
+        // How fast the stand-in for sloped_cheese grows per block under the surface, so that it leaves the near-surface rule at the surface rock
+        private final double depthRate;
         private final int[] tops = new int[256];
         // The fluids this pass put in, which the guard against the fluids of the 1.12 terrain leaves out
         private final BitSet placed = new BitSet();
@@ -236,6 +238,9 @@ public final class NoiseCaves {
             this.spaghettiCaves = settings.spaghettiCaves;
             this.caveEntrances = settings.caveEntrances;
             this.noodleCaves = settings.noodleCaves;
+            this.size = settings.caveSize;
+            this.cheeseShift = (100.0D - settings.cavernOpenness) / 100.0D * 0.2D;
+            this.depthRate = 1.5625D / settings.surfaceRock;
         }
 
         void run() {
@@ -279,31 +284,34 @@ public final class NoiseCaves {
             }
         }
 
-        private void fillCorner(int index, double x, double y, double z) {
+        private void fillCorner(int index, double wx, double y, double wz) {
             NoiseCaves n = this.noises;
-            double entrance = this.caveEntrances ? n.caveEntrance.get(x * 0.75D, y * 0.5D, z * 0.75D) + 0.37D + gradient(y, -10.0D, 0.3D, 30.0D, 0.0D) : OFF;
+            double x = wx / this.size;
+            double ny = y / this.size;
+            double z = wz / this.size;
+            double entrance = this.caveEntrances ? n.caveEntrance.get(x * 0.75D, ny * 0.5D, z * 0.75D) + 0.37D + gradient(y, -10.0D, 0.3D, 30.0D, 0.0D) : OFF;
             double tunnels = OFF;
             double flat = OFF;
             if (this.spaghettiCaves) {
-                double roughness = (-0.05D * n.spaghettiRoughnessModulator.get(x, y, z) - 0.05D) * (Math.abs(n.spaghettiRoughness.get(x, y, z)) - 0.4D);
-                double rarity = n.spaghetti3dRarity.get(x * 2.0D, y, z * 2.0D);
-                double widest = Math.max(Math.abs(spaghetti3d(n.spaghetti3d1, rarity, x, y, z)), Math.abs(spaghetti3d(n.spaghetti3d2, rarity, x, y, z)));
-                tunnels = roughness + clamp(widest + (-0.011500001D * n.spaghetti3dThickness.get(x, y, z) - 0.0765D), -1.0D, 1.0D);
-                double thickness = -0.34999996D * n.spaghetti2dThickness.get(x * 2.0D, y, z * 2.0D) - 0.95D;
+                double roughness = (-0.05D * n.spaghettiRoughnessModulator.get(x, ny, z) - 0.05D) * (Math.abs(n.spaghettiRoughness.get(x, ny, z)) - 0.4D);
+                double rarity = n.spaghetti3dRarity.get(x * 2.0D, ny, z * 2.0D);
+                double widest = Math.max(Math.abs(spaghetti3d(n.spaghetti3d1, rarity, x, ny, z)), Math.abs(spaghetti3d(n.spaghetti3d2, rarity, x, ny, z)));
+                tunnels = roughness + clamp(widest + (-0.011500001D * n.spaghetti3dThickness.get(x, ny, z) - 0.0765D), -1.0D, 1.0D);
+                double thickness = -0.34999996D * n.spaghetti2dThickness.get(x * 2.0D, ny, z * 2.0D) - 0.95D;
                 double elevation = 8.0D * n.spaghetti2dElevation.get(x, z) + gradient(y, -64.0D, 8.0D, 320.0D, -40.0D);
                 double level = cube(Math.abs(elevation) + thickness);
-                double sides = Math.abs(n.spaghetti2d(n.spaghetti2dModulator.get(x * 2.0D, y, z * 2.0D), x, y, z)) + 0.083D * thickness;
+                double sides = Math.abs(n.spaghetti2d(n.spaghetti2dModulator.get(x * 2.0D, ny, z * 2.0D), x, ny, z)) + 0.083D * thickness;
                 flat = clamp(Math.max(sides, level), -1.0D, 1.0D) + roughness;
             }
             double cheese = OFF;
             if (this.cheeseCaves) {
-                double layer = n.caveLayer.get(x, y * 8.0D, z);
-                cheese = 4.0D * layer * layer + clamp(n.caveCheese.get(x, y * 0.6666666666666666D, z) + 0.27D, -1.0D, 1.0D);
+                double layer = n.caveLayer.get(x, ny * 8.0D, z);
+                cheese = 4.0D * layer * layer + clamp(n.caveCheese.get(x, ny * 0.6666666666666666D, z) + 0.27D, -1.0D, 1.0D) + this.cheeseShift;
             }
             double pillar = -OFF;
             if (this.pillars) {
-                double p = (2.0D * n.pillar.get(x * 25.0D, y * 0.3D, z * 25.0D) + (-n.pillarRareness.get(x, y, z) - 1.0D))
-                        * cube(0.55D * n.pillarThickness.get(x, y, z) + 0.55D);
+                double p = (2.0D * n.pillar.get(x * 25.0D, ny * 0.3D, z * 25.0D) + (-n.pillarRareness.get(x, ny, z) - 1.0D))
+                        * cube(0.55D * n.pillarThickness.get(x, ny, z) + 0.55D);
                 pillar = p < 0.03D ? -OFF : p;
             }
             double[][] parts = this.parts;
@@ -311,7 +319,7 @@ public final class NoiseCaves {
             parts[C][index] = cheese;
             parts[S][index] = flat;
             parts[V0][index] = Math.max(Math.min(Math.min(cheese, parts[E][index]), flat), pillar);
-            parts[NT][index] = this.noodleCaves && this.inNoodleRange(y) ? n.noodle.get(x, y, z) : -1.0D;
+            parts[NT][index] = this.noodleCaves && this.inNoodleRange(y) ? n.noodle.get(x, ny, z) : -1.0D;
         }
 
         private boolean inNoodleRange(double y) {
@@ -322,14 +330,15 @@ public final class NoiseCaves {
         private void fillNoodle(int index) {
             int cy = index % this.rows;
             int column = index / this.rows;
-            double x = this.x0 + column / 5 * CELL_XZ;
             double y = this.minCornerY + cy * CELL_Y;
-            double z = this.z0 + column % 5 * CELL_XZ;
+            double x = (this.x0 + column / 5 * CELL_XZ) / this.size;
+            double ny = y / this.size;
+            double z = (this.z0 + column % 5 * CELL_XZ) / this.size;
             NoiseCaves n = this.noises;
             boolean in = this.inNoodleRange(y);
-            this.parts[NTH][index] = in ? -0.025D * n.noodleThickness.get(x, y, z) - 0.075D : 0.0D;
-            this.parts[NA][index] = in ? n.noodleRidgeA.get(x * 2.6666666666666665D, y * 2.6666666666666665D, z * 2.6666666666666665D) : 0.0D;
-            this.parts[NB][index] = in ? n.noodleRidgeB.get(x * 2.6666666666666665D, y * 2.6666666666666665D, z * 2.6666666666666665D) : 0.0D;
+            this.parts[NTH][index] = in ? -0.025D * n.noodleThickness.get(x, ny, z) - 0.075D : 0.0D;
+            this.parts[NA][index] = in ? n.noodleRidgeA.get(x * 2.6666666666666665D, ny * 2.6666666666666665D, z * 2.6666666666666665D) : 0.0D;
+            this.parts[NB][index] = in ? n.noodleRidgeB.get(x * 2.6666666666666665D, ny * 2.6666666666666665D, z * 2.6666666666666665D) : 0.0D;
         }
 
         private void fillNoodleCell(int base) {
@@ -363,7 +372,7 @@ public final class NoiseCaves {
             double fx = (lx & 3) / (double) CELL_XZ;
             double fy = (dy & 7) / (double) CELL_Y;
             double fz = (lz & 3) / (double) CELL_XZ;
-            double sc = DEPTH_RATE * depth;
+            double sc = this.depthRate * depth;
             double density;
             if (sc < 1.5625D) {
                 density = Math.min(sc, 5.0D * this.lerp3(E, base, fx, fy, fz));

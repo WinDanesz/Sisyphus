@@ -1961,6 +1961,24 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:caves.noodle_caves")
         public boolean noodleCaves = true;
 
+        @Config.Comment("How big the noise caves are: 1 is the latest Minecraft, 2 makes the caverns, tunnels and pillars twice as large and further apart, 0.5 half as large. Default: 1.0")
+        @Config.Name("Cave Size")
+        @Config.RangeDouble(min = 0.5D, max = 2.0D)
+        @Config.LangKey("settings.sisyphus:caves.cave_size")
+        public double caveSize = 1.0D;
+
+        @Config.Comment("How much of the rock the big cheese caverns open: 100 is the latest Minecraft, higher makes them bigger and more common, lower rarer, and 0 leaves only a few. Default: 100.0")
+        @Config.Name("Cavern Openness")
+        @Config.RangeDouble(min = 0.0D, max = 200.0D)
+        @Config.LangKey("settings.sisyphus:caves.cavern_openness")
+        public double cavernOpenness = 100.0D;
+
+        @Config.Comment("How many blocks of rock stay between the ground and the big caverns and flat tunnels under it. Cave entrances, the winding spaghetti tunnels and noodle caves still reach the surface. The latest Minecraft keeps about 9. Default: 9")
+        @Config.Name("Surface Rock")
+        @Config.RangeInt(min = 3, max = 32)
+        @Config.LangKey("settings.sisyphus:caves.surface_rock")
+        public int surfaceRock = 9;
+
         @Config.Comment("Fill the caves with water and lava at their own levels, with stone rims between them and lava lakes deep down. Turned off, the caves stay dry, with lava at the very bottom. Default: true")
         @Config.Name("Aquifers")
         @Config.LangKey("settings.sisyphus:caves.aquifers")
