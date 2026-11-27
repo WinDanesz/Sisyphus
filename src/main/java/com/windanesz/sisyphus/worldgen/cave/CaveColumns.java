@@ -19,6 +19,7 @@ import net.minecraftforge.event.world.ChunkDataEvent;
 import net.minecraftforge.event.world.ChunkWatchEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import javax.annotation.Nonnull;
@@ -178,7 +179,7 @@ public final class CaveColumns {
             return;
         }
         for (int i = 0; i < this.biomes.length; i++) {
-            buf.writeShort(Biome.getIdForBiome(this.biomes[i]));
+            ByteBufUtils.writeVarInt(buf, Biome.getIdForBiome(this.biomes[i]), 5);
             buf.writeInt(this.minY[i]);
             buf.writeInt(this.maxY[i]);
         }
@@ -195,7 +196,7 @@ public final class CaveColumns {
         int[] minY = new int[count];
         int[] maxY = new int[count];
         for (int i = 0; i < count; i++) {
-            found[i] = Biome.getBiome(buf.readShort());
+            found[i] = Biome.getBiome(ByteBufUtils.readVarInt(buf, 5));
             minY[i] = buf.readInt();
             maxY[i] = buf.readInt();
         }
