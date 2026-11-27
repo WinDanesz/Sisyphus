@@ -1,7 +1,7 @@
 package com.windanesz.sisyphus.worldgen;
 
 import com.windanesz.sisyphus.SisyphusBackport;
-import com.windanesz.sisyphus.mixin.minecraft.AccessorChunkGeneratorOverworld;
+import com.windanesz.sisyphus.mixin.minecraft.worldgen.AccessorChunkGeneratorOverworld;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.ChunkGeneratorOverworld;

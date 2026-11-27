@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.worldgen;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.integration.expandedheight.SBExpandedHeightIntegration;
+import com.windanesz.sisyphus.packet.ServerSettings;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
@@ -74,6 +75,11 @@ public class TerrainShiftManager extends WorldSavedData {
 
     public static int of(World world) {
         return world == shiftedWorld ? currentShift : 0;
+    }
+
+    // For code with no world at hand: the shift of the server's overworld, or on a client of another server the one that server sent
+    public static int overworldShift() {
+        return currentShift > 0 ? currentShift : ServerSettings.terrainShift();
     }
 
     public static void lowerSeaLevel(World world) {
