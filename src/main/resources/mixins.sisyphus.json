@@ -29,7 +29,6 @@
         "minecraft.item.MixinItemStack",
         "minecraft.tileentity.MixinTileEntityJukebox",
         "minecraft.world.MixinBiome",
-        "minecraft.world.MixinChunk",
         "minecraft.world.MixinWorldServer",
         "minecraft.worldgen.AccessorChunkGeneratorOverworld",
         "minecraft.worldgen.MixinChunkGeneratorOverworld",

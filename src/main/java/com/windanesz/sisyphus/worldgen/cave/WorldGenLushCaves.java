@@ -1,15 +1,13 @@
 package com.windanesz.sisyphus.worldgen.cave;
 
+import com.windanesz.biomesbelow.api.BigCaves;
+import com.windanesz.biomesbelow.api.CaveDecoration;
+import com.windanesz.biomesbelow.api.CaveZone;
+import com.windanesz.biomesbelow.api.CaveZones;
 import com.windanesz.sisyphus.Settings;
-import com.windanesz.sisyphus.api.BigCaves;
-import com.windanesz.sisyphus.api.CaveZone;
-import com.windanesz.sisyphus.api.CavesAPI;
-import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.block.*;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
-import com.windanesz.sisyphus.worldgen.Quantiles;
-import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import com.windanesz.sisyphus.worldgen.WorldGenAzaleaTree;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
@@ -19,22 +17,14 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
-import net.minecraft.world.chunk.IChunkProvider;
-import net.minecraft.world.gen.IChunkGenerator;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.common.IWorldGenerator;
 
 import java.util.*;
 
-public class WorldGenLushCaves implements IWorldGenerator {
+public class WorldGenLushCaves {
 
-    private static final double FIRST_SCALE = 192.0D;
-    private static final double SECOND_SCALE = 64.0D;
+    public static CaveZone ZONE;
 
-    private static Quantiles zoneQuantiles;
     private static Block deepslate;
     private static Block rootedDirt;
 
@@ -46,100 +36,14 @@ public class WorldGenLushCaves implements IWorldGenerator {
         return random.nextDouble() * 100.0D < percent;
     }
 
-    private static double cell(long seed, int cx, int cz) {
-        Random random = new Random(seed ^ cx * 341873128712L ^ cz * 132897987541L);
-        random.nextDouble();
-        return random.nextDouble();
-    }
-
-    private static double smooth(double t) {
-        return t * t * (3.0D - 2.0D * t);
-    }
-
-    private static double noise(long seed, int x, int z, double scale) {
-        double gx = x / scale;
-        double gz = z / scale;
-        int x0 = (int) Math.floor(gx);
-        int z0 = (int) Math.floor(gz);
-        double tx = smooth(gx - x0);
-        double tz = smooth(gz - z0);
-        double top = cell(seed, x0, z0) * (1 - tx) + cell(seed, x0 + 1, z0) * tx;
-        double bottom = cell(seed, x0, z0 + 1) * (1 - tx) + cell(seed, x0 + 1, z0 + 1) * tx;
-        return top * (1 - tz) + bottom * tz;
-    }
-
-    /**
-     * Between 0 and 1.
-     */
-    public static double strength(long seed, int x, int z) {
-        return strength(seed, x, z, settings().zoneSize);
-    }
-
-    static double strength(long seed, int x, int z, double size) {
-        return 0.75D * noise(seed, x, z, FIRST_SCALE * size) + 0.25D * noise(seed ^ 0x5DEECE66DL, x, z, SECOND_SCALE * size);
-    }
-
-    /**
-     * Sampled once, with its own seed. About 0.75 for the default coverage of 7.5%.
-     */
-    public static double threshold() {
-        return threshold(settings().zoneCoverage / 100.0D);
-    }
-
-    /**
-     * The strength above which this share of all places is.
-     */
-    static double threshold(double share) {
-        if (zoneQuantiles == null) {
-            double[] samples = new double[400 * 400];
-            int i = 0;
-            for (int a = 0; a < 400; a++) {
-                for (int b = 0; b < 400; b++) {
-                    samples[i++] = strength(1L, a * 53 - 10000, b * 47 - 10000, 1.0D);
-                }
-            }
-            zoneQuantiles = new Quantiles(samples);
-        }
-        return zoneQuantiles.top(share);
-    }
-
-    public static boolean isLush(long seed, int x, int z) {
-        return strength(seed, x, z) >= threshold();
-    }
-
-    public static final CaveZone ZONE = new CaveZone() {
-        @Override
-        public Biome getBiome() {
-            return ModBiomes.lush_caves;
-        }
-
-        @Override
-        public boolean claims(World world, int x, int z) {
-            return settings().enabled && Settings.allowsDimension(settings().dimensions, world) && ground() != null && isLush(world.getSeed(), x, z);
-        }
-
-        @Override
-        public int getMinY(World world) {
-            return settings().minHeight;
-        }
-
-        @Override
-        public int getMaxY(World world) {
-            return settings().maxHeight;
-        }
-
-        @Override
-        public BigCaves getBigCaves(World world) {
-            Settings.LushCaves settings = settings();
-            if (!settings.enabled || !settings.enableBigCaves || !Settings.allowsDimension(settings.dimensions, world) || ground() == null) {
-                return null;
-            }
-            return new BigCaves(settings.bigCaveOpenness, settings.bigCaveSize, settings.bigCaveMinHeight, settings.bigCaveMaxHeight, settings.bigCaveRoof);
-        }
-    };
-
-    private static boolean ownsColumn(World world, int x, int z) {
-        return CavesAPI.getColumnZone(world, x, z) == ZONE;
+    public static void register() {
+        ZONE = CaveZones.builder(ModBiomes.lush_caves).priority(-100)
+                .dimensions(world -> Settings.allowsDimension(settings().dimensions, world)).enabled(world -> settings().enabled && ground() != null)
+                .patches(world -> settings().zoneSize, world -> settings().zoneCoverage).salt(0L)
+                .minY(world -> settings().minHeight).maxY(world -> settings().maxHeight).belowGround(5)
+                .bigCaves(world -> settings().enableBigCaves ? new BigCaves(settings().bigCaveOpenness, settings().bigCaveSize,
+                        settings().bigCaveMinHeight, settings().bigCaveMaxHeight, settings().bigCaveRoof) : null)
+                .decorator(8, WorldGenLushCaves::decorate).register();
     }
 
     static Block ground() {
@@ -167,17 +71,9 @@ public class WorldGenLushCaves implements IWorldGenerator {
         return state.getMaterial() == Material.WATER;
     }
 
-    private static int top(World world, int x, int z) {
-        return Math.min(settings().maxHeight + TerrainShiftManager.of(world), world.getHeight(x, z) - 5);
-    }
-
-    private static int bottom(World world) {
-        return Math.max(1, settings().minHeight + TerrainShiftManager.of(world));
-    }
-
-    private static void poolsInColumn(World world, Random random, int x, int z) {
+    private static void poolsInColumn(World world, Random random, int x, int z, int top, int bottom) {
         double pools = settings().clayPools;
-        for (int y = top(world, x, z); y >= bottom(world); y--) {
+        for (int y = top; y >= bottom; y--) {
             BlockPos floor = new BlockPos(x, y, z);
             if (chance(random, pools) && isGround(world.getBlockState(floor)) && world.isAirBlock(floor.up())
                     && world.isAirBlock(floor.up(2))) {
@@ -186,8 +82,8 @@ public class WorldGenLushCaves implements IWorldGenerator {
         }
     }
 
-    private static void decorateColumn(World world, Random random, int x, int z) {
-        for (int y = top(world, x, z); y >= bottom(world); y--) {
+    private static void decorateColumn(World world, Random random, int x, int z, int top, int bottom) {
+        for (int y = top; y >= bottom; y--) {
             BlockPos pos = new BlockPos(x, y, z);
             IBlockState state = world.getBlockState(pos);
             if (!isGround(state)) {
@@ -394,14 +290,13 @@ public class WorldGenLushCaves implements IWorldGenerator {
         }
     }
 
-    private static void rootedAzaleaTree(World world, Random random, int x, int z) {
+    private static void rootedAzaleaTree(World world, Random random, int x, int z, int top, int bottom) {
         Block rooted = block("rooted_dirt");
         Block hanging = block("hanging_roots");
         if (rooted == null || hanging == null) {
             return;
         }
-        int top = Math.min(settings().maxHeight + TerrainShiftManager.of(world), world.getHeight(x, z) - 6);
-        for (int y = top; y > bottom(world) + 4; y--) {
+        for (int y = top; y > bottom + 4; y--) {
             BlockPos air = new BlockPos(x, y, z);
             BlockPos ceiling = air.up();
             if (!world.isAirBlock(air) || !isGround(world.getBlockState(ceiling))) {
@@ -457,47 +352,37 @@ public class WorldGenLushCaves implements IWorldGenerator {
         }
     }
 
-    @Override
-    public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
-        if (!Settings.allowsDimension(Settings.worldGeneration.lushCaves.dimensions, world) || !Settings.worldGeneration.lushCaves.enabled || ground() == null) {
-            return;
-        }
-        long seed = world.getSeed();
-        int x0 = chunkX * 16 + 8;
-        int z0 = chunkZ * 16 + 8;
-        // The zones are big, so if none of the corners, the middles of the sides and the middle is in one, the chunk is not
-        boolean inZone = false;
-        for (int i = 0; i < 9 && !inZone; i++) {
-            inZone = isLush(seed, x0 + (i % 3) * 8 - (i % 3 == 2 ? 1 : 0), z0 + (i / 3) * 8 - (i / 3 == 2 ? 1 : 0));
-        }
-        if (!inZone) {
-            return;
-        }
+    private static void decorate(CaveDecoration d) {
+        World world = d.getWorld();
+        Random random = d.getRandom();
         boolean[] lush = new boolean[256];
         for (int i = 0; i < 256; i++) {
-            lush[i] = ownsColumn(world, x0 + (i & 15), z0 + (i >> 4));
+            lush[i] = d.owns(i & 15, i >> 4);
         }
         deepslate = block("deepslate");
         rootedDirt = block("rooted_dirt");
         // The pools come first, and the moss does not cover their clay, as in the game
         for (int i = 0; i < 256; i++) {
             if (lush[i]) {
-                poolsInColumn(world, random, x0 + (i & 15), z0 + (i >> 4));
+                int lx = i & 15;
+                int lz = i >> 4;
+                poolsInColumn(world, random, d.getX(lx), d.getZ(lz), d.getTop(lx, lz), d.getBottom(lx, lz));
             }
         }
         for (int i = 0; i < 256; i++) {
             if (lush[i]) {
-                decorateColumn(world, random, x0 + (i & 15), z0 + (i >> 4));
+                int lx = i & 15;
+                int lz = i >> 4;
+                decorateColumn(world, random, d.getX(lx), d.getZ(lz), d.getTop(lx, lz), d.getBottom(lx, lz));
             }
         }
         double trees = settings().rootedAzaleaTrees;
         for (int i = (int) trees + (random.nextDouble() < trees - (int) trees ? 1 : 0); i > 0; i--) {
-            int x = x0 + 3 + random.nextInt(10);
-            int z = z0 + 3 + random.nextInt(10);
-            if (ownsColumn(world, x, z)) {
-                rootedAzaleaTree(world, random, x, z);
+            int lx = 3 + random.nextInt(10);
+            int lz = 3 + random.nextInt(10);
+            if (d.owns(lx, lz)) {
+                rootedAzaleaTree(world, random, d.getX(lx), d.getZ(lz), d.getTop(lx, lz) - 1, d.getBottom(lx, lz));
             }
         }
-        MinecraftForge.EVENT_BUS.post(new DecorateCaveEvent(world, random, new ChunkPos(chunkX, chunkZ), ZONE));
     }
 }

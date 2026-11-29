@@ -1,22 +1,20 @@
 package com.windanesz.sisyphus.worldgen.cave;
 
+import com.windanesz.biomesbelow.api.BigCaves;
+import com.windanesz.biomesbelow.api.CaveDecoration;
+import com.windanesz.biomesbelow.api.CaveZone;
+import com.windanesz.biomesbelow.api.CaveZones;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
-import com.windanesz.sisyphus.api.BigCaves;
-import com.windanesz.sisyphus.api.CaveZone;
-import com.windanesz.sisyphus.api.CavesAPI;
-import com.windanesz.sisyphus.api.DecorateCaveEvent;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.CavernNoise;
-import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockRedstoneOre;
 import net.minecraft.block.BlockStone;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -24,15 +22,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
-import net.minecraft.world.chunk.IChunkProvider;
-import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.common.IWorldGenerator;
 import net.minecraftforge.oredict.OreDictionary;
 
 import javax.annotation.Nullable;
@@ -43,7 +36,7 @@ import java.util.Random;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
-public class WorldGenIceCaves implements IWorldGenerator {
+public class WorldGenIceCaves {
 
     private static final long SALT = 0x1CEC4E5L;
     // The game normalises its noise to a spread of a third of its octave amplitudes (0.675 + 0.169 for ice_cave_gradient), which leaves
@@ -64,6 +57,8 @@ public class WorldGenIceCaves implements IWorldGenerator {
     private static String[] biomesRead;
     private static String[] excludedBiomesRead;
 
+    public static CaveZone ZONE;
+
     private static CavernNoise bandLarge;
     private static CavernNoise bandSmall;
     private static long bandSeed;
@@ -73,61 +68,21 @@ public class WorldGenIceCaves implements IWorldGenerator {
         return Settings.worldGeneration.iceCaves;
     }
 
-    static double threshold() {
-        return WorldGenLushCaves.threshold(settings().zoneCoverage / 100.0D);
+    public static void register() {
+        ZONE = CaveZones.builder(ModBiomes.ice_caves).priority(-200)
+                .dimensions(world -> Settings.allowsDimension(settings().dimensions, world)).enabled(world -> settings().enabled)
+                .patches(world -> settings().zoneSize, world -> settings().zoneCoverage).salt(SALT)
+                .filter((world, x, z) -> !WorldGenLushCaves.ZONE.claims(world, x, z)).underBiomes(WorldGenIceCaves::isIceBiome)
+                .minY(world -> settings().minHeight).maxY(world -> settings().maxHeight).belowGround(ROCK_ABOVE)
+                // The halls of the lush caves, kept inside the height of the ice zone and clear of the lava below 11
+                .bigCaves(world -> settings().enableBigCaves ? new BigCaves(45.0D, 1.2D, Math.max(14, settings().minHeight + 6),
+                        settings().maxHeight - 2, ROCK_ABOVE) : null)
+                .decorator(9, WorldGenIceCaves::decorate).register();
     }
 
-    static double strength(long seed, int x, int z) {
-        return WorldGenLushCaves.strength(seed ^ SALT, x, z, settings().zoneSize);
-    }
-
-    public static final CaveZone ZONE = new CaveZone() {
-        @Override
-        public Biome getBiome() {
-            return ModBiomes.ice_caves;
-        }
-
-        @Override
-        public boolean claims(World world, int x, int z) {
-            return claimsColumn(world, x, z);
-        }
-
-        @Override
-        public int getMinY(World world) {
-            return settings().minHeight;
-        }
-
-        @Override
-        public int getMaxY(World world) {
-            return settings().maxHeight;
-        }
-
-        // The halls of the lush caves, kept inside the height of the ice zone and clear of the lava below 11
-        @Override
-        public BigCaves getBigCaves(World world) {
-            Settings.IceCaves settings = settings();
-            if (!settings.enabled || !settings.enableBigCaves || !Settings.allowsDimension(settings.dimensions, world)) {
-                return null;
-            }
-            return new BigCaves(45.0D, 1.2D, Math.max(14, settings.minHeight + 6), settings.maxHeight - 2, ROCK_ABOVE);
-        }
-    };
-
-    // Lush zones, and those of other mods, take the place of ice ones where they meet
+    // Lush zones take the place of ice ones where they meet, and so do the zones of other mods where their heights overlap
     public static boolean isIce(World world, int x, int z) {
-        return CavesAPI.getColumnZone(world, x, z) == ZONE;
-    }
-
-    private static boolean claimsColumn(World world, int x, int z) {
-        Settings.IceCaves settings = settings();
-        if (!settings.enabled || !Settings.allowsDimension(settings.dimensions, world)) {
-            return false;
-        }
-        long seed = world.getSeed();
-        if (strength(seed, x, z) < threshold()) {
-            return false;
-        }
-        return isIceBiome(world.getBiomeProvider().getBiome(new BlockPos(x, 0, z), Biomes.PLAINS));
+        return CaveZones.ownsColumn(world, ZONE, x, z);
     }
 
     // The lists are read again whenever the config gives new ones
@@ -286,47 +241,34 @@ public class WorldGenIceCaves implements IWorldGenerator {
         return false;
     }
 
-    @Override
-    public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
-        Settings.IceCaves settings = settings();
-        if (!settings.enabled || !Settings.allowsDimension(settings.dimensions, world)) {
-            return;
-        }
+    private static void decorate(CaveDecoration d) {
+        World world = d.getWorld();
         IBlockState packedIce = Blocks.PACKED_ICE.getDefaultState();
         IBlockState calcite = state("calcite");
-        int x0 = chunkX * 16 + 8;
-        int z0 = chunkZ * 16 + 8;
-        // The zones are big, so if none of the corners, the middles of the sides and the middle is in one, the chunk is not
-        boolean inZone = false;
-        for (int i = 0; i < 9 && !inZone; i++) {
-            inZone = isIce(world, x0 + (i % 3) * 8 - (i % 3 == 2 ? 1 : 0), z0 + (i / 3) * 8 - (i / 3 == 2 ? 1 : 0));
-        }
-        if (!inZone) {
-            return;
-        }
         boolean[] ice = new boolean[256];
         int[] tops = new int[256];
-        int shift = TerrainShiftManager.of(world);
-        int bottom = Math.max(1, settings.minHeight + shift);
-        int top = 0;
+        int bottom = Integer.MAX_VALUE;
+        int top = Integer.MIN_VALUE;
         for (int i = 0; i < 256; i++) {
-            int x = x0 + (i & 15);
-            int z = z0 + (i >> 4);
-            ice[i] = isIce(world, x, z);
-            tops[i] = Math.min(settings.maxHeight + shift, world.getHeight(x, z) - ROCK_ABOVE);
+            int lx = i & 15;
+            int lz = i >> 4;
+            ice[i] = d.owns(lx, lz);
+            tops[i] = d.getTop(lx, lz);
             if (ice[i]) {
+                bottom = Math.min(bottom, d.getBottom(lx, lz));
                 top = Math.max(top, tops[i]);
             }
         }
         if (top < bottom) {
             return;
         }
-        this.replaceRock(world, ice, tops, x0, z0, bottom, top, calcite == null ? packedIce : calcite, packedIce);
-        this.decorate(world, random, ice, x0, z0, bottom, top);
-        MinecraftForge.EVENT_BUS.post(new DecorateCaveEvent(world, random, new ChunkPos(chunkX, chunkZ), ZONE));
+        int x0 = d.getX(0);
+        int z0 = d.getZ(0);
+        replaceRock(world, ice, tops, x0, z0, bottom, top, calcite == null ? packedIce : calcite, packedIce);
+        decorate(world, d.getRandom(), ice, x0, z0, bottom, top);
     }
 
-    private void replaceRock(World world, boolean[] ice, int[] tops, int x0, int z0, int bottom, int top, IBlockState calcite, IBlockState packedIce) {
+    private static void replaceRock(World world, boolean[] ice, int[] tops, int x0, int z0, int bottom, int top, IBlockState calcite, IBlockState packedIce) {
         int height = top - bottom + 3;
         boolean[] shell = new boolean[18 * 18 * height];
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -379,17 +321,17 @@ public class WorldGenIceCaves implements IWorldGenerator {
         }
     }
 
-    private boolean inZone(boolean[] ice, int x0, int z0, int x, int z) {
+    private static boolean inZone(boolean[] ice, int x0, int z0, int x, int z) {
         int lx = x - x0;
         int lz = z - z0;
         return lx >= 0 && lx < 16 && lz >= 0 && lz < 16 && ice[lz * 16 + lx];
     }
 
-    private BlockPos randomPos(Random random, int x0, int z0, int bottom, int top) {
+    private static BlockPos randomPos(Random random, int x0, int z0, int bottom, int top) {
         return new BlockPos(x0 + random.nextInt(16), bottom + random.nextInt(top - bottom + 1), z0 + random.nextInt(16));
     }
 
-    private void decorate(World world, Random random, boolean[] ice, int x0, int z0, int bottom, int top) {
+    private static void decorate(World world, Random random, boolean[] ice, int x0, int z0, int bottom, int top) {
         Settings.IceCaves settings = settings();
         // The ice_cave_ore_andesite, _diorite and _gravel features: 2 andesite and 2 diorite blobs per chunk low down and gravel all through,
         // only in ice and calcite. Size 33, not the game's 64, so they stay in the loaded chunks

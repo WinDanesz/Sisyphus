@@ -47,6 +47,18 @@ repositories {
 dependencies {
     // AzureLib animates the panda, the fox and the wandering trader. It is a required dependency of the mod.
     implementation rfg.deobf('mod.azure.azurelib:azurelib-forge-1.12.2:1.1.5')
+    // Biomes Below API gives the lush and ice caves their biomes and big caves. It is a required dependency of the mod. Until it is
+    // published, the build uses the dev jar at biomes_below_jar (set in ~/.gradle/gradle.properties) when that is set, so a rebuild of
+    // the API is picked up without publishing, or else the copy publishToMavenLocal put in the local Maven repository.
+    def biomesBelowJar = findProperty('biomes_below_jar')?.toString()
+    if (biomesBelowJar) {
+        if (!file(biomesBelowJar).isFile()) {
+            throw new GradleException("biomes_below_jar points to ${biomesBelowJar}, which does not exist. Build Biomes Below API, or remove the property.")
+        }
+        implementation files(biomesBelowJar)
+    } else {
+        implementation rfg.deobf('com.windanesz.biomesbelow:biomesbelowapi:1.0.0')
+    }
     // The recipe lists of the workstations are shown in Just Enough Items, which is not needed to play. The same file is used by the
     // game in the dev environment.
     compileOnly rfg.deobf('curse.maven:jei-238222:3043174')

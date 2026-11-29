@@ -1,5 +1,6 @@
 package com.windanesz.sisyphus;
 
+import com.windanesz.biomesbelow.api.CaveZones;
 import com.windanesz.sisyphus.capability.FreezeCapability;
 import com.windanesz.sisyphus.command.CommandRegistry;
 import com.windanesz.sisyphus.integration.ModdedDeepslateOres;
@@ -13,6 +14,7 @@ import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.recipe.StrippingRecipes;
 import com.windanesz.sisyphus.registry.*;
 import com.windanesz.sisyphus.sisyphus.Tags;
+import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import com.windanesz.sisyphus.worldgen.WorldGenDeepslate;
 import com.windanesz.sisyphus.worldgen.WorldGenGeodes;
 import com.windanesz.sisyphus.worldgen.WorldGenNetherFungi;
@@ -20,7 +22,7 @@ import com.windanesz.sisyphus.worldgen.WorldGenNetherOres;
 import com.windanesz.sisyphus.worldgen.WorldGenOres;
 import com.windanesz.sisyphus.worldgen.WorldGenPowderSnow;
 import com.windanesz.sisyphus.worldgen.camps.WorldGenAbandonedCamps;
-import com.windanesz.sisyphus.worldgen.cave.MapGenLushCaverns;
+import com.windanesz.sisyphus.worldgen.cave.NoiseCaves;
 import com.windanesz.sisyphus.worldgen.cave.WorldGenIceCaves;
 import com.windanesz.sisyphus.worldgen.cave.WorldGenLushCaves;
 import com.windanesz.sisyphus.worldgen.ruins.WorldGenRuins;
@@ -33,7 +35,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import org.apache.logging.log4j.Logger;
 
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "1.12.2",
-        dependencies = "required-after:azurelib@[1.1.5,)")
+        dependencies = "required-after:azurelib@[1.1.5,);required-after:biomesbelowapi@[1.0.0,)")
 public class SisyphusBackport {
 
     public static final String MODID = Tags.MOD_ID;
@@ -64,7 +66,7 @@ public class SisyphusBackport {
         SBJEIIntegration.init();
         ModTileEntities.register();
         FreezeCapability.register();
-        MinecraftForge.TERRAIN_GEN_BUS.register(MapGenLushCaverns.class);
+        MinecraftForge.TERRAIN_GEN_BUS.register(NoiseCaves.VanillaCaves.class);
         MinecraftForge.ORE_GEN_BUS.register(WorldGenOres.class);
         WorldGenRuins.registerStructures();
         proxy.registerRenderers();
@@ -73,14 +75,16 @@ public class SisyphusBackport {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         // First, where the ores of 1.12 are made, so the caves after it cut through them
+        // Below the zones of other mods, which get priority 0 unless they ask for another
+        WorldGenLushCaves.register();
+        // After the lush caves, which take the place of ice where they meet, and before the deepslate, which the stone left in the ice turns to
+        WorldGenIceCaves.register();
+        CaveZones.registerHeightOffset(TerrainShiftManager::of);
         GameRegistry.registerWorldGenerator(new WorldGenOres(), 0);
         GameRegistry.registerWorldGenerator(new WorldGenRuins(), 4);
         GameRegistry.registerWorldGenerator(new WorldGenNetherOres(), 5);
         GameRegistry.registerWorldGenerator(new WorldGenNetherFungi(), 6);
         GameRegistry.registerWorldGenerator(new WorldGenGeodes(), 7);
-        GameRegistry.registerWorldGenerator(new WorldGenLushCaves(), 8);
-        // After the lush caves, which take the place of ice where they meet, and before the deepslate, which the stone left in the ice turns to
-        GameRegistry.registerWorldGenerator(new WorldGenIceCaves(), 9);
         GameRegistry.registerWorldGenerator(new WorldGenPowderSnow(), 10);
         GameRegistry.registerWorldGenerator(new WorldGenAbandonedCamps(), Integer.MAX_VALUE - 1);
         // Runs last, so the ores of other mods are already there to be swapped

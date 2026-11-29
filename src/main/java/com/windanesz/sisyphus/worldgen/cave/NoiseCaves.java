@@ -12,6 +12,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
+import net.minecraft.world.gen.MapGenBase;
+import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -464,6 +466,32 @@ public final class NoiseCaves {
         private boolean terrainLiquid(int lx, int wy, int lz) {
             return lx >= 0 && lx < 16 && lz >= 0 && lz < 16 && wy >= 0 && wy < this.height && this.primer.getBlockState(lx, wy, lz).getMaterial().isLiquid()
                     && !this.placed.get(this.index(lx, wy, lz));
+        }
+    }
+
+    // Noise caves take the place of the caves and ravines of 1.12 in the worlds they run in. Registered on the terrain gen bus at the normal
+    // priority, so the big caves of Biomes Below API, which wrap last, still run around it
+    public static final class VanillaCaves extends MapGenBase {
+
+        private final MapGenBase inner;
+
+        VanillaCaves(MapGenBase inner) {
+            this.inner = inner;
+        }
+
+        @SubscribeEvent
+        public static void onInitMapGen(InitMapGenEvent event) {
+            InitMapGenEvent.EventType type = event.getType();
+            if ((type == InitMapGenEvent.EventType.CAVE || type == InitMapGenEvent.EventType.RAVINE) && !(event.getNewGen() instanceof VanillaCaves)) {
+                event.setNewGen(new VanillaCaves(event.getNewGen()));
+            }
+        }
+
+        @Override
+        public void generate(World world, int chunkX, int chunkZ, ChunkPrimer primer) {
+            if (!active(world)) {
+                this.inner.generate(world, chunkX, chunkZ, primer);
+            }
         }
     }
 }

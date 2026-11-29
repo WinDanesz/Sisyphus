@@ -15,7 +15,6 @@ import com.windanesz.sisyphus.entity.projectile.EntityIceBall;
 import com.windanesz.sisyphus.entity.projectile.EntityPiercingArrow;
 import com.windanesz.sisyphus.entity.projectile.EntityThrowingDisc;
 import com.windanesz.sisyphus.item.ItemLeatherHorseArmor;
-import com.windanesz.sisyphus.packet.PacketCaveColumns;
 import com.windanesz.sisyphus.packet.PacketFreezeSync;
 import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
 import com.windanesz.sisyphus.packet.PacketMinecartSteps;
@@ -26,7 +25,6 @@ import com.windanesz.sisyphus.registry.ModEnchantments;
 import com.windanesz.sisyphus.registry.ModItems;
 import com.windanesz.sisyphus.tileentity.*;
 import com.windanesz.sisyphus.util.MinecartMovement;
-import com.windanesz.sisyphus.worldgen.cave.CaveColumnsHolder;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderFallingBlock;
@@ -41,7 +39,6 @@ import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.world.ColorizerGrass;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeColorHelper;
-import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 
@@ -97,21 +94,6 @@ public class ClientProxy extends CommonProxy {
             FreezeCapability freeze = mc.world == null ? null : FreezeCapability.get(mc.world.getEntityByID(message.entityId));
             if (freeze != null) {
                 freeze.setFromServer(message.ticksFrozen, message.hasEffect, message.converting);
-            }
-        });
-    }
-
-    @Override
-    public void handleCaveColumnsPacket(PacketCaveColumns.Message message) {
-        Minecraft mc = Minecraft.getMinecraft();
-        mc.addScheduledTask(() -> {
-            Chunk chunk = mc.world == null ? null : mc.world.getChunkProvider().getLoadedChunk(message.chunkX, message.chunkZ);
-            if (chunk instanceof CaveColumnsHolder) {
-                ((CaveColumnsHolder) chunk).sisyphus$setCaveColumns(message.columns);
-                // So that the grass and leaves are tinted again
-                int x = message.chunkX << 4;
-                int z = message.chunkZ << 4;
-                mc.world.markBlockRangeForRenderUpdate(x, 0, z, x + 15, mc.world.getHeight() - 1, z + 15);
             }
         });
     }
