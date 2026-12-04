@@ -64,8 +64,7 @@ dependencies {
     compileOnly rfg.deobf('curse.maven:jei-238222:3043174')
     runtimeOnly rfg.deobf('curse.maven:jei-238222:3043174')
     // Expanded World Height makes the overworld 512 blocks tall. It is on neither CurseForge nor Modrinth, so the dev runs load its dev
-    // jar from expanded_height_jar (set in ~/.gradle/gradle.properties) when that is set. It needs ConfigAnytime and the MixinBooter 10
-    // API; MixinBooter 10 replaces the 9.1 of the dev runs on the runtime classpath only, so the mod still compiles against 9.1.
+    // jar from expanded_height_jar (set in ~/.gradle/gradle.properties) when that is set. It needs ConfigAnytime and MixinBooter 10.
     def expandedHeightJar = findProperty('expanded_height_jar')?.toString()
     if (expandedHeightJar) {
         if (!file(expandedHeightJar).isFile()) {
@@ -73,8 +72,11 @@ dependencies {
         }
         runtimeOnly files(expandedHeightJar)
         runtimeOnly 'com.cleanroommc:configanytime:3.0'
-        runtimeOnly('zone.rong:mixinbooter:10.7') { transitive = false }
     }
+    // Roughly Enough IDs rewrites how chunks store biome IDs, so the dev runs load it to keep the cave biomes working with it. It needs
+    // MixinBooter 10, which replaces the 9.1 of the dev runs on the runtime classpath only, so the mod still compiles against 9.1.
+    runtimeOnly rfg.deobf('maven.modrinth:reid:2.3.1')
+    runtimeOnly('zone.rong:mixinbooter:10.7') { transitive = false }
     // FermiumBooter is only needed to compile the hook that registers the mixins with it when it is installed in place of MixinBooter.
     // It is never loaded without it, and it is not shipped or needed to play.
     compileOnly 'maven.modrinth:fermiumbooter:1.6.4'
