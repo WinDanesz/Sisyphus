@@ -40,7 +40,7 @@ public final class ArchaeologySites {
         if (block == Blocks.AIR || (box != null && !box.isVecInside(pos))) {
             return;
         }
-        world.setBlockState(pos, block.getDefaultState(), 2);
+        world.setBlockState(pos, block.getDefaultState(), WorldGenDeepslate.SET_FLAGS);
         TileEntity tile = world.getTileEntity(pos);
         if (tile instanceof TileEntityBrushable) {
             // The seed of the loot is the position, as in the game

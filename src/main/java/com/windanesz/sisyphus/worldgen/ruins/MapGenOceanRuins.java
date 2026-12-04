@@ -4,6 +4,7 @@ import com.windanesz.sisyphus.Settings;
 import net.minecraft.init.Biomes;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -13,11 +14,12 @@ import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
 import net.minecraftforge.common.BiomeDictionary;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class MapGenOceanRuins extends MapGenStructure {
+public class MapGenOceanRuins extends MapGenStructure implements RuinBuildManager.Deferred {
 
     public static final String NAME = "SBOceanRuins";
 
@@ -83,6 +85,12 @@ public class MapGenOceanRuins extends MapGenStructure {
         return findNearestStructurePosBySpacing(world, this, pos, spacing(), separation(), SALT, false, 100, findUnexplored);
     }
 
+    @Nullable
+    @Override
+    public StructureStart startAt(int chunkX, int chunkZ) {
+        return this.structureMap.get(ChunkPos.asLong(chunkX, chunkZ));
+    }
+
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ) {
         Biome biome = this.world.getBiomeProvider().getBiome(new BlockPos(chunkX * 16 + 8, 0, chunkZ * 16 + 8));
@@ -140,19 +148,26 @@ public class MapGenOceanRuins extends MapGenStructure {
 
         @Override
         public void generateStructure(World world, Random random, StructureBoundingBox box) {
-            // Every piece finds the floor before any is built, so that none of them stands on another, and is then built whole
-            List<RuinPiece> settled = new ArrayList<>();
+            List<RuinPiece> unbuilt = new ArrayList<>();
             for (StructureComponent component : this.components) {
-                if (component instanceof RuinPiece && ((RuinPiece) component).settleIfNeeded(world, box)) {
-                    settled.add((RuinPiece) component);
+                if (component instanceof RuinPiece && ((RuinPiece) component).needsBuild()) {
+                    unbuilt.add((RuinPiece) component);
                 }
             }
-            List<BlockPos> placed = new ArrayList<>();
-            for (RuinPiece piece : settled) {
-                piece.buildWhole(world, random, placed);
-            }
-            if (!placed.isEmpty()) {
-                RuinPiece.removeFloatingBlocks(world, placed);
+            if (RuinBuildManager.isBuilding(this)) {
+                // Every piece finds the floor before any is built, so that none of them stands on another, and is then built whole
+                for (RuinPiece piece : unbuilt) {
+                    piece.settle(world);
+                }
+                List<BlockPos> placed = new ArrayList<>();
+                for (RuinPiece piece : unbuilt) {
+                    piece.buildWhole(world, random, placed);
+                }
+                if (!placed.isEmpty()) {
+                    RuinPiece.removeFloatingBlocks(world, placed);
+                }
+            } else if (!unbuilt.isEmpty()) {
+                RuinBuildManager.schedule(world, WorldGenRuins.OCEAN_RUINS, this);
             }
             this.updateBoundingBox();
             super.generateStructure(world, random, box);

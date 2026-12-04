@@ -20,6 +20,10 @@ public class WorldGenRuins implements IWorldGenerator {
     public static final String LOCATE_OCEAN_RUINS = "OceanRuins";
     public static final String LOCATE_RUINED_PORTALS = "RuinedPortal";
 
+    static final int TRAIL_RUINS = 0;
+    static final int OCEAN_RUINS = 1;
+    static final int RUINED_PORTALS = 2;
+
     private static final Map<World, MapGenStructure[]> GENERATORS = new WeakHashMap<>();
 
     public static void registerStructures() {
@@ -93,6 +97,12 @@ public class WorldGenRuins implements IWorldGenerator {
 
     private static boolean structuresIn(World world) {
         return world.getWorldInfo().isMapFeaturesEnabled() && world.getWorldType() != WorldType.FLAT;
+    }
+
+    @Nullable
+    static MapGenStructure generator(World world, int index) {
+        boolean enabled = index == TRAIL_RUINS ? trailRuinsIn(world) : index == OCEAN_RUINS ? oceanRuinsIn(world) : index == RUINED_PORTALS && ruinedPortalsIn(world);
+        return enabled ? generators(world)[index] : null;
     }
 
     private static MapGenStructure[] generators(World world) {

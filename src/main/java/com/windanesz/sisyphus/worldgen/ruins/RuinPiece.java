@@ -4,6 +4,7 @@ import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.integration.oceanicexpanse.SBOceanicExpanseIntegration;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.ArchaeologySites;
+import com.windanesz.sisyphus.worldgen.WorldGenDeepslate;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDirt;
 import net.minecraft.block.material.Material;
@@ -91,7 +92,7 @@ public class RuinPiece extends StructureComponent {
         }
         for (BlockPos pos : ruin) {
             if (!held.contains(pos)) {
-                world.setBlockState(pos, pos.getY() > world.getSeaLevel() ? Blocks.AIR.getDefaultState() : Blocks.WATER.getDefaultState(), 2);
+                world.setBlockState(pos, pos.getY() > world.getSeaLevel() ? Blocks.AIR.getDefaultState() : Blocks.WATER.getDefaultState(), WorldGenDeepslate.SET_FLAGS);
             }
         }
     }
@@ -187,7 +188,7 @@ public class RuinPiece extends StructureComponent {
             if (table != null) {
                 ArchaeologySites.placeSuspicious(world, null, pos, ModBlocks.get(OCEAN_WARM.equals(this.processors) ? "suspicious_sand" : "suspicious_gravel"), table);
             } else {
-                world.setBlockState(pos, RuinTemplate.rotate(state, this.rotation), 2);
+                world.setBlockState(pos, RuinTemplate.rotate(state, this.rotation), WorldGenDeepslate.SET_FLAGS);
             }
             if (placed != null) {
                 placed.add(pos);
@@ -266,7 +267,7 @@ public class RuinPiece extends StructureComponent {
 
     private void handleMarker(World world, Random random, BlockPos pos, String metadata) {
         if ("chest".equals(metadata)) {
-            world.setBlockState(pos, Blocks.CHEST.getDefaultState(), 2);
+            world.setBlockState(pos, Blocks.CHEST.getDefaultState(), WorldGenDeepslate.SET_FLAGS);
             TileEntity tile = world.getTileEntity(pos);
             if (tile instanceof TileEntityChest) {
                 ((TileEntityChest) tile).setLootTable(new ResourceLocation(SisyphusBackport.MODID, this.large ? "chests/underwater_ruin_big" : "chests/underwater_ruin_small"),
@@ -274,27 +275,22 @@ public class RuinPiece extends StructureComponent {
             }
         } else if ("drowned".equals(metadata)) {
             // There are no drowned in 1.12: the marker is water, or air above the sea, with the drowned of Oceanic Expanse when it is there
-            world.setBlockState(pos, pos.getY() > world.getSeaLevel() ? Blocks.AIR.getDefaultState() : Blocks.WATER.getDefaultState(), 2);
+            world.setBlockState(pos, pos.getY() > world.getSeaLevel() ? Blocks.AIR.getDefaultState() : Blocks.WATER.getDefaultState(), WorldGenDeepslate.SET_FLAGS);
             SBOceanicExpanseIntegration.spawnDrowned(world, pos);
         }
+    }
+
+    public boolean needsBuild() {
+        return this.isOcean() && !this.built;
     }
 
     /**
      * The start settles all its pieces before any is built, so that the stacked pieces of a cold ruin find the same floor.
      */
-    public boolean settleIfNeeded(World world, StructureBoundingBox box) {
-        if (!this.isOcean() || this.levelled || !this.boundingBox.intersectsWith(box.minX, box.minZ, box.maxX, box.maxZ)) {
-            return false;
+    public void settle(World world) {
+        if (!this.levelled) {
+            this.settleOnOceanFloor(world);
         }
-        for (int chunkX = this.boundingBox.minX >> 4; chunkX <= this.boundingBox.maxX >> 4; chunkX++) {
-            for (int chunkZ = this.boundingBox.minZ >> 4; chunkZ <= this.boundingBox.maxZ >> 4; chunkZ++) {
-                if (!world.isChunkGeneratedAt(chunkX, chunkZ)) {
-                    return false;
-                }
-            }
-        }
-        this.settleOnOceanFloor(world);
-        return true;
     }
 
     public void buildWhole(World world, Random random, List<BlockPos> placed) {

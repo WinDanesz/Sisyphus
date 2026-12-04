@@ -10,6 +10,7 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.structure.MapGenStructure;
@@ -29,7 +30,7 @@ import javax.annotation.Nullable;
 import java.util.Random;
 
 @Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
-public class MapGenRuinedPortals extends MapGenStructure {
+public class MapGenRuinedPortals extends MapGenStructure implements RuinBuildManager.Deferred {
 
     public static final String NAME = "SBRuinedPortal";
     public static final ResourceLocation LOOT_TABLE = new ResourceLocation(SisyphusBackport.MODID, "chests/ruined_portal");
@@ -139,6 +140,12 @@ public class MapGenRuinedPortals extends MapGenStructure {
         return findNearestStructurePosBySpacing(world, this, pos, spacing(), separation(), SALT, false, 100, findUnexplored);
     }
 
+    @Nullable
+    @Override
+    public StructureStart startAt(int chunkX, int chunkZ) {
+        return this.structureMap.get(ChunkPos.asLong(chunkX, chunkZ));
+    }
+
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ) {
         Setup[] setups = setupsFor(biomeAt(this.world, chunkX, chunkZ));
@@ -208,10 +215,19 @@ public class MapGenRuinedPortals extends MapGenStructure {
 
         @Override
         public void generateStructure(World world, Random random, StructureBoundingBox box) {
+            boolean building = RuinBuildManager.isBuilding(this);
+            boolean unbuilt = false;
             for (StructureComponent component : this.components) {
-                if (component instanceof RuinedPortalPiece) {
-                    ((RuinedPortalPiece) component).buildIfReady(world, box);
+                if (component instanceof RuinedPortalPiece && ((RuinedPortalPiece) component).needsBuild()) {
+                    if (building) {
+                        ((RuinedPortalPiece) component).buildWhole(world);
+                    } else {
+                        unbuilt = true;
+                    }
                 }
+            }
+            if (unbuilt) {
+                RuinBuildManager.schedule(world, WorldGenRuins.RUINED_PORTALS, this);
             }
             this.updateBoundingBox();
             super.generateStructure(world, random, box);

@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.worldgen.ruins;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
+import com.windanesz.sisyphus.worldgen.WorldGenDeepslate;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -307,22 +308,15 @@ public class RuinedPortalPiece extends StructureComponent {
         return true;
     }
 
-    public boolean buildIfReady(World world, StructureBoundingBox box) {
-        if (this.built || !this.boundingBox.intersectsWith(box.minX, box.minZ, box.maxX, box.maxZ)) {
-            return false;
-        }
-        for (int chunkX = this.boundingBox.minX >> 4; chunkX <= this.boundingBox.maxX >> 4; chunkX++) {
-            for (int chunkZ = this.boundingBox.minZ >> 4; chunkZ <= this.boundingBox.maxZ >> 4; chunkZ++) {
-                if (!world.isChunkGeneratedAt(chunkX, chunkZ)) {
-                    return false;
-                }
-            }
-        }
+    public boolean needsBuild() {
+        return !this.built;
+    }
+
+    public void buildWhole(World world) {
         Random random = new Random(this.seed);
         this.settle(world, random);
         this.build(world, random);
         this.built = true;
-        return true;
     }
 
     private void settle(World world, Random random) {
@@ -383,7 +377,7 @@ public class RuinedPortalPiece extends StructureComponent {
             BlockPos pos = this.worldPos(info.pos);
             IBlockState state = this.process(world, random, pos, template.getState(info.state));
             if (state != null) {
-                world.setBlockState(pos, RuinTemplate.rotate(state.withMirror(this.mirror), this.rotation), 2);
+                world.setBlockState(pos, RuinTemplate.rotate(state.withMirror(this.mirror), this.rotation), WorldGenDeepslate.SET_FLAGS);
             }
         }
         for (RuinTemplate.Marker marker : template.getMarkers()) {
@@ -548,9 +542,9 @@ public class RuinedPortalPiece extends StructureComponent {
             return;
         }
         if (!this.cold && random.nextFloat() < 0.07F) {
-            world.setBlockState(pos, Blocks.MAGMA.getDefaultState(), 2);
+            world.setBlockState(pos, Blocks.MAGMA.getDefaultState(), WorldGenDeepslate.SET_FLAGS);
         } else {
-            world.setBlockState(pos, Blocks.NETHERRACK.getDefaultState(), 2);
+            world.setBlockState(pos, Blocks.NETHERRACK.getDefaultState(), WorldGenDeepslate.SET_FLAGS);
         }
     }
 
@@ -562,14 +556,14 @@ public class RuinedPortalPiece extends StructureComponent {
         EnumFacing side = EnumFacing.HORIZONTALS[random.nextInt(4)];
         BlockPos next = pos.offset(side);
         if (world.isAirBlock(next) && state.getBlockFaceShape(world, pos, side) == BlockFaceShape.SOLID) {
-            world.setBlockState(next, Blocks.VINE.getDefaultState().withProperty(BlockVine.getPropertyFor(side.getOpposite()), true), 2);
+            world.setBlockState(next, Blocks.VINE.getDefaultState().withProperty(BlockVine.getPropertyFor(side.getOpposite()), true), WorldGenDeepslate.SET_FLAGS);
         }
     }
 
     private void maybeAddLeavesAbove(World world, Random random, BlockPos pos) {
         if (random.nextFloat() < 0.5F && world.getBlockState(pos).getBlock() == Blocks.NETHERRACK && world.isAirBlock(pos.up())) {
             world.setBlockState(pos.up(), Blocks.LEAVES.getDefaultState().withProperty(BlockOldLeaf.VARIANT, BlockPlanks.EnumType.JUNGLE)
-                    .withProperty(BlockLeaves.DECAYABLE, false).withProperty(BlockLeaves.CHECK_DECAY, false), 2);
+                    .withProperty(BlockLeaves.DECAYABLE, false).withProperty(BlockLeaves.CHECK_DECAY, false), WorldGenDeepslate.SET_FLAGS);
         }
     }
 

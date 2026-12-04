@@ -57,7 +57,7 @@ public class TileEntityBrushable extends TileEntity {
     public void setLootTable(ResourceLocation table, long seed) {
         this.lootTable = table;
         this.lootTableSeed = seed;
-        this.markDirty();
+        // No markDirty: worldgen sets it right after placing the block, and its comparator update would load the next chunk
     }
 
     @Nullable
