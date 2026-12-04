@@ -1115,6 +1115,11 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:geodes")
         public Geodes geodes = new Geodes();
 
+        @Config.Comment("The fossils of the latest Minecraft in deserts and swamps: skeletons of bone with coal ore at any depth, and deep ones with diamond ore in the deepslate. For new chunks, and none of it needs a restart.")
+        @Config.Name("Fossils")
+        @Config.LangKey("settings.sisyphus:fossils")
+        public Fossils fossils = new Fossils();
+
         @Config.Comment("Whether lush caves are made, and how: how much of the world they are, their size, their big caves and how thickly they are covered. All of it is for new chunks, and none of it needs a restart.")
         @Config.Name("Lush Caves")
         @Config.LangKey("settings.sisyphus:lush_caves")
@@ -1328,6 +1333,44 @@ public class Settings {
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:geodes.dimensions")
         public int[] dimensions = new int[]{0};
+    }
+
+    public static class Fossils {
+
+        @Config.Comment("Make the fossils of the latest Minecraft in place of those of 1.12 in deserts and swamps, in new chunks. Turned off, the fossils of 1.12 are made, always 15 to 24 blocks under the surface. Default: true")
+        @Config.Name("Enabled")
+        @Config.LangKey("settings.sisyphus:fossils.enabled")
+        public boolean enabled = true;
+
+        @Config.Comment("One desert or swamp chunk in this many tries a fossil with coal ore, on average. 0 makes none. Default: 64")
+        @Config.Name("Rarity")
+        @Config.RangeInt(min = 0, max = 1000)
+        @Config.LangKey("settings.sisyphus:fossils.rarity")
+        public int rarity = 64;
+
+        @Config.Comment("The lowest height a fossil with coal ore is aimed at. It is buried 15 to 24 blocks under that point or under the surface, whichever is lower. Heights count from the old bottom of the world, which is Terrain Shift blocks above the bedrock, so they are the heights of the latest Minecraft at a shift of 64. Default: 0")
+        @Config.Name("Lowest Height")
+        @Config.RangeInt(min = -64, max = 512)
+        @Config.LangKey("settings.sisyphus:fossils.min_height")
+        public int minHeight = 0;
+
+        @Config.Comment("One desert or swamp chunk in this many tries a deep fossil with diamond ore, on average. 0 makes none. Default: 64")
+        @Config.Name("Deep Rarity")
+        @Config.RangeInt(min = 0, max = 1000)
+        @Config.LangKey("settings.sisyphus:fossils.deep_rarity")
+        public int deepRarity = 64;
+
+        @Config.Comment("The lowest height a deep fossil with diamond ore is aimed at. It is buried 15 to 24 blocks under that point, but never lower than 10 blocks above the bedrock. Counted as Lowest Height. In worlds that are not raised, the defaults are below the world and there are no diamond fossils. Default: -64")
+        @Config.Name("Deep Lowest Height")
+        @Config.RangeInt(min = -64, max = 512)
+        @Config.LangKey("settings.sisyphus:fossils.deep_min_height")
+        public int deepMinHeight = -64;
+
+        @Config.Comment("The highest height a deep fossil with diamond ore is aimed at. Counted as Lowest Height. Default: -8")
+        @Config.Name("Deep Highest Height")
+        @Config.RangeInt(min = -64, max = 512)
+        @Config.LangKey("settings.sisyphus:fossils.deep_max_height")
+        public int deepMaxHeight = -8;
     }
 
     public static class WildPlants {

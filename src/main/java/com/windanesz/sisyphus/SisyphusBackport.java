@@ -16,6 +16,7 @@ import com.windanesz.sisyphus.registry.*;
 import com.windanesz.sisyphus.sisyphus.Tags;
 import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import com.windanesz.sisyphus.worldgen.WorldGenDeepslate;
+import com.windanesz.sisyphus.worldgen.WorldGenFossils;
 import com.windanesz.sisyphus.worldgen.WorldGenGeodes;
 import com.windanesz.sisyphus.worldgen.WorldGenNetherFungi;
 import com.windanesz.sisyphus.worldgen.WorldGenNetherOres;
@@ -67,6 +68,7 @@ public class SisyphusBackport {
         ModTileEntities.register();
         FreezeCapability.register();
         MinecraftForge.TERRAIN_GEN_BUS.register(NoiseCaves.VanillaCaves.class);
+        MinecraftForge.TERRAIN_GEN_BUS.register(WorldGenFossils.class);
         MinecraftForge.ORE_GEN_BUS.register(WorldGenOres.class);
         WorldGenRuins.registerStructures();
         proxy.registerRenderers();
