@@ -2,6 +2,7 @@ package com.windanesz.sisyphus.registry;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import com.windanesz.sisyphus.recipe.DecoratedPotRecipe;
 import com.windanesz.sisyphus.recipe.LeatherHorseArmorDyeRecipe;
 import com.windanesz.sisyphus.recipe.SuspiciousStewRecipe;
@@ -122,7 +123,6 @@ public final class ModRecipes {
     }
 
     private static void registerDeepslateSmelting(FurnaceRecipes recipes) {
-        recipes.addSmeltingRecipeForBlock(ModBlocks.cobbled_deepslate, new ItemStack(Item.getItemFromBlock(ModBlocks.deepslate)), 0.1F);
         recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_gold_ore, new ItemStack(Items.GOLD_INGOT), 1.0F);
         recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_diamond_ore, new ItemStack(Items.DIAMOND), 1.0F);
         recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_iron_ore, new ItemStack(Items.IRON_INGOT), 0.7F);
@@ -130,7 +130,10 @@ public final class ModRecipes {
         recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_lapis_ore, new ItemStack(Items.DYE, 1, EnumDyeColor.BLUE.getDyeDamage()), 0.2F);
         recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_coal_ore, new ItemStack(Items.COAL), 0.1F);
         recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_emerald_ore, new ItemStack(Items.EMERALD), 1.0F);
-        recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_bricks, new ItemStack(Item.getItemFromBlock(ModBlocks.cracked_deepslate_bricks)), 0.1F);
-        recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_tiles, new ItemStack(Item.getItemFromBlock(ModBlocks.cracked_deepslate_tiles)), 0.1F);
+        if (SBDeeperDepthsIntegration.ownDeepslateBlocks()) {
+            recipes.addSmeltingRecipeForBlock(ModBlocks.cobbled_deepslate, new ItemStack(Item.getItemFromBlock(ModBlocks.deepslate)), 0.1F);
+            recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_bricks, new ItemStack(Item.getItemFromBlock(ModBlocks.cracked_deepslate_bricks)), 0.1F);
+            recipes.addSmeltingRecipeForBlock(ModBlocks.deepslate_tiles, new ItemStack(Item.getItemFromBlock(ModBlocks.cracked_deepslate_tiles)), 0.1F);
+        }
     }
 }

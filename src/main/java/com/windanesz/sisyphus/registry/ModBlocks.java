@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.registry;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.block.*;
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPlanks;
 import net.minecraft.block.SoundType;
@@ -764,10 +765,6 @@ public final class ModBlocks {
             return;
         }
 
-        // Deepslate blocks now have custom sounds set in their constructors
-        registerBlock(registry, "deepslate", (new BlockDeepslate()).setHardness(3F).setResistance(10.0F));
-        registerBlock(registry, "cobbled_deepslate", (new BlockCobbledDeepslate()).setHardness(3F).setResistance(10.0F));
-
         registerBlock(registry, "deepslate_coal_ore", (new BlockDeepslateOre(MapColor.GRAY).setHardness(3.0F).setResistance(10.0F)));
         registerBlock(registry, "deepslate_diamond_ore", (new BlockDeepslateOre(MapColor.GRAY).setHardness(3.0F).setResistance(10.0F)));
         registerBlock(registry, "deepslate_emerald_ore", (new BlockDeepslateOre(MapColor.GRAY).setHardness(3.0F).setResistance(10.0F)));
@@ -776,6 +773,13 @@ public final class ModBlocks {
         registerBlock(registry, "deepslate_lapis_ore", (new BlockDeepslateOre(MapColor.GRAY).setHardness(3.0F).setResistance(10.0F)));
         registerBlock(registry, "deepslate_redstone_ore", (new BlockDeepslateRedstoneOre(false).setHardness(3.0F).setResistance(10.0F)));
         registerBlock(registry, "lit_deepslate_redstone_ore", (new BlockDeepslateRedstoneOre(true).setHardness(3.0F).setResistance(10.0F)));
+        if (!SBDeeperDepthsIntegration.ownDeepslateBlocks()) {
+            return;
+        }
+
+        // Deepslate blocks now have custom sounds set in their constructors
+        registerBlock(registry, "deepslate", (new BlockDeepslate()).setHardness(3F).setResistance(10.0F));
+        registerBlock(registry, "cobbled_deepslate", (new BlockCobbledDeepslate()).setHardness(3F).setResistance(10.0F));
         SoundType bricks = ModSounds.type("deepslate_bricks");
         SoundType tiles = ModSounds.type("deepslate_tiles");
         SoundType polished = ModSounds.type("polished_deepslate");

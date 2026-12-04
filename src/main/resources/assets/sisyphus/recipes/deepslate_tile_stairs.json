@@ -2,7 +2,7 @@
     "conditions": [
         {
             "type": "sisyphus:content_enabled",
-            "set": "deepslate"
+            "set": "deepslate_blocks"
         }
     ],
     "type": "minecraft:crafting_shaped",

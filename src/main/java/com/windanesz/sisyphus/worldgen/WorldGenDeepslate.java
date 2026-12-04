@@ -2,6 +2,7 @@ package com.windanesz.sisyphus.worldgen;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.integration.ModdedDeepslateOres;
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockStone;
@@ -83,7 +84,8 @@ public class WorldGenDeepslate implements IWorldGenerator {
     public static IBlockState deepslateFor(IBlockState state) {
         Block block = state.getBlock();
         if (block == Blocks.STONE) {
-            return state.getValue(BlockStone.VARIANT) == BlockStone.EnumType.STONE ? ModBlocks.deepslate.getDefaultState() : null;
+            Block deepslate = SBDeeperDepthsIntegration.deepslate();
+            return deepslate != null && state.getValue(BlockStone.VARIANT) == BlockStone.EnumType.STONE ? deepslate.getDefaultState() : null;
         }
         if (block == Blocks.AIR || !Settings.deepslate.replaceOresWithDeepslate) {
             return null;

@@ -6,6 +6,7 @@ import com.windanesz.biomesbelow.api.CaveZone;
 import com.windanesz.biomesbelow.api.CaveZones;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.block.*;
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.WorldGenAzaleaTree;
@@ -359,7 +360,7 @@ public class WorldGenLushCaves {
         for (int i = 0; i < 256; i++) {
             lush[i] = d.owns(i & 15, i >> 4);
         }
-        deepslate = block("deepslate");
+        deepslate = SBDeeperDepthsIntegration.deepslate();
         rootedDirt = block("rooted_dirt");
         // The pools come first, and the moss does not cover their clay, as in the game
         for (int i = 0; i < 256; i++) {

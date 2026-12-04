@@ -1,6 +1,7 @@
 package com.windanesz.sisyphus.worldgen.cave;
 
 import com.windanesz.sisyphus.block.BlockIcicle;
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -42,7 +43,7 @@ final class IceCaveFeatures {
     }
 
     private static boolean isDeepslate(Block block) {
-        return block != Blocks.AIR && block == ModBlocks.getOrNull("deepslate");
+        return block != Blocks.AIR && block == SBDeeperDepthsIntegration.deepslate();
     }
 
     private static boolean isCalcite(Block block) {

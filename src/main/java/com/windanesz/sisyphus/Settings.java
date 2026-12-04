@@ -1,5 +1,6 @@
 package com.windanesz.sisyphus;
 
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import com.windanesz.sisyphus.integration.fletchery.SBFletcheryIntegration;
 import com.windanesz.sisyphus.registry.ModBiomes;
 import com.windanesz.sisyphus.worldgen.WorldGenOres;
@@ -101,6 +102,8 @@ public class Settings {
         switch (set) {
             case "deepslate":
                 return deepslate.enableDeepslate;
+            case "deepslate_blocks":
+                return SBDeeperDepthsIntegration.ownDeepslateBlocks();
             case "moss":
                 return buildingBlocks.enableMoss;
             case "fish":
@@ -1891,6 +1894,12 @@ public class Settings {
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_depths_update")
         public boolean yieldToDepthsUpdate = true;
+
+        @Config.Comment("When Deeper Depths is installed, leave the deepslate blocks to it, so that there are not two of each: deepslate, cobbled, polished and chiseled deepslate, the deepslate bricks and tiles with their cracked versions, the stairs, slabs and walls, and reinforced deepslate, with their recipes. The deepslate layer and the deepslate ores of this mod stay, made of the deepslate of Deeper Depths, which has no ores and makes no layer of its own. Set to false to keep both, with the doubles. Requires a game restart. Default: true")
+        @Config.Name("Yield to Deeper Depths")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:compatibility.yield_to_deeper_depths")
+        public boolean yieldToDeeperDepths = true;
 
         @Config.Comment("When Quark is installed, leave the spruce, birch, jungle, acacia and dark oak bookshelves to it, so that there are not two of each with the same recipe. The crimson and warped bookshelves stay. If you turn its bookshelves off in Quark, turn this off too, or neither mod has them. Requires a game restart. Default: true")
         @Config.Name("Yield to Quark")

@@ -347,7 +347,9 @@ public final class ModItems {
         anyMetaOre("slabWood", "bamboo_mosaic_slab");
         ore("stairWood", "bamboo_mosaic_stairs");
         ore("stone", "deepslate");
+        ore("stoneDeepslate", "deepslate");
         ore("cobblestone", "cobbled_deepslate");
+        ore("cobblestoneDeepslate", "cobbled_deepslate");
         ore("oreGold", "deepslate_gold_ore");
         ore("oreIron", "deepslate_iron_ore");
         ore("oreLapis", "deepslate_lapis_ore");

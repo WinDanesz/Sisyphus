@@ -1,6 +1,7 @@
 package com.windanesz.sisyphus.worldgen.ruins;
 
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import com.windanesz.sisyphus.worldgen.WorldGenDeepslate;
@@ -143,8 +144,7 @@ public class RuinedPortalPiece extends StructureComponent {
         if (block == Blocks.BEDROCK || block == Blocks.MOB_SPAWNER || block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST || block == Blocks.END_PORTAL_FRAME) {
             return true;
         }
-        Block reinforced = ModBlocks.get("reinforced_deepslate");
-        return reinforced != Blocks.AIR && block == reinforced;
+        return block == SBDeeperDepthsIntegration.reinforcedDeepslate();
     }
 
     /**

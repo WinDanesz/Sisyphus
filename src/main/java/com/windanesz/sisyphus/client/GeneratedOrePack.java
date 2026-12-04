@@ -31,7 +31,7 @@ import java.util.*;
 public final class GeneratedOrePack implements IResourcePack {
 
     private static final ResourceLocation STONE = new ResourceLocation("minecraft", "textures/blocks/stone.png");
-    private static final ResourceLocation DEEPSLATE = new ResourceLocation(SisyphusBackport.MODID, "textures/blocks/deepslate.png");
+    private static final ResourceLocation DEEPSLATE = new ResourceLocation(SisyphusBackport.MODID, "textures/blocks/deepslate_ore_base.png");
     private static boolean installed = false;
     private final Map<String, Block> byName = new HashMap<>();
 

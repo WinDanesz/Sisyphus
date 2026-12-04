@@ -23,7 +23,8 @@
             "item": "sisyphus:silence_armor_trim_smithing_template"
         },
         "B": {
-            "item": "sisyphus:cobbled_deepslate"
+            "type": "forge:ore_dict",
+            "ore": "cobblestoneDeepslate"
         }
     },
     "result": {
