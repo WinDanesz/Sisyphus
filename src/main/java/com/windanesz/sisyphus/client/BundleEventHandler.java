@@ -46,7 +46,7 @@ public final class BundleEventHandler {
     private static final int WIDTH = 96;
     private static final int SLOT = 24;
     private static final int BAR_HEIGHT = 13;
-    // Starts the line that reserves the tooltip's space; colour codes, so it draws nothing
+    // Marks the line that reserves the tooltip's space; colour codes, so it draws nothing. JEI puts its own colour code in front
     private static final String MARKER = "§0§1§2§r";
     private static final String TEXTURES = SisyphusBackport.MODID + ":textures/gui/container/bundle/";
     private static final ResourceLocation BAR_BORDER = new ResourceLocation(TEXTURES + "bundle_progressbar_border.png");
@@ -119,7 +119,7 @@ public final class BundleEventHandler {
         List<String> lines = event.getLines();
         int line = -1;
         for (int i = 0; i < lines.size() && line < 0; i++) {
-            if (lines.get(i).startsWith(MARKER)) {
+            if (lines.get(i).contains(MARKER)) {
                 line = i;
             }
         }
