@@ -180,6 +180,8 @@ public class Settings {
                 return worldGeneration.biomes.enableBambooJungle;
             case "horse_armor":
                 return items.enableLeatherHorseArmor;
+            case "bundles":
+                return items.enableBundles;
             case "advancements":
                 return extras.enableAdvancements;
             case "commands":
@@ -791,6 +793,12 @@ public class Settings {
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_leather_horse_armor")
         public boolean enableLeatherHorseArmor = true;
+
+        @Config.Comment("Master toggle for bundles and the 16 dyed bundles of 1.21.2: a pouch that holds one stack's worth of mixed items in a single slot, filled and emptied by clicking in the inventory. When disabled, they are not registered and their recipes and loot are removed. Requires a game restart. Default: true")
+        @Config.Name("Bundles")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:items.enable_bundles")
+        public boolean enableBundles = true;
 
         @Config.Comment("Master toggle for suspicious stew. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
         @Config.Name("Suspicious Stew")

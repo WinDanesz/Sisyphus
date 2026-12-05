@@ -1,0 +1,14 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "sisyphus:items/blue_bundle"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "sisyphus:open": 1
+            },
+            "model": "sisyphus:item/blue_bundle_open_back"
+        }
+    ]
+}

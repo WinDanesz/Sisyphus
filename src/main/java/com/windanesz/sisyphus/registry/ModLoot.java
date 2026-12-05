@@ -81,6 +81,23 @@ public final class ModLoot {
                 SisyphusBackport.MODID + "_flurry"));
     }
 
+    // The weaponsmith's pool, as 1.12 villages have no other chests
+    @SubscribeEvent
+    public static void onVillageBlacksmithLootLoad(LootTableLoadEvent event) {
+        if (!LootTableList.CHESTS_VILLAGE_BLACKSMITH.equals(event.getName())) {
+            return;
+        }
+        Item bundle = ModItems.getOrNull("bundle");
+        if (bundle == null) {
+            return;
+        }
+        LootEntry[] entries = {
+                new LootEntryItem(bundle, 1, 0, new LootFunction[0], new LootCondition[0], SisyphusBackport.MODID + "_bundle"),
+                new LootEntryEmpty(2, 0, new LootCondition[0], SisyphusBackport.MODID + "_nothing")};
+        event.getTable().addPool(new LootPool(entries, new LootCondition[0], new RandomValueRange(1), new RandomValueRange(0),
+                SisyphusBackport.MODID + "_bundle"));
+    }
+
     @SubscribeEvent
     public static void onOthersideLootLoad(LootTableLoadEvent event) {
         ResourceLocation name = event.getName();

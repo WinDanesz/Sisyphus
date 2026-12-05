@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.registry;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
+import com.windanesz.sisyphus.recipe.BundleDyeRecipe;
 import com.windanesz.sisyphus.recipe.DecoratedPotRecipe;
 import com.windanesz.sisyphus.recipe.LeatherHorseArmorDyeRecipe;
 import com.windanesz.sisyphus.recipe.SuspiciousStewRecipe;
@@ -41,6 +42,9 @@ public final class ModRecipes {
         }
         if (Settings.items.enableLeatherHorseArmor) {
             registry.register(new LeatherHorseArmorDyeRecipe().setRegistryName(SisyphusBackport.MODID, "leather_horse_armor_dyeing"));
+        }
+        if (Settings.items.enableBundles) {
+            registry.register(new BundleDyeRecipe().setRegistryName(SisyphusBackport.MODID, "bundle_dyeing"));
         }
         registerBookshelfRecipes(registry);
         if (Settings.gameplay.minecarts.enableWholeDrops) {

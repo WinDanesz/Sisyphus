@@ -44,6 +44,10 @@ public final class ModSounds {
     public static final SoundEvent ENTITY_PUFFER_FISH_HURT = sound("entity.puffer_fish.hurt");
     public static final SoundEvent ENTITY_PUFFER_FISH_STING = sound("entity.puffer_fish.sting");
     public static final SoundEvent ITEM_AXE_STRIP = sound("item.axe.strip");
+    public static final SoundEvent ITEM_BUNDLE_DROP_CONTENTS = sound("item.bundle.drop_contents");
+    public static final SoundEvent ITEM_BUNDLE_INSERT = sound("item.bundle.insert");
+    public static final SoundEvent ITEM_BUNDLE_INSERT_FAIL = sound("item.bundle.insert_fail");
+    public static final SoundEvent ITEM_BUNDLE_REMOVE_ONE = sound("item.bundle.remove_one");
     public static final SoundEvent BLOCK_SWEET_BERRY_BUSH_PICK_BERRIES = sound("block.sweet_berry_bush.pick_berries");
     public static final SoundEvent BLOCK_NOTE_BLOCK_IRON_XYLOPHONE = sound("block.note_block.iron_xylophone");
     public static final SoundEvent BLOCK_NOTE_BLOCK_COW_BELL = sound("block.note_block.cow_bell");

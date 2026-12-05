@@ -92,6 +92,16 @@ public final class ModItems {
         return item == null || item == Items.AIR ? null : item;
     }
 
+    // The plain bundle, then one for each dye colour by its metadata
+    public static String[] bundleNames() {
+        String[] names = new String[BlockCandle.COLORS.length + 1];
+        names[0] = "bundle";
+        for (int i = 0; i < BlockCandle.COLORS.length; i++) {
+            names[i + 1] = BlockCandle.COLORS[i] + "_bundle";
+        }
+        return names;
+    }
+
     public static List<String> cherryItemNames() {
         List<String> names = ModBlocks.cherryBlockNames();
         names.remove("cherry_double_slab");
@@ -179,6 +189,11 @@ public final class ModItems {
         if (Settings.items.enableLeatherHorseArmor) {
             ItemLeatherHorseArmor.getArmorType();
             registerItem(registry, SisyphusBackport.MODID, "leather_horse_armor", new ItemLeatherHorseArmor(), false);
+        }
+        if (Settings.items.enableBundles) {
+            for (String name : bundleNames()) {
+                registerItem(registry, SisyphusBackport.MODID, name, new ItemBundle(), false);
+            }
         }
         if (Settings.mobs.enableAxolotls) {
             registerItem(registry, SisyphusBackport.MODID, "axolotl_bucket", new ItemAxolotlBucket(), false);

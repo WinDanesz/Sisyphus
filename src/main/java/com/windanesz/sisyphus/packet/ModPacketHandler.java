@@ -22,6 +22,7 @@ public final class ModPacketHandler {
         registerMessage(PacketHangingSignEditor.class, PacketHangingSignEditor.Message.class);
         registerMessage(PacketFreezeSync.class, PacketFreezeSync.Message.class);
         registerMessage(PacketMinecartSteps.class, PacketMinecartSteps.Message.class);
+        registerMessage(PacketBundleSelect.class, PacketBundleSelect.Message.class);
     }
 
     private static <REQ extends IMessage, REPLY extends IMessage> void registerMessage(Class<? extends IMessageHandler<REQ, REPLY>> packet, Class<REQ> message) {
