@@ -15,19 +15,19 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 public class Settings {
 
     @Config.Name("Building Blocks")
-    @Config.Comment("Blocks to build with: stones, bricks, wood, lights and the like.")
+    @Config.Comment("Stones, bricks, woods, lights and other building blocks.")
     @Config.LangKey("settings.sisyphus:building_blocks")
     public static BuildingBlocks buildingBlocks = new BuildingBlocks();
     @Config.Name("Deepslate")
-    @Config.Comment("Deepslate, its ores and where it generates.")
+    @Config.Comment("Deepslate, its ores and its generation.")
     @Config.LangKey("settings.sisyphus:deepslate")
     public static Deepslate deepslate = new Deepslate();
     @Config.Name("Plants")
-    @Config.Comment("Flowers, bushes, bamboo and the plants of the Nether and of the caves.")
+    @Config.Comment("Flowers, bushes, bamboo, and Nether and cave plants.")
     @Config.LangKey("settings.sisyphus:plants")
     public static Plants plants = new Plants();
     @Config.Name("Functional Blocks")
-    @Config.Comment("Blocks that do something: workstations, furnaces, storage, fire and redstone.")
+    @Config.Comment("Workstations, furnaces, storage, fire and redstone blocks.")
     @Config.LangKey("settings.sisyphus:functional_blocks")
     public static FunctionalBlocks functionalBlocks = new FunctionalBlocks();
     @Config.Name("Items and Effects")
@@ -35,7 +35,7 @@ public class Settings {
     @Config.LangKey("settings.sisyphus:items")
     public static ItemsAndEffects items = new ItemsAndEffects();
     @Config.Name("Archaeology")
-    @Config.Comment("The brush, suspicious blocks, pottery sherds and decorated pots. The places they are found are under World Generation.")
+    @Config.Comment("The brush, suspicious blocks, pottery sherds and decorated pots. Where they generate is under World Generation.")
     @Config.LangKey("settings.sisyphus:archaeology")
     public static Archaeology archaeology = new Archaeology();
     @Config.Name("Mobs")
@@ -43,19 +43,19 @@ public class Settings {
     @Config.LangKey("settings.sisyphus:mobs")
     public static Mobs mobs = new Mobs();
     @Config.Name("World Generation")
-    @Config.Comment("Biomes and features of the world. They are only in new chunks.")
+    @Config.Comment("Biomes, structures and features. Changes only affect new chunks.")
     @Config.LangKey("settings.sisyphus:world_generation")
     public static WorldGeneration worldGeneration = new WorldGeneration();
     @Config.Name("Gameplay Changes")
-    @Config.Comment("Changes to how the game plays, which do not add blocks, items or mobs.")
+    @Config.Comment("Behavior changes that don't add blocks, items or mobs.")
     @Config.LangKey("settings.sisyphus:gameplay")
     public static Gameplay gameplay = new Gameplay();
     @Config.Name("Advancements, Commands and Splash Texts")
-    @Config.Comment("Advancements, commands and the texts of the title screen.")
+    @Config.Comment("Advancements, commands and title screen splash texts.")
     @Config.LangKey("settings.sisyphus:extras")
     public static Extras extras = new Extras();
     @Config.Name("Compatibility")
-    @Config.Comment("How this mod gives way to other mods that have some of its content too.")
+    @Config.Comment("How this mod steps aside for other mods that add the same content.")
     @Config.LangKey("settings.sisyphus:compatibility")
     public static Compatibility compatibility = new Compatibility();
 
@@ -314,205 +314,205 @@ public class Settings {
 
     public static class BuildingBlocks {
 
-        @Config.Comment("Master toggle for the moss block and moss carpet. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the moss block and moss carpet. Requires a game restart. Default: true")
         @Config.Name("Moss")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_moss")
         public boolean enableMoss = true;
 
-        @Config.Comment("Master toggle for wood, stripped logs and stripped wood, including stripping with an axe. When disabled, the blocks are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds wood blocks, stripped logs and stripped wood, and stripping logs with an axe. Requires a game restart. Default: true")
         @Config.Name("Stripped Logs and Wood")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_stripped_wood")
         public boolean enableStrippedWood = true;
 
-        @Config.Comment("Extra blocks that can be stripped with an axe, for modded woods, in the format 'modid:log=modid:stripped_log'. The rotation of the log is kept. Blocks named 'stripped_<name>' next to a block called '<name>' are found automatically. Requires a game restart.")
+        @Config.Comment("Extra axe-strippable blocks for modded woods, as 'modid:log=modid:stripped_log'. Log rotation is kept. Pairs named '<name>' and 'stripped_<name>' are found automatically. Requires a game restart.")
         @Config.Name("Strippable Blocks")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.strippable_blocks")
         public String[] strippableBlocks = new String[0];
 
-        @Config.Comment("Master toggle for prismarine, prismarine brick and dark prismarine stairs and slabs. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds prismarine, prismarine brick and dark prismarine stairs and slabs. Requires a game restart. Default: true")
         @Config.Name("Prismarine Stairs and Slabs")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_prismarine_stairs_and_slabs")
         public boolean enablePrismarineStairsAndSlabs = true;
 
-        @Config.Comment("Master toggle for the smooth stone, smooth sandstone, smooth red sandstone and smooth quartz blocks. When disabled, they are not registered and their smelting recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds smooth stone, smooth sandstone, smooth red sandstone and smooth quartz. Requires a game restart. Default: true")
         @Config.Name("Smooth Blocks")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_smooth_blocks")
         public boolean enableSmoothBlocks = true;
 
-        @Config.Comment("Master toggle for the stairs, slabs and walls of stone, andesite, diorite, granite, mossy blocks, red nether brick, end stone brick and the other stone types added in 1.14. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.14 stairs, slabs and walls: stone, andesite, diorite, granite, mossy blocks, red nether brick, end stone brick and more. Requires a game restart. Default: true")
         @Config.Name("Stone Stairs, Slabs and Walls")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_stone_variants")
         public boolean enableStoneVariants = true;
 
-        @Config.Comment("Master toggle for blackstone and its polished, chiseled and brick variants, with their stairs, slabs, walls, buttons and pressure plates. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds blackstone and its polished, chiseled and brick variants, with stairs, slabs, walls, buttons and pressure plates. Requires a game restart. Default: true")
         @Config.Name("Blackstone")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_blackstone")
         public boolean enableBlackstone = true;
 
-        @Config.Comment("Master toggle for basalt and polished basalt. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds basalt and polished basalt. Requires a game restart. Default: true")
         @Config.Name("Basalt")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_basalt")
         public boolean enableBasalt = true;
 
-        @Config.Comment("Master toggle for chiseled nether bricks, cracked nether bricks and quartz bricks. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds chiseled nether bricks, cracked nether bricks and quartz bricks. Requires a game restart. Default: true")
         @Config.Name("Nether Brick Variants")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_nether_brick_variants")
         public boolean enableNetherBrickVariants = true;
 
-        @Config.Comment("Master toggle for crying obsidian. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds crying obsidian. Requires a game restart. Default: true")
         @Config.Name("Crying Obsidian")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_crying_obsidian")
         public boolean enableCryingObsidian = true;
 
-        @Config.Comment("Master toggle for soul soil. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds soul soil. Requires a game restart. Default: true")
         @Config.Name("Soul Soil")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_soul_soil")
         public boolean enableSoulSoil = true;
 
-        @Config.Comment("Master toggle for the shroomlight. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the shroomlight. Requires a game restart. Default: true")
         @Config.Name("Shroomlight")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_shroomlight")
         public boolean enableShroomlight = true;
 
-        @Config.Comment("Master toggle for nether gold ore. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds nether gold ore. Requires a game restart. Default: true")
         @Config.Name("Nether Gold Ore")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_nether_gold")
         public boolean enableNetherGold = true;
 
-        @Config.Comment("Master toggle for the crimson and warped wood: stems, hyphae, planks, slabs, stairs, fences, gates, buttons, pressure plates, doors, trapdoors and signs. Huge fungi need it. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds crimson and warped wood: stems, hyphae, planks and the full set of wooden blocks, signs included. Huge fungi need it. Requires a game restart. Default: true")
         @Config.Name("Nether Wood")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_nether_wood")
         public boolean enableNetherWood = true;
 
-        @Config.Comment("Master toggle for the cherry wood: logs, wood, stripped logs and wood, planks, slabs, stairs, fences, gates, buttons, pressure plates, doors, trapdoors, the sign and the bookshelf. The cherry trees under Plants need it. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds cherry wood: logs, stripped logs, planks, the full set of wooden blocks, the sign and the bookshelf. Cherry Trees under Plants need it. Requires a game restart. Default: true")
         @Config.Name("Cherry Wood")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_cherry_wood")
         public boolean enableCherryWood = true;
 
-        @Config.Comment("Master toggle for the bamboo wood: blocks of bamboo and of stripped bamboo, planks, bamboo mosaic, slabs, stairs, fences, gates, buttons, pressure plates, doors, trapdoors, the sign, the bookshelf, the raft and the chest raft. A block of bamboo is crafted from nine bamboo, so it needs Bamboo in Plants. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds bamboo wood: bamboo blocks, planks, mosaic, the full set of wooden blocks, the sign, the bookshelf, and the raft and chest raft. Needs Bamboo under Plants, since a bamboo block is crafted from nine bamboo. Requires a game restart. Default: true")
         @Config.Name("Bamboo Wood")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_bamboo_wood")
         public boolean enableBambooWood = true;
 
-        @Config.Comment("Master toggle for the spruce, birch, jungle, acacia and dark oak signs, and dyeing sign text. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds spruce, birch, jungle, acacia and dark oak signs, and dyeing sign text. Requires a game restart. Default: true")
         @Config.Name("New Signs")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_signs")
         public boolean enableSigns = true;
 
-        @Config.Comment("Makes a sign for each wood of another mod that has none: a mod with a <wood>_log and a <wood>_planks block and no sign of that wood gets one, crafted from six of the planks over a stick, which sounds like the planks. Its pictures are made when the game loads, from those of the oak sign in the colours of the planks. It needs the new signs to be on. Requires a game restart. Default: true")
+        @Config.Comment("Adds a sign for each modded wood that has none: any mod with a <wood>_log and <wood>_planks but no matching sign. It is crafted like the oak sign from those planks, and its texture is the oak sign recolored to match. Needs New Signs. Requires a game restart. Default: true")
         @Config.Name("Signs of Modded Woods")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_modded_wood_signs")
         public boolean enableModdedWoodSigns = true;
 
-        @Config.Comment("Finds the woods of other mods that get a sign by the names of their blocks: a <wood>_log and a <wood>_planks block of the same mod, and no sign of that wood. When disabled, only the woods in Modded Sign Woods get one. Requires a game restart. Default: true")
+        @Config.Comment("Finds modded woods for Signs of Modded Woods by block name: a <wood>_log and <wood>_planks from the same mod with no matching sign. When off, only the woods in Modded Sign Woods get signs. Requires a game restart. Default: true")
         @Config.Name("Detect Modded Woods Automatically")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.detect_modded_woods")
         public boolean detectModdedWoods = true;
 
-        @Config.Comment("Woods of other mods that get a sign although their blocks are not named <wood>_log and <wood>_planks, in the format 'modid:log=modid:planks'. Add '@meta' after the planks when they are one kind of a block, and '=name' at the end to name the sign sisyphus:<modid>_<name>_sign; otherwise the name is made from those of the planks or the log and the meta. Example: 'examplemod:log_fir=examplemod:planks@2=fir'. Requires a game restart.")
+        @Config.Comment("Modded woods whose blocks aren't named <wood>_log and <wood>_planks, as 'modid:log=modid:planks'. Add '@meta' after the planks for a metadata variant, and '=name' to name the sign sisyphus:<modid>_<name>_sign. Example: 'examplemod:log_fir=examplemod:planks@2=fir'. Requires a game restart.")
         @Config.Name("Modded Sign Woods")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.modded_sign_woods")
         public String[] moddedSignWoods = new String[0];
 
-        @Config.Comment("Master toggle for the hanging signs of 1.20, of oak, spruce, birch, jungle, acacia and dark oak, and of crimson, warped, cherry and bamboo when their wood is on. Each is crafted from two chains and six stripped logs of its wood (stripped blocks of bamboo for bamboo), so it needs the chain and the stripped logs too. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.20 hanging signs for oak, spruce, birch, jungle, acacia and dark oak, plus crimson, warped, cherry and bamboo when those woods are on. They're crafted from two chains and six stripped logs, so they also need Chain and Stripped Logs and Wood. Requires a game restart. Default: true")
         @Config.Name("Hanging Signs")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_hanging_signs")
         public boolean enableHangingSigns = true;
 
-        @Config.Comment("Master toggle for the bookshelves of spruce, birch, jungle, acacia and dark oak, and of crimson and warped when the nether wood is on, as other mods have them. Each is crafted like the oak bookshelf from the planks of its wood, so the oak bookshelf then needs oak planks. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds spruce, birch, jungle, acacia and dark oak bookshelves, plus crimson and warped when Nether Wood is on. Each is crafted from its own planks, so the oak bookshelf then needs oak planks. Requires a game restart. Default: true")
         @Config.Name("Wood Bookshelves")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_wood_bookshelves")
         public boolean enableWoodBookshelves = true;
 
-        @Config.Comment("Master toggle for the chain. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the chain. Requires a game restart. Default: true")
         @Config.Name("Chain")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_chain")
         public boolean enableChain = true;
 
-        @Config.Comment("Master toggle for the lantern. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the lantern. Requires a game restart. Default: true")
         @Config.Name("Lantern")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_lantern")
         public boolean enableLantern = true;
 
-        @Config.Comment("Master toggle for candles of the 17 colors and the cakes with a candle on them. When disabled, they are not registered and their recipes are removed. A candle is made of string and honeycomb from another mod, or of string and a slime ball. Requires a game restart. Default: true")
+        @Config.Comment("Adds candles in 17 colors and candle cakes. Candles are crafted from string and honeycomb from another mod, or string and a slime ball. Requires a game restart. Default: true")
         @Config.Name("Candles")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_candles")
         public boolean enableCandles = true;
 
-        @Config.Comment("Master toggle for amethyst: the block, budding amethyst, the buds and clusters that grow on it, the shard, tinted glass, calcite (also there with the Calcite Block Set) and smooth basalt. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds amethyst blocks, budding amethyst with its buds and clusters, shards, tinted glass, calcite and smooth basalt. Calcite also comes with Calcite Block Set. Requires a game restart. Default: true")
         @Config.Name("Amethyst")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_amethyst")
         public boolean enableAmethyst = true;
 
-        @Config.Comment("Master toggle for the calcite blocks of Deep Freeze: calcite stairs, slab, wall and pillar, polished calcite and polished calcite bricks with their stairs, slabs and walls. It also turns calcite itself on when Amethyst is off. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Deep Freeze calcite blocks: calcite stairs, slab, wall and pillar, and polished calcite and polished calcite bricks with their stairs, slabs and walls. Also adds calcite itself when Amethyst is off. Requires a game restart. Default: true")
         @Config.Name("Calcite Block Set")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_calcite_blocks")
         public boolean enableCalciteBlocks = true;
 
-        @Config.Comment("Master toggle for packed ice bricks of Deep Freeze, with their stairs, slab and wall, and chiseled packed ice. Unlike packed ice they are not slippery and need a pickaxe. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds Deep Freeze packed ice bricks with stairs, slab and wall, and chiseled packed ice. Unlike packed ice they aren't slippery and need a pickaxe. Requires a game restart. Default: true")
         @Config.Name("Packed Ice Bricks")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_packed_ice_bricks")
         public boolean enablePackedIceBricks = true;
 
-        @Config.Comment("Master toggle for snow bricks of Deep Freeze, with their stairs, slab and wall. They need a shovel. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds Deep Freeze snow bricks with stairs, slab and wall. They need a shovel. Requires a game restart. Default: true")
         @Config.Name("Snow Bricks")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_snow_bricks")
         public boolean enableSnowBricks = true;
 
-        @Config.Comment("Master toggle for icicles of Deep Freeze: they hang from the roof of ice caves, grow under packed ice in the dark, melt and fall near light, and hurt what they fall on or what lands on their tip. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Deep Freeze icicles. They hang from ice cave ceilings, grow under packed ice in the dark, melt and fall near light, and hurt whatever they land on or whatever lands on their tip. Requires a game restart. Default: true")
         @Config.Name("Icicles")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_icicles")
         public boolean enableIcicles = true;
 
-        @Config.Comment("Master toggle for ice crystals of Deep Freeze: small crystals of the ice caves that give a little light and chime on packed ice. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Deep Freeze ice crystals, small ice cave crystals that give off a little light and chime on packed ice. Requires a game restart. Default: true")
         @Config.Name("Ice Crystals")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_ice_crystals")
         public boolean enableIceCrystals = true;
 
-        @Config.Comment("Master toggle for brittle ice of Deep Freeze: ice of the crevasses in ice caves that cracks and breaks under mobs and players. Frostbites and strays do not break it. It needs Silk Touch to be picked up. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Deep Freeze brittle ice, found in ice cave crevasses. It cracks and breaks under players and mobs, except frostbites and strays, and needs Silk Touch to collect. Requires a game restart. Default: true")
         @Config.Name("Brittle Ice")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_brittle_ice")
         public boolean enableBrittleIce = true;
 
-        @Config.Comment("Master toggle for powder snow of 1.17, its bucket and cauldron: you sink into it, move slowly and freeze, unless you wear leather armor; leather boots walk on it and climb through it, and it breaks any fall. Zombies, husks and skeletons left in it turn into frostbites, zombies and strays. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.17 powder snow, its bucket and cauldron. You sink in, slow down and freeze unless you wear leather armor, and leather boots let you walk on and climb it. It cancels fall damage. Zombies, husks and skeletons stuck in it turn into frostbites, zombies and strays respectively. Requires a game restart. Default: true")
         @Config.Name("Powder Snow")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_powder_snow")
         public boolean enablePowderSnow = true;
 
-        @Config.Comment("Master toggle for mud, packed mud and mud bricks of 1.19, with the stairs, slab and wall of mud bricks, and making mud with a water bottle on dirt. The trail ruins are built of mud bricks, and are built of bricks when it is off. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.19 mud, packed mud and mud bricks with stairs, slab and wall, and making mud by using a water bottle on dirt. When off, trail ruins use bricks instead of mud bricks. Requires a game restart. Default: true")
         @Config.Name("Mud")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_mud")
@@ -521,52 +521,52 @@ public class Settings {
 
     public static class Deepslate {
 
-        @Config.Comment("Master toggle for all deepslate content. When disabled, no deepslate blocks, items, recipes or ore dictionary entries are registered and deepslate world generation is skipped. Requires a game restart. Default: true")
+        @Config.Comment("Adds all deepslate content. When off, no deepslate blocks, items, recipes or ore dictionary entries exist and no deepslate generates. Requires a game restart. Default: true")
         @Config.Name("Deepslate")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:deepslate.enable_deepslate")
         public boolean enableDeepslate = true;
 
-        @Config.Comment("Enable deepslate world generation. When enabled, stone below the Y-threshold will be replaced with deepslate.")
+        @Config.Comment("Replaces stone below the Y-level threshold with deepslate.")
         @Config.Name("Deepslate Generation")
         @Config.LangKey("settings.sisyphus:deepslate.enable_deepslate_generation")
         public boolean enableDeepslateGeneration = true;
 
-        @Config.Comment("The Y-level at which deepslate generation starts. Blocks below this level will be replaced with deepslate variants. In worlds raised with Expanded World Height it counts from the old bottom of the world, and everything below that is deepslate too; 8 is the level of the latest Minecraft there. Default: 20")
+        @Config.Comment("The Y-level below which stone turns to deepslate. In worlds raised with Expanded World Height it counts from the old world bottom, and everything below that is deepslate too; 8 matches vanilla 1.18+ there. Default: 20")
         @Config.Name("Y-Level Threshold")
         @Config.RangeInt(min = 0, max = 255)
         @Config.LangKey("settings.sisyphus:deepslate.deepslate_y_threshold")
         public int deepslateYThreshold = 20;
 
-        @Config.Comment("The range (in blocks) over which deepslate gradually replaces stone around the Y-threshold. 0 = instant transition, higher values = more gradual. Default: 4")
+        @Config.Comment("How many blocks deepslate blends into stone around the threshold. 0 gives a sharp line. Default: 4")
         @Config.Name("Transition Range")
         @Config.RangeInt(min = 0, max = 16)
         @Config.LangKey("settings.sisyphus:deepslate.deepslate_transition_range")
         public int deepslateTransitionRange = 4;
 
-        @Config.Comment("The dimensions, by number, that stone is turned to deepslate in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. Default: 0")
+        @Config.Comment("Dimension IDs where stone turns to deepslate (0 Overworld, -1 Nether, 1 End). Empty means all dimensions. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:deepslate.deepslate_dimensions")
         public int[] deepslateDimensions = new int[]{0};
 
-        @Config.Comment("Replace vanilla stone ores with deepslate ore variants below the Y-threshold")
+        @Config.Comment("Replaces vanilla ores below the threshold with their deepslate versions.")
         @Config.Name("Replace Ores in Deepslate")
         @Config.LangKey("settings.sisyphus:deepslate.replace_ores_with_deepslate")
         public boolean replaceOresWithDeepslate = true;
 
-        @Config.Comment("Makes a deepslate version of each ore of another mod that has a stone background: a block of rock with a single state and no tile entity, called an ore or in the ore dictionary as one. Where its picture shows the stone of the game, deepslate is drawn instead. It needs deepslate to be on, and drops, experience and smelting are those of the ore. Requires a game restart. Default: true")
+        @Config.Comment("Adds a deepslate version of each modded stone ore: a simple block (one state, no tile entity) named or ore-dictionaried as an ore. Its texture has the stone swapped for deepslate, and it keeps the original ore's drops, experience and smelting. Needs Deepslate. Requires a game restart. Default: true")
         @Config.Name("Modded Deepslate Ores")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:deepslate.enable_deepslate_mod_ores")
         public boolean enableDeepslateModOres = true;
 
-        @Config.Comment("Ores that get a deepslate version whatever their name is, as 'modid:block' or 'modid:*', if they are simple blocks of rock. Requires a game restart.")
+        @Config.Comment("Ores that get a deepslate version regardless of name, as 'modid:block' or 'modid:*'. They must still be simple blocks. Requires a game restart.")
         @Config.Name("Ore Whitelist")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:deepslate.deepslate_ore_whitelist")
         public String[] deepslateOreWhitelist = new String[0];
 
-        @Config.Comment("Ores that do not get a deepslate version, as 'modid:block' or 'modid:*'. Requires a game restart.")
+        @Config.Comment("Ores that never get a deepslate version, as 'modid:block' or 'modid:*'. Requires a game restart.")
         @Config.Name("Ore Blacklist")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:deepslate.deepslate_ore_blacklist")
@@ -575,65 +575,65 @@ public class Settings {
 
     public static class Plants {
 
-        @Config.Comment("Master toggle for the cornflower, lily of the valley and wither rose, and the blue, white, black and brown dyes. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the cornflower, lily of the valley and wither rose, and blue, white, black and brown dye. Requires a game restart. Default: true")
         @Config.Name("Flowers and Dyes")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_flowers")
         public boolean enableFlowers = true;
 
-        @Config.Comment("Master toggle for sweet berries and sweet berry bushes. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds sweet berries and sweet berry bushes. Requires a game restart. Default: true")
         @Config.Name("Sweet Berries")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_sweet_berries")
         public boolean enableSweetBerries = true;
 
-        @Config.Comment("Master toggle for bamboo and bamboo shoots, including the sticks that can be crafted from it. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds bamboo and bamboo shoots, and crafting sticks from bamboo. Requires a game restart. Default: true")
         @Config.Name("Bamboo")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_bamboo")
         public boolean enableBamboo = true;
 
-        @Config.Comment("Master toggle for the crimson and warped plants: the two nylium blocks, fungi, roots, nether sprouts, weeping and twisting vines and the warped wart block. Where they grow in the Nether is under World Generation. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds crimson and warped plants: both nyliums, fungi, roots, nether sprouts, weeping and twisting vines, and the warped wart block. Their Nether generation is under World Generation. Requires a game restart. Default: true")
         @Config.Name("Nether Fungi")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_nether_fungi")
         public boolean enableNetherFungi = true;
 
-        @Config.Comment("Master toggle for the plants of the lush caves: azalea and its leaves, glow lichen, spore blossom, hanging roots and rooted dirt. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the lush cave plants: azalea and azalea leaves, glow lichen, spore blossom, hanging roots and rooted dirt. Requires a game restart. Default: true")
         @Config.Name("Lush Cave Plants")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_lush_plants")
         public boolean enableLushPlants = true;
 
-        @Config.Comment("Master toggle for the cherry trees: cherry leaves, which shed pink petals, the cherry sapling and pink petals. Needs Cherry Wood in Building Blocks. Where they grow is under World Generation. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds cherry leaves, which shed petals, the cherry sapling and pink petals. Needs Cherry Wood under Building Blocks. Their generation is under World Generation. Requires a game restart. Default: true")
         @Config.Name("Cherry Trees")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_cherry_trees")
         public boolean enableCherryTrees = true;
 
-        @Config.Comment("Master toggle for cave vines and the glow berries that grow on them. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds cave vines and glow berries. Requires a game restart. Default: true")
         @Config.Name("Cave Vines")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_cave_vines")
         public boolean enableCaveVines = true;
 
-        @Config.Comment("Master toggle for the big and small dripleaf. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds big and small dripleaf. Requires a game restart. Default: true")
         @Config.Name("Dripleaf")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:plants.enable_dripleaf")
         public boolean enableDripleaf = true;
 
-        @Config.Comment("Let flower pots hold the small plants of other mods and of this mod, besides those of the game: any plant that grows on the ground and is one block tall, such as a flower, a sapling, a mushroom, a fungus or roots, and the Extra Potted Plants. It is drawn at three quarters of its size, like the plants of the game in a pot. Needs MixinBooter or FermiumBooter. Default: true")
+        @Config.Comment("Flower pots hold any one-block-tall ground plant from other mods or this one (flowers, saplings, mushrooms, fungi, roots), plus Extra Potted Plants. Potted plants are drawn at three-quarter size like vanilla ones. Needs MixinBooter or FermiumBooter. Default: true")
         @Config.Name("Pot Any Small Plant")
         @Config.LangKey("settings.sisyphus:plants.pot_any_small_plant")
         public boolean potAnySmallPlant = true;
 
-        @Config.Comment("More plants that flower pots hold with Pot Any Small Plant, as 'modid:block' or 'modid:*': plants that do not grow like a flower, such as the azaleas. Default: sisyphus:azalea, sisyphus:flowering_azalea")
+        @Config.Comment("Plants that don't grow like flowers, such as azaleas, that flower pots also hold with Pot Any Small Plant, as 'modid:block' or 'modid:*'. Default: sisyphus:azalea, sisyphus:flowering_azalea")
         @Config.Name("Extra Potted Plants")
         @Config.LangKey("settings.sisyphus:plants.extra_potted_plants")
         public String[] extraPottedPlants = {"sisyphus:azalea", "sisyphus:flowering_azalea"};
 
-        @Config.Comment("Plants that flower pots do not hold with Pot Any Small Plant, as 'modid:block' or 'modid:*', for plants that look wrong in a pot. The plants of the game that fit in a pot always do. Default: sisyphus:nether_sprouts, sisyphus:pink_petals")
+        @Config.Comment("Plants flower pots refuse with Pot Any Small Plant, as 'modid:block' or 'modid:*', for ones that look wrong potted. Vanilla pottable plants always work. Default: sisyphus:nether_sprouts, sisyphus:pink_petals")
         @Config.Name("Unpottable Plants")
         @Config.LangKey("settings.sisyphus:plants.unpottable_plants")
         public String[] unpottablePlants = {"sisyphus:nether_sprouts", "sisyphus:pink_petals"};
@@ -641,118 +641,118 @@ public class Settings {
 
     public static class FunctionalBlocks {
 
-        @Config.Comment("Master toggle for the composter. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the composter. Requires a game restart. Default: true")
         @Config.Name("Composter")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_composter")
         public boolean enableComposter = true;
 
-        @Config.Comment("Master toggle for the barrel. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the barrel. Requires a game restart. Default: true")
         @Config.Name("Barrel")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_barrel")
         public boolean enableBarrel = true;
 
-        @Config.Comment("Master toggle for the fletching table and the smithing table. When disabled, they are not registered and their recipes are removed. The fletching table is a decorative block, as it is in the game; when the Fletchery mod is installed, its fletching table, which has a screen, is used in place of this one. Requires a game restart. Default: true")
+        @Config.Comment("Adds the fletching table and smithing table. The fletching table is decorative, as in vanilla; with Fletchery installed, its working fletching table is used instead. Requires a game restart. Default: true")
         @Config.Name("Fletching and Smithing Tables")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_workstations")
         public boolean enableWorkstations = true;
 
-        @Config.Comment("Master toggle for the blast furnace and the smoker. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the blast furnace and smoker. Requires a game restart. Default: true")
         @Config.Name("Blast Furnace and Smoker")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_furnaces")
         public boolean enableFurnaces = true;
 
-        @Config.Comment("Master toggle for the grindstone. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the grindstone. Requires a game restart. Default: true")
         @Config.Name("Grindstone")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_grindstone")
         public boolean enableGrindstone = true;
 
-        @Config.Comment("Master toggle for the stonecutter. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the stonecutter. Requires a game restart. Default: true")
         @Config.Name("Stonecutter")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_stonecutter")
         public boolean enableStonecutter = true;
 
-        @Config.Comment("Master toggle for the loom and banner patterns. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the loom and banner patterns. Requires a game restart. Default: true")
         @Config.Name("Loom")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_loom")
         public boolean enableLoom = true;
 
-        @Config.Comment("Master toggle for the cartography table. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the cartography table. Requires a game restart. Default: true")
         @Config.Name("Cartography Table")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_cartography_table")
         public boolean enableCartographyTable = true;
 
-        @Config.Comment("Master toggle for the lectern. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the lectern. Requires a game restart. Default: true")
         @Config.Name("Lectern")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_lectern")
         public boolean enableLectern = true;
 
-        @Config.Comment("Lets a filled map be put on the lectern instead of a book. It is drawn on the top of the lectern, and using the lectern shows it big. Default: true")
+        @Config.Comment("Lets you put a filled map on a lectern instead of a book. It shows on top, and using the lectern shows it full size. Default: true")
         @Config.Name("Lectern Holds Maps")
         @Config.LangKey("settings.sisyphus:functional_blocks.lectern_holds_maps")
         public boolean lecternHoldsMaps = true;
 
-        @Config.Comment("Other items that can be put on the lectern, as registry names where * stands for anything: 'modid:item', 'modid:*' or '*book*'. Using the lectern then uses the item, as if it were held, which opens the screen of a guide book. Blocks are left out. Default: *book*")
+        @Config.Comment("Other items that fit on a lectern, by registry name with * as a wildcard: 'modid:item', 'modid:*' or '*book*'. Using the lectern uses the item as if held, which opens guide books. Blocks are ignored. Default: *book*")
         @Config.Name("Lectern Items")
         @Config.LangKey("settings.sisyphus:functional_blocks.lectern_items")
         public String[] lecternItems = {"*book*"};
 
-        @Config.Comment("Master toggle for the bell. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the bell. Requires a game restart. Default: true")
         @Config.Name("Bell")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_bell")
         public boolean enableBell = true;
 
-        @Config.Comment("Ringing a bell sends the villagers within 32 blocks of it into the houses of their village, as in 1.14. Each one runs to the nearest house that is not yet crowded and stays inside for 15 seconds; one with no house within 32 blocks stays where it is. Default: true")
+        @Config.Comment("Ringing a bell sends villagers within 32 blocks into the nearest uncrowded house for 15 seconds, as in 1.14. Villagers with no house in range stay put. Default: true")
         @Config.Name("Bell Sends Villagers Indoors")
         @Config.LangKey("settings.sisyphus:functional_blocks.bell_sends_villagers_indoors")
         public boolean bellSendsVillagersIndoors = true;
 
-        @Config.Comment("Master toggle for scaffolding. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds scaffolding. Requires a game restart. Default: true")
         @Config.Name("Scaffolding")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_scaffolding")
         public boolean enableScaffolding = true;
 
-        @Config.Comment("Master toggle for the campfire. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the campfire. Requires a game restart. Default: true")
         @Config.Name("Campfire")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_campfire")
         public boolean enableCampfire = true;
 
-        @Config.Comment("Master toggle for soul fire, the soul torch, the soul lantern and the soul campfire. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds soul fire, the soul torch, soul lantern and soul campfire. Requires a game restart. Default: true")
         @Config.Name("Soul Fire")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_soul_fire")
         public boolean enableSoulFire = true;
 
-        @Config.Comment("Master toggle for the respawn anchor. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the respawn anchor. Requires a game restart. Default: true")
         @Config.Name("Respawn Anchor")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_respawn_anchor")
         public boolean enableRespawnAnchor = true;
 
-        @Config.Comment("Master toggle for the lodestone and the lodestone compass. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the lodestone and lodestone compass. Requires a game restart. Default: true")
         @Config.Name("Lodestone")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_lodestone")
         public boolean enableLodestone = true;
 
-        @Config.Comment("Master toggle for the target block. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the target block. Requires a game restart. Default: true")
         @Config.Name("Target Block")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_target")
         public boolean enableTarget = true;
 
-        @Config.Comment("Master toggle for the six new note block instruments. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the six new note block instruments. Requires a game restart. Default: true")
         @Config.Name("New Note Block Sounds")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:functional_blocks.enable_note_block_sounds")
@@ -761,94 +761,94 @@ public class Settings {
 
     public static class ItemsAndEffects {
 
-        @Config.Comment("The crossbow: whether it is there, how many uses it has, how long it takes to load, how hard its arrows hit and which of its enchantments are there.")
+        @Config.Comment("Crossbow settings: durability, load time, damage and enchantments.")
         @Config.Name("Crossbow")
         @Config.LangKey("settings.sisyphus:crossbow")
         public Crossbow crossbow = new Crossbow();
 
-        @Config.Comment("The throwing discs: whether they are there, how hard they hit, how fast and far they fly, how often they bounce and which of their enchantments are there. The enchantments add to these as they say.")
+        @Config.Comment("Throwing disc settings: damage, speed, range, bounces and enchantments. Enchantments add to these values.")
         @Config.Name("Throwing Discs")
         @Config.LangKey("settings.sisyphus:throwing_discs")
         public ThrowingDiscs throwingDiscs = new ThrowingDiscs();
 
-        @Config.Comment("Master toggle for netherite: ancient debris, scrap, ingots, blocks, tools and armor, and upgrading diamond gear in the smithing table. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds netherite: ancient debris, scrap, ingots, blocks, tools and armor, and the smithing table upgrade from diamond. Requires a game restart. Default: true")
         @Config.Name("Netherite")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_netherite")
         public boolean enableNetherite = true;
 
-        @Config.Comment("Upgrading diamond gear to netherite in the smithing table needs a netherite upgrade smithing template, as in 1.20. The template is found in the chests of nether fortresses, in place of the bastion remnants, and copied with diamonds and netherrack. When disabled, the netherite ingot alone upgrades it, as in 1.16, and the template is not found in chests. Default: true")
+        @Config.Comment("Upgrading to netherite needs a netherite upgrade smithing template, as in 1.20. It's found in nether fortress chests, standing in for bastions, and duplicated with diamonds and netherrack. When off, the ingot alone upgrades, as in 1.16, and no templates appear in chests. Default: true")
         @Config.Name("Netherite Upgrade Needs Template")
         @Config.LangKey("settings.sisyphus:items.netherite_needs_template")
         public boolean netheriteNeedsTemplate = true;
 
-        @Config.Comment("Master toggle for the armor trims: the armor trim smithing templates, which are found in structures and give armor a pattern in the smithing table, in the color of the ingot or crystal it is made with. Needs the smithing table (Enable Fletching and Smithing Tables). When disabled, the templates are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds armor trim smithing templates, found in structures. In the smithing table they add a pattern colored by the ingot or crystal used. Needs Fletching and Smithing Tables. Requires a game restart. Default: true")
         @Config.Name("Armor Trims")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_armor_trims")
         public boolean enableArmorTrims = true;
 
-        @Config.Comment("Master toggle for leather horse armor. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds leather horse armor. Requires a game restart. Default: true")
         @Config.Name("Leather Horse Armor")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_leather_horse_armor")
         public boolean enableLeatherHorseArmor = true;
 
-        @Config.Comment("Master toggle for bundles and the 16 dyed bundles of 1.21.2: a pouch that holds one stack's worth of mixed items in a single slot, filled and emptied by clicking in the inventory. When disabled, they are not registered and their recipes and loot are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.21.2 bundle and its 16 dyed versions: a pouch that holds a stack's worth of mixed items in one slot, filled and emptied by clicking in the inventory. Requires a game restart. Default: true")
         @Config.Name("Bundles")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_bundles")
         public boolean enableBundles = true;
 
-        @Config.Comment("Master toggle for suspicious stew. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds suspicious stew. Requires a game restart. Default: true")
         @Config.Name("Suspicious Stew")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_suspicious_stew")
         public boolean enableSuspiciousStew = true;
 
-        @Config.Comment("Master toggle for the Slow Falling effect and the potions and tipped arrows that use it. When disabled, none of it is registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Slow Falling effect, its potions and tipped arrows. Requires a game restart. Default: true")
         @Config.Name("Slow Falling")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_slow_falling")
         public boolean enableSlowFalling = true;
 
-        @Config.Comment("Master toggle for the Soul Speed enchantment. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Soul Speed enchantment. Requires a game restart. Default: true")
         @Config.Name("Soul Speed")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_soul_speed")
         public boolean enableSoulSpeed = true;
 
-        @Config.Comment("Master toggle for the Snout banner pattern and its banner pattern item. It also needs the loom. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Snout banner pattern. Needs the loom. Requires a game restart. Default: true")
         @Config.Name("Snout Banner Pattern")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_snout_pattern")
         public boolean enableSnoutPattern = true;
 
-        @Config.Comment("Master toggle for the Pigstep music disc. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Pigstep music disc. Requires a game restart. Default: true")
         @Config.Name("Pigstep")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_pigstep")
         public boolean enablePigstep = true;
 
-        @Config.Comment("Master toggle for the Otherside music disc, by Lena Raine, which is found in the chests of stronghold corridors and now and then in those of monster rooms, as in 1.18. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Otherside music disc by Lena Raine, found in stronghold corridor chests and occasionally in dungeon chests, as in 1.18. Requires a game restart. Default: true")
         @Config.Name("Otherside")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_otherside")
         public boolean enableOtherside = true;
 
-        @Config.Comment("Master toggle for the Freezing effect of Deep Freeze: it fills a freeze meter over seven seconds, which slows down and then hurts every two seconds, frosts the screen and shows frozen hearts. Leather armor and fire keep it off, and undead, polar bears and snow golems cannot get it. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Deep Freeze Freezing effect. It fills a freeze meter over seven seconds, then slows and hurts every two seconds, with a frosted screen and frozen hearts. Leather armor and fire protect; undead, polar bears and snow golems are immune. Requires a game restart. Default: true")
         @Config.Name("Freezing")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_freezing")
         public boolean enableFreezing = true;
 
-        @Config.Comment("Master toggle for ice balls of Deep Freeze: they are thrown like snowballs without a cooldown and hurt more the faster they fly. Frostbites drop and throw them. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Deep Freeze ice balls, thrown like snowballs with no cooldown. Faster balls hurt more. Frostbites drop and throw them. Requires a game restart. Default: true")
         @Config.Name("Ice Balls")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_ice_ball")
         public boolean enableIceBall = true;
 
-        @Config.Comment("Master toggle for the music disc Flurry, by Hyper Potions, of Deep Freeze. It is found in the chests of igloo basements. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Deep Freeze music disc Flurry by Hyper Potions, found in igloo basement chests. Requires a game restart. Default: true")
         @Config.Name("Music Disc Flurry")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:items.enable_music_disc_flurry")
@@ -857,44 +857,44 @@ public class Settings {
 
     public static class Crossbow {
 
-        @Config.Comment("Master toggle for the crossbow. When disabled, it and its enchantments are not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the crossbow and its enchantments. Requires a game restart. Default: true")
         @Config.Name("Enabled")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:crossbow.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How many times the crossbow can be used before it breaks. 1.18 has 465, and 1.14 had 326. Requires a game restart. Default: 465")
+        @Config.Comment("Crossbow uses before it breaks. 1.18 has 465, 1.14 had 326. Requires a game restart. Default: 465")
         @Config.Name("Durability")
         @Config.RangeInt(min = 1, max = 100000)
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:crossbow.durability")
         public int durability = 465;
 
-        @Config.Comment("How many ticks it takes to load the crossbow. 20 ticks are a second. Each level of Quick Charge takes a fifth of it off, so Quick Charge III loads in 10 of the 25. Default: 25")
+        @Config.Comment("Ticks to load the crossbow (20 per second). Each Quick Charge level takes off a fifth, so Quick Charge III loads in 10 of 25. Default: 25")
         @Config.Name("Reload Time")
         @Config.RangeInt(min = 1, max = 200)
         @Config.LangKey("settings.sisyphus:crossbow.reload_time")
         public int reloadTime = 25;
 
-        @Config.Comment("How much harder than an arrow from a bow an arrow from the crossbow hits, as a multiple of the damage of the arrow. At 1, a plain arrow hits for 7 to 11 points, as in 1.14. Firework rockets are not changed. Default: 1.0")
+        @Config.Comment("Crossbow arrow damage as a multiple of a bow arrow's. At 1, a plain arrow does 7 to 11, as in 1.14. Firework rockets aren't affected. Default: 1.0")
         @Config.Name("Damage Multiplier")
         @Config.RangeDouble(min = 0.0D, max = 10.0D)
         @Config.LangKey("settings.sisyphus:crossbow.damage_multiplier")
         public double damageMultiplier = 1.0D;
 
-        @Config.Comment("Toggle for the Multishot enchantment, which loads three arrows or rockets at once. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Multishot, which loads three arrows or rockets at once. Requires a game restart. Default: true")
         @Config.Name("Multishot")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:crossbow.enable_multishot")
         public boolean enableMultishot = true;
 
-        @Config.Comment("Toggle for the Quick Charge enchantment, which loads the crossbow faster. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Quick Charge, which loads the crossbow faster. Requires a game restart. Default: true")
         @Config.Name("Quick Charge")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:crossbow.enable_quick_charge")
         public boolean enableQuickCharge = true;
 
-        @Config.Comment("Toggle for the Piercing enchantment, which lets arrows fly through mobs. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Piercing, which lets arrows pass through mobs. Requires a game restart. Default: true")
         @Config.Name("Piercing")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:crossbow.enable_piercing")
@@ -903,73 +903,73 @@ public class Settings {
 
     public static class ThrowingDiscs {
 
-        @Config.Comment("Master toggle for the throwing discs of gold, iron and diamond, and of netherite when netherite is on. A thrown disc flies straight, cuts through mobs, bounces off hard blocks and comes back to the thrower. When disabled, they are not registered and their recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds gold, iron and diamond throwing discs, plus netherite when Netherite is on. A disc flies straight, cuts through mobs, bounces off hard blocks and returns to the thrower. Requires a game restart. Default: true")
         @Config.Name("Enabled")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:throwing_discs.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How much harder than the attack damage of its material a disc hits each mob. A sword adds 4, so 3 makes a disc one point weaker than a sword of the same material: 4 for gold, 5 for iron, 6 for diamond and 7 for netherite. Default: 3.0")
+        @Config.Comment("Damage a disc adds to its material's attack damage, per mob hit. Swords add 4, so 3 makes a disc one point weaker than the same sword: 4 gold, 5 iron, 6 diamond, 7 netherite. Default: 3.0")
         @Config.Name("Damage")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:throwing_discs.damage")
         public double damage = 3.0D;
 
-        @Config.Comment("How fast a disc flies when it is thrown, in blocks per tick. Each level of Velocity adds 20 percent. Bounces make it faster, up to 2.4 or this speed, if that is more. Default: 1.1")
+        @Config.Comment("Throw speed in blocks per tick. Each Velocity level adds 20%. Bounces speed it up, to 2.4 or this value, whichever is higher. Default: 1.1")
         @Config.Name("Speed")
         @Config.RangeDouble(min = 0.1D, max = 5.0D)
         @Config.LangKey("settings.sisyphus:throwing_discs.speed")
         public double speed = 1.1D;
 
-        @Config.Comment("How many blocks a disc flies out before it turns back. Each level of Reach adds 2, and each bounce 5. Default: 12.0")
+        @Config.Comment("Blocks a disc flies before turning back. Reach adds 2 per level, and each bounce adds 5. Default: 12.0")
         @Config.Name("Range")
         @Config.RangeDouble(min = 1.0D, max = 64.0D)
         @Config.LangKey("settings.sisyphus:throwing_discs.range")
         public double range = 12.0D;
 
-        @Config.Comment("At which bounce off a block a disc turns back. Each level of Ricochet adds 2. 1 sends it back from the first block it hits. Default: 3")
+        @Config.Comment("The bounce at which a disc turns back. Ricochet adds 2 per level. 1 turns it back at the first block it hits. Default: 3")
         @Config.Name("Bounces")
         @Config.RangeInt(min = 1, max = 20)
         @Config.LangKey("settings.sisyphus:throwing_discs.bounces")
         public int bounces = 3;
 
-        @Config.Comment("The durability that each bounce costs. Each throw and each mob hit cost one. Unbreaking can save some of it. Default: 2")
+        @Config.Comment("Durability lost per bounce. Each throw and each mob hit costs 1. Unbreaking can save some. Default: 2")
         @Config.Name("Bounce Wear")
         @Config.RangeInt(min = 0, max = 20)
         @Config.LangKey("settings.sisyphus:throwing_discs.bounce_wear")
         public int bounceWear = 2;
 
-        @Config.Comment("How many ticks a player waits after a throw before they can throw a disc again. 20 ticks are a second. Default: 10")
+        @Config.Comment("Ticks before a player can throw again (20 per second). Default: 10")
         @Config.Name("Cooldown")
         @Config.RangeInt(min = 0, max = 200)
         @Config.LangKey("settings.sisyphus:throwing_discs.cooldown")
         public int cooldown = 10;
 
-        @Config.Comment("How many ticks a player holds use to draw a disc back before it can be thrown, as with a bow: it is thrown when use is let go, and letting go sooner throws nothing. 20 ticks are a second. 0 throws it at once, without drawing it back. On a server, the server's value counts. Default: 10")
+        @Config.Comment("Ticks to draw a disc back before it can be thrown, like a bow; releasing early throws nothing. 20 ticks is a second, and 0 throws instantly. On a server, the server's value applies. Default: 10")
         @Config.Name("Wind-up")
         @Config.RangeInt(min = 0, max = 100)
         @Config.LangKey("settings.sisyphus:throwing_discs.wind_up")
         public int windUp = 10;
 
-        @Config.Comment("Toggle for the Velocity enchantment, which makes a disc fly faster. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Velocity, which makes discs fly faster. Requires a game restart. Default: true")
         @Config.Name("Velocity")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:throwing_discs.enable_velocity")
         public boolean enableVelocity = true;
 
-        @Config.Comment("Toggle for the Ricochet enchantment, which lets a disc bounce more often and speeds up its bounces. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Ricochet, which adds bounces and speeds them up. Requires a game restart. Default: true")
         @Config.Name("Ricochet")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:throwing_discs.enable_ricochet")
         public boolean enableRicochet = true;
 
-        @Config.Comment("Toggle for the Reach enchantment, which lets a disc fly further before it turns back. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Reach, which lets discs fly further before turning back. Requires a game restart. Default: true")
         @Config.Name("Reach")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:throwing_discs.enable_reach")
         public boolean enableReach = true;
 
-        @Config.Comment("Toggle for the Rebound enchantment, which lets a disc on its way back hurt the mobs it already hit. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds Rebound, which lets a returning disc hit mobs it already hit. Requires a game restart. Default: true")
         @Config.Name("Rebound")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:throwing_discs.enable_rebound")
@@ -978,7 +978,7 @@ public class Settings {
 
     public static class Archaeology {
 
-        @Config.Comment("Master toggle for the archaeology of 1.20: the brush, suspicious sand and suspicious gravel, the pottery sherds and the decorated pot. When disabled, none of it is registered and its recipes and advancements are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.20 archaeology: the brush, suspicious sand and gravel, pottery sherds and the decorated pot, with their advancements. Requires a game restart. Default: true")
         @Config.Name("Archaeology")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:archaeology.enable_archaeology")
@@ -987,85 +987,85 @@ public class Settings {
 
     public static class Mobs {
 
-        @Config.Comment("Master toggle for cod, salmon, pufferfish and tropical fish. When disabled, the fish are not registered, so they do not spawn and have no spawn eggs. Requires a game restart. Default: true")
+        @Config.Comment("Adds cod, salmon, pufferfish and tropical fish. When off, they don't spawn and have no spawn eggs. Requires a game restart. Default: true")
         @Config.Name("Fish")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_fish")
         public boolean enableFish = true;
 
-        @Config.Comment("Master toggle for the cat and the cat spawn egg. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the cat and its spawn egg. Requires a game restart. Default: true")
         @Config.Name("Cats")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_cats")
         public boolean enableCats = true;
 
-        @Config.Comment("Master toggle for the fox and the fox spawn egg. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the fox and its spawn egg. Requires a game restart. Default: true")
         @Config.Name("Foxes")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_foxes")
         public boolean enableFoxes = true;
 
-        @Config.Comment("Master toggle for the panda and the panda spawn egg. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the panda and its spawn egg. Requires a game restart. Default: true")
         @Config.Name("Pandas")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_pandas")
         public boolean enablePandas = true;
 
-        @Config.Comment("Master toggle for the brown mooshroom and milking mooshrooms for suspicious stew. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the brown mooshroom, and milking mooshrooms for suspicious stew. Requires a game restart. Default: true")
         @Config.Name("Brown Mooshroom")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_brown_mooshroom")
         public boolean enableBrownMooshroom = true;
 
-        @Config.Comment("Master toggle for the goat of 1.17 and the goat spawn egg. When disabled, it is not registered and its advancement is removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.17 goat and its spawn egg. Requires a game restart. Default: true")
         @Config.Name("Goats")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_goats")
         public boolean enableGoats = true;
 
-        @Config.Comment("Master toggle for the goat horn of 1.19, which a goat drops when it rams a log, stone, packed ice or a coal, iron or emerald ore instead of what it aimed at. Each goat has two horns, which play one of eight calls; screaming goats have calls of their own. Needs the goats. When disabled, goats keep their horns. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.19 goat horn. A goat drops one when it rams a log, stone, packed ice or coal, iron or emerald ore instead of its target. Each goat has two horns, each playing one of eight calls; screaming goats have their own. Needs Goats. Requires a game restart. Default: true")
         @Config.Name("Goat Horns")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_goat_horns")
         public boolean enableGoatHorns = true;
 
-        @Config.Comment("Master toggle for the axolotl of 1.17, the bucket of axolotl and the axolotl spawn egg. When disabled, they are not registered and their advancements are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.17 axolotl, its bucket and spawn egg. Requires a game restart. Default: true")
         @Config.Name("Axolotls")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_axolotls")
         public boolean enableAxolotls = true;
 
-        @Config.Comment("Master toggle for the wandering trader and his trader llamas, including their spawning and spawn eggs. When disabled, they are not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the wandering trader and trader llamas, with their spawning and spawn eggs. Requires a game restart. Default: true")
         @Config.Name("Wandering Trader")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_wandering_trader")
         public boolean enableWanderingTrader = true;
 
-        @Config.Comment("Master toggle for the piglin: bartering, hunting, turning into zombified piglins, which are drawn with their new model, and guarding minecarts with chests, as in 1.16.2. When disabled, it is not registered and does not spawn. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.16.2 piglin: bartering, hunting, zombifying (zombified piglins get the new model) and guarding chest minecarts. Requires a game restart. Default: true")
         @Config.Name("Piglins")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_piglins")
         public boolean enablePiglins = true;
 
-        @Config.Comment("Master toggle for the hoglin and the zoglin. When disabled, they are not registered and do not spawn, and piglins have nothing to hunt. Requires a game restart. Default: true")
+        @Config.Comment("Adds the hoglin and zoglin. When off, piglins have nothing to hunt. Requires a game restart. Default: true")
         @Config.Name("Hoglins")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_hoglins")
         public boolean enableHoglins = true;
 
-        @Config.Comment("Master toggle for the strider and the warped fungus on a stick. When disabled, they are not registered and do not spawn, and their recipe is removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the strider and the warped fungus on a stick. Requires a game restart. Default: true")
         @Config.Name("Striders")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_striders")
         public boolean enableStriders = true;
 
-        @Config.Comment("Master toggle for the frostbite of Deep Freeze: a zombie of the ice caves and snowy biomes whose hits freeze, a quarter of which throw ice balls from afar, and which turns back into a zombie when it drowns. When disabled, it is not registered and does not spawn. Requires a game restart. Default: true")
+        @Config.Comment("Adds the Deep Freeze frostbite, a zombie of ice caves and snowy biomes. Its hits freeze, a quarter of them throw ice balls from range, and it turns back into a zombie when drowned. Requires a game restart. Default: true")
         @Config.Name("Frostbites")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:mobs.enable_frostbite")
         public boolean enableFrostbite = true;
 
-        @Config.Comment("How often frostbites spawn in ice spikes, frozen oceans and frozen rivers, next to the 100 of a zombie. They spawn at two fifths of it in ice plains and ice mountains. Requires a game restart. Default: 25")
+        @Config.Comment("Frostbite spawn weight in ice spikes, frozen oceans and frozen rivers (zombies have 100). Ice plains and ice mountains get two fifths of this. Requires a game restart. Default: 25")
         @Config.Name("Frostbite Spawn Weight in Snowy Biomes")
         @Config.RequiresMcRestart
         @Config.RangeInt(min = 0, max = 200)
@@ -1075,88 +1075,88 @@ public class Settings {
 
     public static class WorldGeneration {
 
-        @Config.Comment("Put the workstations of 1.14 in the villages, in new chunks: the lectern and the cartography table in the library, the blast furnace, smithing table and grindstone at the blacksmith, the smoker at the butcher, the loom and the barrel in the big house, the fletching table and the stonecutter in the small huts, a composter at each field and a bell under the roof of the well. Each one needs its block to be turned on. Default: true")
+        @Config.Comment("Places the 1.14 workstations in new villages: lectern and cartography table in the library, blast furnace, smithing table and grindstone at the blacksmith, smoker at the butcher, loom and barrel in the big house, fletching table and stonecutter in small huts, a composter at each field and a bell in the well. Each needs its block to be on. Default: true")
         @Config.Name("Workstations in Villages")
         @Config.LangKey("settings.sisyphus:world_generation.enable_village_workstations")
         public boolean enableVillageWorkstations = true;
 
-        @Config.Comment("Generate suspicious sand in desert pyramids and desert wells, as in 1.20: a hidden room of sand under each pyramid, and two blocks under the water of each well. Only in new chunks, and only with Archaeology on. Default: true")
+        @Config.Comment("Adds suspicious sand to desert pyramids (a hidden room under each) and desert wells (two blocks under the water), as in 1.20. Needs Archaeology. Default: true")
         @Config.Name("Suspicious Sand in Deserts")
         @Config.LangKey("settings.sisyphus:world_generation.enable_desert_archaeology")
         public boolean enableDesertArchaeology = true;
 
-        @Config.Comment("Generate strips of powder snow on the snowy hills and mountains, as on the snowy slopes and groves of 1.18, one to three blocks deep. Only in new chunks, and only with Powder Snow on. Default: true")
+        @Config.Comment("Generates strips of powder snow, one to three blocks deep, on snowy hills and mountains, like 1.18 snowy slopes. Needs Powder Snow. Default: true")
         @Config.Name("Powder Snow")
         @Config.LangKey("settings.sisyphus:world_generation.enable_powder_snow")
         public boolean enablePowderSnow = true;
 
-        @Config.Comment("How much of the ground of the snowy hills and mountains is powder snow, in percent. Default: 10.4")
+        @Config.Comment("Percent of snowy hill and mountain ground that is powder snow. Default: 10.4")
         @Config.Name("Powder Snow Coverage")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:world_generation.powder_snow_coverage")
         public double powderSnowCoverage = 10.4D;
 
-        @Config.Comment("The biomes added to the Overworld and how often they are picked. Only in new chunks.")
+        @Config.Comment("Overworld biomes this mod adds and how often they appear.")
         @Config.Name("Biomes")
         @Config.LangKey("settings.sisyphus:biomes")
         public Biomes biomes = new Biomes();
 
-        @Config.Comment("Whether trail ruins are made, how far apart they are and the dimensions they are made in. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Trail ruin generation, spacing and dimensions. No restart needed.")
         @Config.Name("Trail Ruins")
         @Config.LangKey("settings.sisyphus:trail_ruins")
         public TrailRuins trailRuins = new TrailRuins();
 
-        @Config.Comment("Whether ocean ruins are made, how far apart they are, the dimensions they are made in and how many are large. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Ocean ruin generation, spacing, dimensions and how many are large. No restart needed.")
         @Config.Name("Ocean Ruins")
         @Config.LangKey("settings.sisyphus:ocean_ruins")
         public OceanRuins oceanRuins = new OceanRuins();
 
-        @Config.Comment("Whether abandoned camps are made, how often and where. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Abandoned camp generation, frequency and placement. No restart needed.")
         @Config.Name("Abandoned Camps")
         @Config.LangKey("settings.sisyphus:abandoned_camps")
         public AbandonedCamps abandonedCamps = new AbandonedCamps();
 
-        @Config.Comment("Whether ruined portals are made, how far apart they are and the dimensions they are made in. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Ruined portal generation, spacing and dimensions. No restart needed.")
         @Config.Name("Ruined Portals")
         @Config.LangKey("settings.sisyphus:ruined_portals")
         public RuinedPortals ruinedPortals = new RuinedPortals();
 
-        @Config.Comment("Whether amethyst geodes are made, how often and at what heights. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Amethyst geode generation, frequency and heights. No restart needed.")
         @Config.Name("Amethyst Geodes")
         @Config.LangKey("settings.sisyphus:geodes")
         public Geodes geodes = new Geodes();
 
-        @Config.Comment("The fossils of the latest Minecraft in deserts and swamps: skeletons of bone with coal ore at any depth, and deep ones with diamond ore in the deepslate. For new chunks, and none of it needs a restart.")
+        @Config.Comment("1.18+ desert and swamp fossils: bone skeletons with coal ore at any depth, and deep ones with diamond ore in deepslate. No restart needed.")
         @Config.Name("Fossils")
         @Config.LangKey("settings.sisyphus:fossils")
         public Fossils fossils = new Fossils();
 
-        @Config.Comment("Whether lush caves are made, and how: how much of the world they are, their size, their big caves and how thickly they are covered. All of it is for new chunks, and none of it needs a restart.")
+        @Config.Comment("Lush cave generation: how common, how big, big caves and how densely decorated. No restart needed.")
         @Config.Name("Lush Caves")
         @Config.LangKey("settings.sisyphus:lush_caves")
         public LushCaves lushCaves = new LushCaves();
 
-        @Config.Comment("Whether the ice caves of Deep Freeze are made, and how: under which biomes, how much of them, their size and height, their big caves, how thickly they are decorated and what spawns in them. All of it is for new chunks, and none of it needs a restart.")
+        @Config.Comment("Deep Freeze ice cave generation: which biomes, how common, size and height, big caves, decoration and spawns. No restart needed.")
         @Config.Name("Ice Caves")
         @Config.LangKey("settings.sisyphus:ice_caves")
         public IceCaves iceCaves = new IceCaves();
 
-        @Config.Comment("The bamboo, sweet berry bushes and flowers that grow in the wild in the biomes of the game. Each also needs its plant to be turned on. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Bamboo, sweet berry bushes and flowers growing wild in vanilla biomes. Each needs its plant to be on. No restart needed.")
         @Config.Name("Wild Plants")
         @Config.LangKey("settings.sisyphus:wild_plants")
         public WildPlants wildPlants = new WildPlants();
 
-        @Config.Comment("The ores of worlds raised with Expanded World Height. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Ore generation in worlds raised with Expanded World Height. No restart needed.")
         @Config.Name("Ore Bands")
         @Config.LangKey("settings.sisyphus:ores")
         public Ores ores = new Ores();
 
-        @Config.Comment("The caves of worlds raised with Expanded World Height: noise caves, aquifers and the carvers of the latest Minecraft, in place of the caves and ravines of 1.12. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Caves in worlds raised with Expanded World Height: 1.18+ noise caves, aquifers and carvers, replacing the 1.12 caves and ravines. No restart needed.")
         @Config.Name("Caves")
         @Config.LangKey("settings.sisyphus:caves")
         public Caves caves = new Caves();
 
-        @Config.Comment("The ores, stones and crimson and warped patches that are put into the Nether. Each also needs its block to be turned on. For new chunks, and none of it needs a restart.")
+        @Config.Comment("Ores, stones and crimson and warped patches generated in the Nether. Each needs its block to be on. No restart needed.")
         @Config.Name("Nether")
         @Config.LangKey("settings.sisyphus:nether_generation")
         public NetherGeneration nether = new NetherGeneration();
@@ -1164,26 +1164,26 @@ public class Settings {
 
     public static class Biomes {
 
-        @Config.Comment("Master toggle for the bamboo jungle biome. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the bamboo jungle biome. Requires a game restart. Default: true")
         @Config.Name("Bamboo Jungle")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:biomes.enable_bamboo_jungle")
         public boolean enableBambooJungle = true;
 
-        @Config.Comment("How often the bamboo jungle is picked among the warm biomes. A jungle has 10 and a desert 30. Requires a game restart. Default: 10")
+        @Config.Comment("Bamboo jungle weight among warm biomes. Jungle has 10, desert 30. Requires a game restart. Default: 10")
         @Config.Name("Bamboo Jungle Weight")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:biomes.bamboo_jungle_weight")
         public int bambooJungleWeight = 10;
 
-        @Config.Comment("Master toggle for the cherry grove biome: hills of pale green grass under cherry trees, with pink petals on the ground. Needs Cherry Trees in Plants. When disabled, it is not registered. Requires a game restart. Default: true")
+        @Config.Comment("Adds the cherry grove biome: pale green hills under cherry trees, with pink petals on the ground. Needs Cherry Trees under Plants. Requires a game restart. Default: true")
         @Config.Name("Cherry Grove")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:biomes.enable_cherry_grove")
         public boolean enableCherryGrove = true;
 
-        @Config.Comment("How often the cherry grove is picked among the cool biomes. A forest, the extreme hills, a taiga and the plains have 10 each. Requires a game restart. Default: 5")
+        @Config.Comment("Cherry grove weight among cool biomes. Forest, extreme hills, taiga and plains have 10 each. Requires a game restart. Default: 5")
         @Config.Name("Cherry Grove Weight")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.RequiresMcRestart
@@ -1193,24 +1193,24 @@ public class Settings {
 
     public static class TrailRuins {
 
-        @Config.Comment("Generate the trail ruins of 1.20 in new chunks: buried towers, halls, houses and roads in taigas, birch forests and jungles, with suspicious gravel that holds pottery sherds. Only with Archaeology on. Default: true")
+        @Config.Comment("Generates 1.20 trail ruins: buried towers, halls, houses and roads in taigas, birch forests and jungles, with suspicious gravel holding pottery sherds. Needs Archaeology. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:trail_ruins.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How far apart the trail ruins are: the world is cut into squares of this many chunks, and each square can have one, if its place is in a taiga, a birch forest or a jungle. Only places that are not planned yet change. Default: 34")
+        @Config.Comment("Grid size in chunks; each grid square can hold one trail ruin if it lands in a taiga, birch forest or jungle. Only affects areas not yet planned. Default: 34")
         @Config.Name("Spacing")
         @Config.RangeInt(min = 2, max = 256)
         @Config.LangKey("settings.sisyphus:trail_ruins.spacing")
         public int spacing = 34;
 
-        @Config.Comment("How many chunks apart two trail ruins are at least. It is kept below the spacing. Default: 8")
+        @Config.Comment("Minimum chunks between two trail ruins. Kept below the spacing. Default: 8")
         @Config.Name("Separation")
         @Config.RangeInt(min = 1, max = 255)
         @Config.LangKey("settings.sisyphus:trail_ruins.separation")
         public int separation = 8;
 
-        @Config.Comment("The dimensions, by number, that trail ruins are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. They are never made in flat worlds or with structures turned off. Default: 0")
+        @Config.Comment("Dimension IDs for trail ruins (0 Overworld, -1 Nether, 1 End). Empty means all. Never in flat worlds or with structures off. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:trail_ruins.dimensions")
         public int[] dimensions = new int[]{0};
@@ -1218,35 +1218,35 @@ public class Settings {
 
     public static class OceanRuins {
 
-        @Config.Comment("Generate the ocean ruins of 1.13 in new chunks: ruins of stone bricks or sandstone on the floor of the oceans, with chests and with suspicious gravel or sand that holds pottery sherds. Whether a ruin is cold or warm depends on the region, as 1.12 has only one kind of ocean. Only with Archaeology on. Default: true")
+        @Config.Comment("Generates 1.13 ocean ruins: stone brick or sandstone ruins on the ocean floor with chests and suspicious gravel or sand holding pottery sherds. Cold or warm depends on the region, since 1.12 has only one ocean type. Needs Archaeology. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:ocean_ruins.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How far apart the ocean ruins are: the world is cut into squares of this many chunks, and each square can have one, if its place is in an ocean. Only places that are not planned yet change. Default: 20")
+        @Config.Comment("Grid size in chunks; each grid square can hold one ocean ruin if it lands in an ocean. Only affects areas not yet planned. Default: 20")
         @Config.Name("Spacing")
         @Config.RangeInt(min = 2, max = 256)
         @Config.LangKey("settings.sisyphus:ocean_ruins.spacing")
         public int spacing = 20;
 
-        @Config.Comment("How many chunks apart two ocean ruins are at least. It is kept below the spacing. Default: 8")
+        @Config.Comment("Minimum chunks between two ocean ruins. Kept below the spacing. Default: 8")
         @Config.Name("Separation")
         @Config.RangeInt(min = 1, max = 255)
         @Config.LangKey("settings.sisyphus:ocean_ruins.separation")
         public int separation = 8;
 
-        @Config.Comment("The dimensions, by number, that ocean ruins are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. They are never made in flat worlds or with structures turned off. Default: 0")
+        @Config.Comment("Dimension IDs for ocean ruins (0 Overworld, -1 Nether, 1 End). Empty means all. Never in flat worlds or with structures off. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:ocean_ruins.dimensions")
         public int[] dimensions = new int[]{0};
 
-        @Config.Comment("How many of the ocean ruins are large, in percent. Default: 30")
+        @Config.Comment("Percent of ocean ruins that are large. Default: 30")
         @Config.Name("Large Ruins")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:ocean_ruins.large_ruins")
         public double largeRuins = 30.0D;
 
-        @Config.Comment("How many of the large ocean ruins have small ruins around them, in percent. Default: 90")
+        @Config.Comment("Percent of large ocean ruins surrounded by small ones. Default: 90")
         @Config.Name("Clusters")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:ocean_ruins.clusters")
@@ -1255,24 +1255,24 @@ public class Settings {
 
     public static class RuinedPortals {
 
-        @Config.Comment("Generate the ruined portals of 1.16 in new chunks: broken frames of obsidian and crying obsidian on a patch of netherrack, with a chest of gold. They lie on the ground, half buried in deserts, overgrown in jungles, sunk in oceans and swamps, deep in mountains or under the ground, and of blackstone in the Nether. Turned off when Unseen's Nether Backport is installed, which has them too, unless Yield to Unseen's Nether Backport is off. Default: true")
+        @Config.Comment("Generates 1.16 ruined portals: broken obsidian and crying obsidian frames on netherrack, with a gold chest. They vary by biome: half buried in deserts, overgrown in jungles, sunk in oceans and swamps, deep in mountains or underground, and blackstone in the Nether. Off when Unseen's Nether Backport is installed, unless Yield to Unseen's Nether Backport is off. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:ruined_portals.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How far apart the ruined portals are: the world is cut into squares of this many chunks, and each square can have one. Only places that are not planned yet change. Default: 40")
+        @Config.Comment("Grid size in chunks; each grid square can hold one ruined portal. Only affects areas not yet planned. Default: 40")
         @Config.Name("Spacing")
         @Config.RangeInt(min = 2, max = 256)
         @Config.LangKey("settings.sisyphus:ruined_portals.spacing")
         public int spacing = 40;
 
-        @Config.Comment("How many chunks apart two ruined portals are at least. It is kept below the spacing. Default: 15")
+        @Config.Comment("Minimum chunks between two ruined portals. Kept below the spacing. Default: 15")
         @Config.Name("Separation")
         @Config.RangeInt(min = 1, max = 255)
         @Config.LangKey("settings.sisyphus:ruined_portals.separation")
         public int separation = 15;
 
-        @Config.Comment("The dimensions, by number, that ruined portals are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. In a dimension of Nether biomes they are of blackstone; there are none in the End. They are never made in flat worlds or with structures turned off. Default: 0, -1")
+        @Config.Comment("Dimension IDs for ruined portals (0 Overworld, -1 Nether, 1 End). Empty means all. Nether-biome dimensions get blackstone portals; the End gets none. Never in flat worlds or with structures off. Default: 0, -1")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:ruined_portals.dimensions")
         public int[] dimensions = new int[]{0, -1};
@@ -1280,36 +1280,36 @@ public class Settings {
 
     public static class AbandonedCamps {
 
-        @Config.Comment("Make abandoned camps in new chunks, from Wilderlands: a white tent with one slope fallen in, on birch poles and hung with cobwebs, in a worn clearing with a chest of the campers' supplies, a bench and a bedroll, on flat grassy ground in plains, savannas, forests and taigas. Default: true")
+        @Config.Comment("Generates Wilderlands abandoned camps: a white tent with a collapsed side, birch poles and cobwebs, in a worn clearing with a supply chest, bench and bedroll. They appear on flat grass in plains, savannas, forests and taigas. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:abandoned_camps.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How far apart the camps are: the world is cut into squares of this many chunks, and each square can have one, where it has flat ground in a fitting biome. Default: 18")
+        @Config.Comment("Grid size in chunks; each grid square can hold one camp where it has flat ground in a suitable biome. Default: 18")
         @Config.Name("Spacing")
         @Config.RangeInt(min = 4, max = 128)
         @Config.LangKey("settings.sisyphus:abandoned_camps.spacing")
         public int spacing = 18;
 
-        @Config.Comment("How many of the squares get a camp where they have room for one, in percent. Default: 50")
+        @Config.Comment("Percent of grid squares with room for a camp that get one. Default: 50")
         @Config.Name("Chance")
         @Config.RangeInt(min = 0, max = 100)
         @Config.LangKey("settings.sisyphus:abandoned_camps.chance")
         public int chance = 50;
 
-        @Config.Comment("How much higher the highest ground under the clearing of a camp may be than the lowest, in blocks. Default: 4")
+        @Config.Comment("Maximum height difference in blocks across a camp's clearing. Default: 4")
         @Config.Name("Steepest Ground")
         @Config.RangeInt(min = 0, max = 8)
         @Config.LangKey("settings.sisyphus:abandoned_camps.max_relief")
         public int maxRelief = 4;
 
-        @Config.Comment("How close to the world spawn a camp may be, in blocks: none is made nearer than this. Default: 250")
+        @Config.Comment("Minimum distance in blocks from world spawn. Default: 250")
         @Config.Name("Distance From Spawn")
         @Config.RangeInt(min = 0, max = 10000)
         @Config.LangKey("settings.sisyphus:abandoned_camps.min_spawn_distance")
         public int minSpawnDistance = 250;
 
-        @Config.Comment("The dimensions, by number, that camps are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. They are never made in flat worlds or with structures turned off. Default: 0")
+        @Config.Comment("Dimension IDs for camps (0 Overworld, -1 Nether, 1 End). Empty means all. Never in flat worlds or with structures off. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:abandoned_camps.dimensions")
         public int[] dimensions = new int[]{0};
@@ -1317,30 +1317,30 @@ public class Settings {
 
     public static class Geodes {
 
-        @Config.Comment("Generate amethyst geodes underground in the Overworld, in new chunks. Needs Amethyst in Building Blocks. Default: true")
+        @Config.Comment("Generates amethyst geodes underground in the Overworld. Needs Amethyst under Building Blocks. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:geodes.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("One chunk in this many has a geode, on average. 1 puts one in every chunk. Default: 24")
+        @Config.Comment("One in this many chunks has a geode on average. 1 means every chunk. Default: 24")
         @Config.Name("Rarity")
         @Config.RangeInt(min = 1, max = 10000)
         @Config.LangKey("settings.sisyphus:geodes.rarity")
         public int rarity = 24;
 
-        @Config.Comment("The lowest height of the middle of a geode. A geode reaches up to seven blocks from its middle. Default: 9")
+        @Config.Comment("Lowest Y of a geode's center. Geodes reach up to seven blocks from the center. Default: 9")
         @Config.Name("Lowest Height")
         @Config.RangeInt(min = 8, max = 240)
         @Config.LangKey("settings.sisyphus:geodes.min_height")
         public int minHeight = 9;
 
-        @Config.Comment("The highest height of the middle of a geode. Default: 30")
+        @Config.Comment("Highest Y of a geode's center. Default: 30")
         @Config.Name("Highest Height")
         @Config.RangeInt(min = 8, max = 240)
         @Config.LangKey("settings.sisyphus:geodes.max_height")
         public int maxHeight = 30;
 
-        @Config.Comment("The dimensions, by number, that geodes are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. Default: 0")
+        @Config.Comment("Dimension IDs for geodes (0 Overworld, -1 Nether, 1 End). Empty means all. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:geodes.dimensions")
         public int[] dimensions = new int[]{0};
@@ -1348,36 +1348,36 @@ public class Settings {
 
     public static class Fossils {
 
-        @Config.Comment("Make the fossils of the latest Minecraft in place of those of 1.12 in deserts and swamps, in new chunks. Turned off, the fossils of 1.12 are made, always 15 to 24 blocks under the surface. Default: true")
+        @Config.Comment("Replaces the 1.12 desert and swamp fossils with the 1.18+ ones. When off, 1.12 fossils generate, always 15 to 24 blocks underground. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:fossils.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("One desert or swamp chunk in this many tries a fossil with coal ore, on average. 0 makes none. Default: 64")
+        @Config.Comment("One in this many desert or swamp chunks tries a coal fossil on average. 0 means none. Default: 64")
         @Config.Name("Rarity")
         @Config.RangeInt(min = 0, max = 1000)
         @Config.LangKey("settings.sisyphus:fossils.rarity")
         public int rarity = 64;
 
-        @Config.Comment("The lowest height a fossil with coal ore is aimed at. It is buried 15 to 24 blocks under that point or under the surface, whichever is lower. Heights count from the old bottom of the world, which is Terrain Shift blocks above the bedrock, so they are the heights of the latest Minecraft at a shift of 64. Default: 0")
+        @Config.Comment("Lowest Y a coal fossil aims for. It's buried 15 to 24 blocks below that point or the surface, whichever is lower. Counts from the old world bottom (Terrain Shift blocks above bedrock), so it matches vanilla 1.18+ heights at a shift of 64. Default: 0")
         @Config.Name("Lowest Height")
         @Config.RangeInt(min = -64, max = 512)
         @Config.LangKey("settings.sisyphus:fossils.min_height")
         public int minHeight = 0;
 
-        @Config.Comment("One desert or swamp chunk in this many tries a deep fossil with diamond ore, on average. 0 makes none. Default: 64")
+        @Config.Comment("One in this many desert or swamp chunks tries a deep diamond fossil on average. 0 means none. Default: 64")
         @Config.Name("Deep Rarity")
         @Config.RangeInt(min = 0, max = 1000)
         @Config.LangKey("settings.sisyphus:fossils.deep_rarity")
         public int deepRarity = 64;
 
-        @Config.Comment("The lowest height a deep fossil with diamond ore is aimed at. It is buried 15 to 24 blocks under that point, but never lower than 10 blocks above the bedrock. Counted as Lowest Height. In worlds that are not raised, the defaults are below the world and there are no diamond fossils. Default: -64")
+        @Config.Comment("Lowest Y a deep diamond fossil aims for. It's buried 15 to 24 blocks below that, but never within 10 blocks of bedrock. Like Lowest Height, it counts from the old world bottom, so at a Terrain Shift of 64 the default -64 is y 0. In unraised worlds the defaults are below the world, so there are no diamond fossils. Default: -64")
         @Config.Name("Deep Lowest Height")
         @Config.RangeInt(min = -64, max = 512)
         @Config.LangKey("settings.sisyphus:fossils.deep_min_height")
         public int deepMinHeight = -64;
 
-        @Config.Comment("The highest height a deep fossil with diamond ore is aimed at. Counted as Lowest Height. Default: -8")
+        @Config.Comment("Highest Y a deep diamond fossil aims for. At a Terrain Shift of 64 the default -8 is y 56. Default: -8")
         @Config.Name("Deep Highest Height")
         @Config.RangeInt(min = -64, max = 512)
         @Config.LangKey("settings.sisyphus:fossils.deep_max_height")
@@ -1386,52 +1386,52 @@ public class Settings {
 
     public static class WildPlants {
 
-        @Config.Comment("Generate thickets of bamboo in jungles. Needs Bamboo in Plants. Default: true")
+        @Config.Comment("Generates bamboo thickets in jungles. Needs Bamboo under Plants. Default: true")
         @Config.Name("Bamboo in Jungles")
         @Config.LangKey("settings.sisyphus:wild_plants.enable_bamboo")
         public boolean enableBamboo = true;
 
-        @Config.Comment("One jungle chunk in this many has a thicket of bamboo, on average. The bamboo jungle has its own thickets. Default: 3")
+        @Config.Comment("One in this many jungle chunks has a bamboo thicket on average. Bamboo jungles have their own. Default: 3")
         @Config.Name("Bamboo Rarity")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:wild_plants.bamboo_rarity")
         public int bambooRarity = 3;
 
-        @Config.Comment("Generate patches of sweet berry bushes in taigas. Needs Sweet Berries in Plants. Default: true")
+        @Config.Comment("Generates sweet berry bush patches in taigas. Needs Sweet Berries under Plants. Default: true")
         @Config.Name("Sweet Berries in Taigas")
         @Config.LangKey("settings.sisyphus:wild_plants.enable_sweet_berries")
         public boolean enableSweetBerries = true;
 
-        @Config.Comment("One taiga chunk in this many has a patch of sweet berry bushes, on average. Default: 6")
+        @Config.Comment("One in this many taiga chunks has a sweet berry patch on average. Default: 6")
         @Config.Name("Sweet Berry Rarity")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:wild_plants.sweet_berry_rarity")
         public int sweetBerryRarity = 6;
 
-        @Config.Comment("One snowy taiga chunk in this many has a patch of sweet berry bushes, on average. Default: 25")
+        @Config.Comment("One in this many snowy taiga chunks has a sweet berry patch on average. Default: 25")
         @Config.Name("Sweet Berry Rarity in Snowy Taigas")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:wild_plants.snowy_sweet_berry_rarity")
         public int snowySweetBerryRarity = 25;
 
-        @Config.Comment("Generate cornflowers in plains and lilies of the valley in forests. Needs Flowers and Dyes in Plants. Default: true")
+        @Config.Comment("Generates cornflowers in plains and lilies of the valley in forests. Needs Flowers and Dyes under Plants. Default: true")
         @Config.Name("Wild Flowers")
         @Config.LangKey("settings.sisyphus:wild_plants.enable_flowers")
         public boolean enableFlowers = true;
 
-        @Config.Comment("One plains chunk in this many has a patch of cornflowers, on average. Default: 3")
+        @Config.Comment("One in this many plains chunks has a cornflower patch on average. Default: 3")
         @Config.Name("Cornflower Rarity")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:wild_plants.cornflower_rarity")
         public int cornflowerRarity = 3;
 
-        @Config.Comment("One forest chunk in this many has a patch of lilies of the valley, on average. Default: 3")
+        @Config.Comment("One in this many forest chunks has a lily of the valley patch on average. Default: 3")
         @Config.Name("Lily of the Valley Rarity")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:wild_plants.lily_of_the_valley_rarity")
         public int lilyOfTheValleyRarity = 3;
 
-        @Config.Comment("The dimensions, by number, that the wild plants grow in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. They are only in biomes they belong to, jungles, taigas, plains and forests, wherever those are. Default: empty")
+        @Config.Comment("Dimension IDs for wild plants (0 Overworld, -1 Nether, 1 End). Empty means all. They still only grow in their own biomes. Default: empty")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:wild_plants.dimensions")
         public int[] dimensions = new int[]{};
@@ -1439,80 +1439,80 @@ public class Settings {
 
     public static class NetherGeneration {
 
-        @Config.Comment("Generate patches of crimson or warped nylium in the caves of the Nether, with roots, fungi and vines on them, and huge fungi where the nether wood is turned on. Needs Nether Fungi in Plants. Default: true")
+        @Config.Comment("Generates crimson and warped nylium patches in Nether caves, with roots, fungi and vines, and huge fungi when Nether Wood is on. Needs Nether Fungi under Plants. Default: true")
         @Config.Name("Crimson and Warped Patches")
         @Config.LangKey("settings.sisyphus:nether_generation.enable_fungi_patches")
         public boolean enableFungiPatches = true;
 
-        @Config.Comment("One Nether chunk in this many has a crimson or warped patch, on average. Default: 6")
+        @Config.Comment("One in this many Nether chunks has a crimson or warped patch on average. Default: 6")
         @Config.Name("Crimson and Warped Patch Rarity")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:nether_generation.fungi_patch_rarity")
         public int fungiPatchRarity = 6;
 
-        @Config.Comment("Generate veins of nether gold ore in the netherrack. Needs Nether Gold Ore in Building Blocks. Default: true")
+        @Config.Comment("Generates nether gold ore in netherrack. Needs Nether Gold Ore under Building Blocks. Default: true")
         @Config.Name("Nether Gold Ore")
         @Config.LangKey("settings.sisyphus:nether_generation.enable_nether_gold")
         public boolean enableNetherGold = true;
 
-        @Config.Comment("How many veins of nether gold ore each chunk tries to make. Default: 10")
+        @Config.Comment("Nether gold ore veins tried per chunk. Default: 10")
         @Config.Name("Nether Gold Ore Veins")
         @Config.RangeInt(min = 0, max = 64)
         @Config.LangKey("settings.sisyphus:nether_generation.nether_gold_veins")
         public int netherGoldVeins = 10;
 
-        @Config.Comment("How many blocks a vein of nether gold ore has at most. Default: 10")
+        @Config.Comment("Maximum blocks per nether gold ore vein. Default: 10")
         @Config.Name("Nether Gold Ore Vein Size")
         @Config.RangeInt(min = 1, max = 64)
         @Config.LangKey("settings.sisyphus:nether_generation.nether_gold_vein_size")
         public int netherGoldVeinSize = 10;
 
-        @Config.Comment("Generate patches of blackstone in the netherrack. Needs Blackstone in Building Blocks. Default: true")
+        @Config.Comment("Generates blackstone patches in netherrack. Needs Blackstone under Building Blocks. Default: true")
         @Config.Name("Blackstone")
         @Config.LangKey("settings.sisyphus:nether_generation.enable_blackstone")
         public boolean enableBlackstone = true;
 
-        @Config.Comment("How many patches of blackstone each chunk tries to make. Default: 2")
+        @Config.Comment("Blackstone patches tried per chunk. Default: 2")
         @Config.Name("Blackstone Patches")
         @Config.RangeInt(min = 0, max = 64)
         @Config.LangKey("settings.sisyphus:nether_generation.blackstone_patches")
         public int blackstonePatches = 2;
 
-        @Config.Comment("How many blocks a patch of blackstone has at most. Default: 25")
+        @Config.Comment("Maximum blocks per blackstone patch. Default: 25")
         @Config.Name("Blackstone Patch Size")
         @Config.RangeInt(min = 1, max = 64)
         @Config.LangKey("settings.sisyphus:nether_generation.blackstone_patch_size")
         public int blackstonePatchSize = 25;
 
-        @Config.Comment("Generate patches of basalt in the netherrack. Needs Basalt in Building Blocks. Default: true")
+        @Config.Comment("Generates basalt patches in netherrack. Needs Basalt under Building Blocks. Default: true")
         @Config.Name("Basalt")
         @Config.LangKey("settings.sisyphus:nether_generation.enable_basalt")
         public boolean enableBasalt = true;
 
-        @Config.Comment("How many patches of basalt each chunk tries to make. Default: 3")
+        @Config.Comment("Basalt patches tried per chunk. Default: 3")
         @Config.Name("Basalt Patches")
         @Config.RangeInt(min = 0, max = 64)
         @Config.LangKey("settings.sisyphus:nether_generation.basalt_patches")
         public int basaltPatches = 3;
 
-        @Config.Comment("How many blocks a patch of basalt has at most. Default: 14")
+        @Config.Comment("Maximum blocks per basalt patch. Default: 14")
         @Config.Name("Basalt Patch Size")
         @Config.RangeInt(min = 1, max = 64)
         @Config.LangKey("settings.sisyphus:nether_generation.basalt_patch_size")
         public int basaltPatchSize = 14;
 
-        @Config.Comment("Hide ancient debris in the netherrack, where it never touches air. Needs Netherite in Items and Effects. Default: true")
+        @Config.Comment("Hides ancient debris in netherrack, never exposed to air. Needs Netherite under Items and Effects. Default: true")
         @Config.Name("Ancient Debris")
         @Config.LangKey("settings.sisyphus:nether_generation.enable_ancient_debris")
         public boolean enableAncientDebris = true;
 
-        @Config.Comment("How many times each chunk tries to hide ancient debris. Each try hides a vein of up to three blocks low down, between heights 8 and 24, and one of up to two blocks at any height from 8 up. Default: 1")
+        @Config.Comment("Ancient debris tries per chunk. Each try places a vein of up to three blocks between Y 8 and 24, and one of up to two blocks anywhere above Y 8. Default: 1")
         @Config.Name("Ancient Debris Tries")
         @Config.RangeInt(min = 0, max = 16)
         @Config.LangKey("settings.sisyphus:nether_generation.ancient_debris_tries")
         public int ancientDebrisTries = 1;
 
-        @Config.Comment("The dimensions, by number, that the ores, stones and crimson and warped patches are put in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. They only replace netherrack. Default: -1")
+        @Config.Comment("Dimension IDs for Nether ores, stones and patches (0 Overworld, -1 Nether, 1 End). Empty means all. They only replace netherrack. Default: -1")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:nether_generation.dimensions")
         public int[] dimensions = new int[]{-1};
@@ -1520,74 +1520,74 @@ public class Settings {
 
     public static class IceCaves {
 
-        @Config.Comment("Generate ice caves in new chunks: zones about a hundred blocks across under the biomes listed below, where the rock turns to packed ice and calcite, with big caves, icicles, ice crystals, snow and crevasses of brittle ice. Frostbites and strays spawn in them. Each part is only there when its content is turned on. Default: true")
+        @Config.Comment("Generates ice caves: zones about a hundred blocks across under the listed biomes, where rock turns to packed ice and calcite, with big caves, icicles, ice crystals, snow and brittle ice crevasses. Frostbites and strays spawn there. Each part needs its content to be on. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:ice_caves.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("The biomes ice caves are made under: a biome type in capitals, such as SNOWY, MOUNTAIN or OCEAN, or a biome by its name, such as minecraft:ice_flats, or every biome of a mod, such as somemod:*. Default: SNOWY")
+        @Config.Comment("Biomes ice caves generate under: a biome type in capitals (SNOWY, MOUNTAIN, OCEAN), a biome name (minecraft:ice_flats), or all of a mod's biomes (somemod:*). Default: SNOWY")
         @Config.Name("Biomes")
         @Config.LangKey("settings.sisyphus:ice_caves.biomes")
         public String[] biomes = {"SNOWY"};
 
-        @Config.Comment("Biomes ice caves are never made under, in the same form as Biomes. They win over Biomes.")
+        @Config.Comment("Biomes ice caves never generate under, in the same format. Overrides Biomes.")
         @Config.Name("Excluded Biomes")
         @Config.LangKey("settings.sisyphus:ice_caves.excluded_biomes")
         public String[] excludedBiomes = new String[0];
 
-        @Config.Comment("The dimensions, by number, that ice caves are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. Default: 0")
+        @Config.Comment("Dimension IDs for ice caves (0 Overworld, -1 Nether, 1 End). Empty means all. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:ice_caves.dimensions")
         public int[] dimensions = new int[]{0};
 
-        @Config.Comment("How much of the ground of those biomes has ice caves under it, in percent. Default: 15.0")
+        @Config.Comment("Percent of those biomes' area with ice caves underneath. Default: 15.0")
         @Config.Name("Zone Coverage")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:ice_caves.zone_coverage")
         public double zoneCoverage = 15.0D;
 
-        @Config.Comment("How big the ice zones are: 1 is about a hundred blocks across, 2 twice as wide. They cover as much ground as before, so bigger zones are fewer. Default: 1.0")
+        @Config.Comment("Ice zone size: 1 is about a hundred blocks across, 2 twice as wide. Total coverage stays the same, so bigger zones are fewer. Default: 1.0")
         @Config.Name("Zone Size")
         @Config.RangeDouble(min = 0.25D, max = 4.0D)
         @Config.LangKey("settings.sisyphus:ice_caves.zone_size")
         public double zoneSize = 1.0D;
 
-        @Config.Comment("The lowest height of the ice caves. Default: 8")
+        @Config.Comment("Lowest Y of the ice caves. Default: 8")
         @Config.Name("Lowest Height")
         @Config.RangeInt(min = 1, max = 250)
         @Config.LangKey("settings.sisyphus:ice_caves.min_height")
         public int minHeight = 8;
 
-        @Config.Comment("The highest height of the ice caves. Ten blocks of rock always stay between them and the ground. Default: 56")
+        @Config.Comment("Highest Y of the ice caves. At least ten blocks of rock always stay above them. Default: 56")
         @Config.Name("Highest Height")
         @Config.RangeInt(min = 1, max = 250)
         @Config.LangKey("settings.sisyphus:ice_caves.max_height")
         public int maxHeight = 56;
 
-        @Config.Comment("Carve big open caves in the ice zones, like the caves of 1.18, as well as the narrow tunnels of 1.12. The large icicles and crevasses need them. Default: true")
+        @Config.Comment("Carves big open caves in the ice zones, like 1.18 caves, alongside the 1.12 tunnels. Large icicles and crevasses need them. Default: true")
         @Config.Name("Big Caves")
         @Config.LangKey("settings.sisyphus:ice_caves.enable_big_caves")
         public boolean enableBigCaves = true;
 
-        @Config.Comment("How thickly the ice caves are decorated with large icicles, icicle clusters, ice crystals, snow and crevasses: 1 is as in Deep Freeze, 2 twice as many, 0 none. Default: 1.0")
+        @Config.Comment("Density of large icicles, icicle clusters, ice crystals, snow and crevasses: 1 matches Deep Freeze, 2 doubles it, 0 removes them. Default: 1.0")
         @Config.Name("Decoration")
         @Config.RangeDouble(min = 0.0D, max = 4.0D)
         @Config.LangKey("settings.sisyphus:ice_caves.decoration")
         public double decoration = 1.0D;
 
-        @Config.Comment("How often frostbites spawn in ice caves, next to the 50 of a zombie and the 100 of a creeper. Default: 50")
+        @Config.Comment("Frostbite spawn weight in ice caves (zombies have 50, creepers 100). Default: 50")
         @Config.Name("Frostbite Spawn Weight")
         @Config.RangeInt(min = 0, max = 200)
         @Config.LangKey("settings.sisyphus:ice_caves.frostbite_weight")
         public int frostbiteWeight = 50;
 
-        @Config.Comment("How often strays spawn in ice caves, next to the 50 of a zombie and the 100 of a creeper. Default: 10")
+        @Config.Comment("Stray spawn weight in ice caves (zombies have 50, creepers 100). Default: 10")
         @Config.Name("Stray Spawn Weight")
         @Config.RangeInt(min = 0, max = 200)
         @Config.LangKey("settings.sisyphus:ice_caves.stray_weight")
         public int strayWeight = 10;
 
-        @Config.Comment("Tint the fog dark blue while you are in an ice cave. Default: true")
+        @Config.Comment("Tints the fog dark blue inside ice caves. Default: true")
         @Config.Name("Fog")
         @Config.LangKey("settings.sisyphus:ice_caves.fog")
         public boolean fog = true;
@@ -1595,136 +1595,136 @@ public class Settings {
 
     public static class LushCaves {
 
-        @Config.Comment("Generate lush caves in the Overworld, in new chunks: zones about a hundred blocks across, about one part in fourteen of the world, with big open caves carved in them, which are covered in moss, cave vines, spore blossoms, azaleas, pools and dripleaves, with rooted azalea trees. Their caves are the Lush Caves biome. Each part is only there when its content is turned on. Default: true")
+        @Config.Comment("Generates lush caves in the Overworld: zones about a hundred blocks across, roughly one fourteenth of the world, with big caves covered in moss, cave vines, spore blossoms, azaleas, pools and dripleaf, and rooted azalea trees. Their caves use the Lush Caves biome. Each part needs its content to be on. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:lush_caves.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("How much of the Overworld is in lush zones, in percent. 0 makes none, 100 makes all of it lush. Default: 7.5")
+        @Config.Comment("Percent of the Overworld in lush zones. 0 means none, 100 makes it all lush. Default: 7.5")
         @Config.Name("Zone Coverage")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.zone_coverage")
         public double zoneCoverage = 7.5D;
 
-        @Config.Comment("How big the lush zones are: 1 is about a hundred blocks across, 2 twice as wide. They cover as much of the world as before, so bigger zones are fewer. Default: 1.0")
+        @Config.Comment("Lush zone size: 1 is about a hundred blocks across, 2 twice as wide. Total coverage stays the same, so bigger zones are fewer. Default: 1.0")
         @Config.Name("Zone Size")
         @Config.RangeDouble(min = 0.25D, max = 4.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.zone_size")
         public double zoneSize = 1.0D;
 
-        @Config.Comment("The lowest height of the caves that are covered in moss, vines and the rest in a zone. Default: 8")
+        @Config.Comment("Lowest Y of decorated caves in a lush zone. Default: 8")
         @Config.Name("Lowest Height")
         @Config.RangeInt(min = 1, max = 250)
         @Config.LangKey("settings.sisyphus:lush_caves.min_height")
         public int minHeight = 8;
 
-        @Config.Comment("The highest height of the caves that are covered in moss, vines and the rest in a zone. Only caves with rock above them are covered. Default: 56")
+        @Config.Comment("Highest Y of decorated caves in a lush zone. Only caves with rock above them are decorated. Default: 56")
         @Config.Name("Highest Height")
         @Config.RangeInt(min = 1, max = 250)
         @Config.LangKey("settings.sisyphus:lush_caves.max_height")
         public int maxHeight = 56;
 
-        @Config.Comment("The dimensions, by number, that lush caves are made in: 0 is the Overworld, -1 the Nether and 1 the End. Leave it empty for every dimension. The big caves are only carved in dimensions that make their caves the way the Overworld does. Default: 0")
+        @Config.Comment("Dimension IDs for lush caves (0 Overworld, -1 Nether, 1 End). Empty means all. Big caves are only carved in dimensions that generate caves like the Overworld. Default: 0")
         @Config.Name("Dimensions")
         @Config.LangKey("settings.sisyphus:lush_caves.dimensions")
         public int[] dimensions = new int[]{0};
 
-        @Config.Comment("Carve big open caves in the lush zones, like the caves of 1.18, as well as the narrow tunnels of 1.12. When off, the lush zones only cover the tunnels. Default: true")
+        @Config.Comment("Carves big open caves in lush zones, like 1.18 caves, alongside the 1.12 tunnels. When off, only the tunnels are decorated. Default: true")
         @Config.Name("Big Caves")
         @Config.LangKey("settings.sisyphus:lush_caves.enable_big_caves")
         public boolean enableBigCaves = true;
 
-        @Config.Comment("How much of the rock in the middle of a zone the big caves take, in percent, before they close off toward their floor and roof. More makes bigger halls with fewer pillars. Default: 45")
+        @Config.Comment("Percent of rock the big caves hollow out at a zone's center before closing off toward floor and roof. Higher means bigger halls with fewer pillars. Default: 45")
         @Config.Name("Big Cave Openness")
         @Config.RangeDouble(min = 0.0D, max = 90.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.big_cave_openness")
         public double bigCaveOpenness = 45.0D;
 
-        @Config.Comment("How big the halls of the big caves are: 1 makes halls of forty to sixty blocks across and up to about thirty high, 2 twice that. Default: 1.2")
+        @Config.Comment("Big cave hall size: 1 gives halls 40 to 60 blocks across and up to about 30 high, 2 doubles that. Default: 1.2")
         @Config.Name("Big Cave Size")
         @Config.RangeDouble(min = 0.5D, max = 3.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.big_cave_size")
         public double bigCaveSize = 1.2D;
 
-        @Config.Comment("The lowest height of the big caves. Below 11 the caves of 1.12 are filled with lava, so lower big caves can meet lava. Default: 14")
+        @Config.Comment("Lowest Y of the big caves. 1.12 fills caves with lava below 11, so lower big caves can meet lava. Default: 14")
         @Config.Name("Big Cave Lowest Height")
         @Config.RangeInt(min = 1, max = 250)
         @Config.LangKey("settings.sisyphus:lush_caves.big_cave_min_height")
         public int bigCaveMinHeight = 14;
 
-        @Config.Comment("The highest height of the big caves. Default: 54")
+        @Config.Comment("Highest Y of the big caves. Default: 54")
         @Config.Name("Big Cave Highest Height")
         @Config.RangeInt(min = 1, max = 250)
         @Config.LangKey("settings.sisyphus:lush_caves.big_cave_max_height")
         public int bigCaveMaxHeight = 54;
 
-        @Config.Comment("How many blocks of rock are left at least between the big caves and the ground above them, or the sea floor. Default: 10")
+        @Config.Comment("Minimum blocks of rock between the big caves and the ground or sea floor above. Default: 10")
         @Config.Name("Big Cave Roof")
         @Config.RangeInt(min = 3, max = 64)
         @Config.LangKey("settings.sisyphus:lush_caves.big_cave_roof")
         public int bigCaveRoof = 10;
 
-        @Config.Comment("How much of the roof of a lush cave is moss, in percent. Default: 92")
+        @Config.Comment("Percent of a lush cave's ceiling covered in moss. Default: 92")
         @Config.Name("Roof Moss")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.roof_moss")
         public double roofMoss = 92.0D;
 
-        @Config.Comment("How many of the blocks of the roof have a cave vine under them, in percent. Default: 27.2")
+        @Config.Comment("Percent of ceiling blocks with a cave vine below. Default: 27.2")
         @Config.Name("Cave Vines")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.cave_vines")
         public double caveVines = 27.2D;
 
-        @Config.Comment("How many of the blocks of a cave vine have glow berries, in percent. Default: 30")
+        @Config.Comment("Percent of cave vine blocks with glow berries. Default: 30")
         @Config.Name("Glow Berries")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.glow_berries")
         public double glowBerries = 30.0D;
 
-        @Config.Comment("How long the longest cave vines are, in blocks. Most vines are one to seven blocks long, and a few are up to this long. A vine always stops a block or two above the floor. Default: 20")
+        @Config.Comment("Maximum cave vine length in blocks. Most are one to seven blocks long, a few reach this. Vines always stop a block or two above the floor. Default: 20")
         @Config.Name("Longest Cave Vine")
         @Config.RangeInt(min = 1, max = 64)
         @Config.LangKey("settings.sisyphus:lush_caves.longest_cave_vine")
         public int longestCaveVine = 20;
 
-        @Config.Comment("How many of the blocks of the roof have a spore blossom under them, in percent. Default: 2.125")
+        @Config.Comment("Percent of ceiling blocks with a spore blossom below. Default: 2.125")
         @Config.Name("Spore Blossoms")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.spore_blossoms")
         public double sporeBlossoms = 2.125D;
 
-        @Config.Comment("How many of the blocks of the roof have glow lichen under them, and how many of the floors have some on a wall above them, in percent. Default: 3")
+        @Config.Comment("Percent of ceiling blocks with glow lichen below, and of floor blocks with some on a wall above. Default: 3")
         @Config.Name("Glow Lichen")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.glow_lichen")
         public double glowLichen = 3.0D;
 
-        @Config.Comment("How much of the floor of a lush cave is moss, in percent. Default: 95")
+        @Config.Comment("Percent of a lush cave's floor covered in moss. Default: 95")
         @Config.Name("Floor Moss")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.floor_moss")
         public double floorMoss = 95.0D;
 
-        @Config.Comment("How much of the moss on the floor has a plant on it, in percent: grass, moss carpet, tall grass and azaleas. Default: 68")
+        @Config.Comment("Percent of floor moss with a plant on it: grass, moss carpet, tall grass or azalea. Default: 68")
         @Config.Name("Floor Plants")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.floor_plants")
         public double floorPlants = 68.0D;
 
-        @Config.Comment("How many of the floors are the middle of a pool of water on clay, in percent. A pool covers a lot of floor, so a little goes a long way. Default: 0.8")
+        @Config.Comment("Percent of floor blocks that start a clay pool. Pools are large, so a little goes a long way. Default: 0.8")
         @Config.Name("Clay Pools")
         @Config.RangeDouble(min = 0.0D, max = 10.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.clay_pools")
         public double clayPools = 0.8D;
 
-        @Config.Comment("How far the largest pools of clay reach from their middle, in blocks. A pool reaches from two blocks less than this to this. Default: 5")
+        @Config.Comment("Maximum clay pool radius in blocks. Pools reach from two less than this up to this. Default: 5")
         @Config.Name("Largest Clay Pool")
         @Config.RangeInt(min = 2, max = 7)
         @Config.LangKey("settings.sisyphus:lush_caves.largest_clay_pool")
         public int largestClayPool = 5;
 
-        @Config.Comment("How many rooted azalea trees there are in each chunk of a zone, on average. Default: 1.5")
+        @Config.Comment("Average rooted azalea trees per chunk in a lush zone. Default: 1.5")
         @Config.Name("Rooted Azalea Trees")
         @Config.RangeDouble(min = 0.0D, max = 8.0D)
         @Config.LangKey("settings.sisyphus:lush_caves.rooted_azalea_trees")
@@ -1733,52 +1733,52 @@ public class Settings {
 
     public static class Gameplay {
 
-        @Config.Comment("Hoes can be enchanted with Efficiency, Fortune and Silk Touch (with books at an anvil, as the enchanting table only offers what has an enchantability), and mine leaves, hay bales, sponges, wart blocks, targets and shroomlights faster, as in 1.16. Requires a game restart. Default: true")
+        @Config.Comment("Hoes take Efficiency, Fortune and Silk Touch (from books at an anvil, since the enchanting table won't offer them) and break leaves, hay bales, sponges, wart blocks, targets and shroomlights faster, as in 1.16. Requires a game restart. Default: true")
         @Config.Name("Enchanted and Faster Hoes")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_hoe_enchanting")
         public boolean enableHoeEnchanting = true;
 
-        @Config.Comment("Mending, as in 1.16: experience repairs every worn Mending item you carry, one after the other, before what is left fills the experience bar. When disabled, the game picks one Mending item at random and the experience goes to the bar if it needs no repair. Default: true")
+        @Config.Comment("Mending as in 1.16: experience repairs every damaged Mending item you carry in turn before filling the experience bar. When off, it picks one Mending item at random, and the experience goes to the bar if that item isn't damaged. Default: true")
         @Config.Name("Mending Repairs First")
         @Config.LangKey("settings.sisyphus:gameplay.enable_mending_repair_first")
         public boolean enableMendingRepairFirst = true;
 
-        @Config.Comment("The enchanting table gives light of level 7, as in 1.18. This needs a mixin, so it needs MixinBooter or FermiumBooter, and nothing changes without one of them. A table that is already there gives light once the light around it is worked out again, which happens when a block near it changes. Default: true")
+        @Config.Comment("Enchanting tables give light level 7, as in 1.18. Needs MixinBooter or FermiumBooter. Existing tables light up once a nearby block changes. Default: true")
         @Config.Name("Enchanting Table Light")
         @Config.LangKey("settings.sisyphus:gameplay.enable_enchanting_table_light")
         public boolean enableEnchantingTableLight = true;
 
-        @Config.Comment("Bubble columns, as in 1.13: water sources over soul sand push up whatever is in them, and over a magma block pull it down, a boat on top rocks and is then thrown up or pulled under, and a column gives back air. Magma blocks no longer dry up the water over them. This needs a mixin, so it needs MixinBooter or FermiumBooter, and no column is made without one of them. Water that is already over soul sand or a magma block becomes a column once a block next to it changes. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.13 bubble columns: water sources over soul sand push things up and over magma blocks pull them down, boats on top rock and then get launched or sunk, and columns refill air. Magma no longer dries up water above it. Needs MixinBooter or FermiumBooter. Existing water becomes a column once a neighboring block changes. Requires a game restart. Default: true")
         @Config.Name("Bubble Columns")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_bubble_columns")
         public boolean enableBubbleColumns = true;
 
-        @Config.Comment("Dispensers, as in 1.16: put saddles on pigs, striders and tamed horses, donkeys and mules, shear sheep, mooshrooms and snow golems, and charge respawn anchors with glowstone. Requires a game restart. Default: true")
+        @Config.Comment("Dispensers saddle pigs, striders and tamed horses, donkeys and mules, shear sheep, mooshrooms and snow golems, and charge respawn anchors with glowstone, as in 1.16. Requires a game restart. Default: true")
         @Config.Name("Dispenser Behaviors")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_dispenser_behaviors")
         public boolean enableDispenserBehaviors = true;
 
-        @Config.Comment("A burning arrow that hits an unlit campfire or soul campfire lights it, as in 1.16. Default: true")
+        @Config.Comment("Burning arrows light unlit campfires and soul campfires they hit, as in 1.16. Default: true")
         @Config.Name("Burning Arrows Light Campfires")
         @Config.LangKey("settings.sisyphus:gameplay.enable_campfire_arrows")
         public boolean enableCampfireArrows = true;
 
-        @Config.Comment("The wither can be built on soul soil as well as soul sand, as in 1.16. It needs soul soil to be turned on. Requires a game restart. Default: true")
+        @Config.Comment("The wither can be built on soul soil as well as soul sand, as in 1.16. Needs Soul Soil. Requires a game restart. Default: true")
         @Config.Name("Wither on Soul Soil")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_soul_soil_wither")
         public boolean enableSoulSoilWither = true;
 
-        @Config.Comment("Endermen can pick up nylium, roots and fungi of the Nether and no longer pick up netherrack, as in 1.16. Requires a game restart. Default: true")
+        @Config.Comment("Endermen pick up Nether nylium, roots and fungi and stop picking up netherrack, as in 1.16. Requires a game restart. Default: true")
         @Config.Name("Endermen Take Nether Plants")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_endermen_nether_plants")
         public boolean enableEndermenNetherPlants = true;
 
-        @Config.Comment("Horses, donkeys and mules follow a player who holds a golden carrot, a golden apple or an enchanted golden apple, and llamas follow one who holds a hay bale, as in 1.18. Default: true")
+        @Config.Comment("Horses, donkeys and mules follow players holding golden carrots or golden apples, and llamas follow hay bales, as in 1.18. Default: true")
         @Config.Name("Animals Follow Food")
         @Config.LangKey("settings.sisyphus:gameplay.enable_animals_following_food")
         public boolean enableAnimalsFollowingFood = true;
@@ -1788,40 +1788,40 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:gameplay.enable_illagers_sparing_babies")
         public boolean enableIllagersSparingBabies = true;
 
-        @Config.Comment("Hostile mobs need a light level of 0 from blocks to spawn naturally in the Overworld, as in 1.18, where they used to spawn up to level 7. A single torch keeps them away from its surroundings. It makes the game easier. Mob spawners are not changed. Default: false")
+        @Config.Comment("Hostile mobs only spawn naturally in the Overworld at block light 0, as in 1.18, instead of up to 7. One torch clears its surroundings, which makes the game easier. Spawners are unaffected. Default: false")
         @Config.Name("Hostile Mobs Spawn Only in Darkness")
         @Config.LangKey("settings.sisyphus:gameplay.enable_dark_only_spawning")
         public boolean enableDarkOnlySpawning = false;
 
-        @Config.Comment("Ice, packed ice and frosted ice sound like ice, not glass, as in Deep Freeze, and the ice of a frozen lake creaks now and then. Packed ice bricks and brittle ice use the same sounds. Requires a game restart. Default: true")
+        @Config.Comment("Ice, packed ice and frosted ice sound like ice instead of glass, as in Deep Freeze, and frozen lakes creak now and then. Packed ice bricks and brittle ice use the same sounds. Requires a game restart. Default: true")
         @Config.Name("Ice Sounds")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_ice_sounds")
         public boolean enableIceSounds = true;
 
-        @Config.Comment("A single chest or trapped chest on a jukebox feeds it its music discs one after the other, and puts each back when its song is over, as in Deep Freeze. The jukebox gets the look it has in Deep Freeze too. Requires a game restart. Default: true")
+        @Config.Comment("A single chest or trapped chest on a jukebox feeds it discs one after another and takes each back when it ends, as in Deep Freeze. The jukebox also gets its Deep Freeze look. Requires a game restart. Default: true")
         @Config.Name("Jukebox Playlists")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_jukebox_playlists")
         public boolean enableJukeboxPlaylists = true;
 
-        @Config.Comment("How long the song of a music disc of another mod is, in seconds, when it cannot be read from its sound file. Default: 180")
+        @Config.Comment("Song length in seconds for modded discs whose sound file can't be read. Default: 180")
         @Config.Name("Default Song Length")
         @Config.RangeInt(min = 10, max = 3600)
         @Config.LangKey("settings.sisyphus:gameplay.jukebox_default_song_length")
         public int jukeboxDefaultSongLength = 180;
 
-        @Config.Comment("How long the songs of music discs are, in seconds, as 'modid:item=seconds', for discs whose length is not right.")
+        @Config.Comment("Song lengths in seconds for discs that get it wrong, as 'modid:item=seconds'.")
         @Config.Name("Song Lengths")
         @Config.LangKey("settings.sisyphus:gameplay.jukebox_song_lengths")
         public String[] jukeboxSongLengths = new String[0];
 
-        @Config.Comment("Mobs riding a minecart, a boat or another mob no longer despawn, as in 1.16. Default: true")
+        @Config.Comment("Mobs riding a minecart, boat or another mob no longer despawn, as in 1.16. Default: true")
         @Config.Name("Riding Mobs Don't Despawn")
         @Config.LangKey("settings.sisyphus:gameplay.enable_riding_mobs_persist")
         public boolean enableRidingMobsPersist = true;
 
-        @Config.Comment("Minecarts and rails: how they drop and are crafted, where rails go, how riders push a cart, and the improved movement of 1.21 with its top speed.")
+        @Config.Comment("Minecart drops and crafting, rail placement, pushing, and the 1.21 improved movement with its top speed.")
         @Config.Name("Minecarts")
         @Config.LangKey("settings.sisyphus:minecarts")
         public Minecarts minecarts = new Minecarts();
@@ -1829,40 +1829,40 @@ public class Settings {
 
     public static class Minecarts {
 
-        @Config.Comment("Minecarts move as in the Minecart Improvements experiment of 1.21: they follow the track smoothly, turn along curves, keep their speed when they fly off a ramp and tilt in the air, settle between two slopes, and can't be placed on top of each other. It changes how existing tracks and contraptions behave, so it is off by default, as in vanilla. Only vanilla minecarts move this way. Requires a game restart. Default: false")
+        @Config.Comment("Minecarts move as in the 1.21 Minecart Improvements experiment: smooth on track, turning through curves, keeping speed off ramps and tilting in the air, settling between slopes, and no stacking. Off by default, as in vanilla, since it changes how existing tracks behave. Vanilla minecarts only. Requires a game restart. Default: false")
         @Config.Name("Improved Movement")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:minecarts.enable_improved_movement")
         public boolean enableImprovedMovement = false;
 
-        @Config.Comment("The top speed of minecarts, in blocks per second, with Improved Movement on. 8 is the speed they have now. A minecart going very fast can outrun the loading of chunks. Default: 8")
+        @Config.Comment("Minecart top speed in blocks per second with Improved Movement. 8 is the current speed. Very fast carts can outrun chunk loading. Default: 8")
         @Config.Name("Max Speed")
         @Config.RangeInt(min = 1, max = 1000)
         @Config.LangKey("settings.sisyphus:minecarts.max_speed")
         public int maxSpeed = 8;
 
-        @Config.Comment("Your view turns with a minecart you ride as it goes round a curve. Only with Improved Movement on. This is your own option, not the server's. Default: false")
+        @Config.Comment("Your view turns with the minecart through curves. Needs Improved Movement. Client-side option. Default: false")
         @Config.Name("Rotate with Minecarts")
         @Config.LangKey("settings.sisyphus:minecarts.rotate_with_minecarts")
         public boolean rotateWithMinecarts = false;
 
-        @Config.Comment("A broken minecart with chest, furnace, hopper or TNT drops itself as one item, not a minecart and a block, and these are crafted from the minecart and the block in any arrangement, as in 1.19. Requires a game restart. Default: true")
+        @Config.Comment("Chest, furnace, hopper and TNT minecarts drop as one item instead of a minecart and a block, and are crafted from the two in any arrangement, as in 1.19. Requires a game restart. Default: true")
         @Config.Name("Drop Whole")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:minecarts.enable_whole_drops")
         public boolean enableWholeDrops = true;
 
-        @Config.Comment("Rails can be placed on glass, ice, glowstone, sea lanterns, leaves and any other block with a full top, and a rail placed on its own points the way you look, as in 1.15. Default: true")
+        @Config.Comment("Rails can go on glass, ice, glowstone, sea lanterns, leaves and any block with a full top, and a lone rail faces the way you look, as in 1.15. Default: true")
         @Config.Name("Rail Placement")
         @Config.LangKey("settings.sisyphus:minecarts.enable_rail_placement")
         public boolean enableRailPlacement = true;
 
-        @Config.Comment("Pressing a movement key while riding a stopped minecart only nudges it, in the direction you press, and mobs riding a minecart no longer push it, as in 1.14. When disabled, pressing forward pushes it hard toward where you look, as before. Default: true")
+        @Config.Comment("Movement keys only nudge a stopped minecart you ride, in the pressed direction, and riding mobs stop pushing carts, as in 1.14. When off, forward pushes it hard toward where you look. Default: true")
         @Config.Name("Slower Pushing")
         @Config.LangKey("settings.sisyphus:minecarts.enable_slow_pushing")
         public boolean enableSlowPushing = true;
 
-        @Config.Comment("A minecart with furnace keeps pushing along the track round every curve and no longer stalls on some of them, as in 1.15. Default: true")
+        @Config.Comment("Furnace minecarts keep pushing through every curve instead of stalling, as in 1.15. Default: true")
         @Config.Name("Furnace Minecarts Take Corners")
         @Config.LangKey("settings.sisyphus:minecarts.enable_furnace_corners")
         public boolean enableFurnaceCorners = true;
@@ -1870,19 +1870,19 @@ public class Settings {
 
     public static class Extras {
 
-        @Config.Comment("Master toggle for the advancements added in 1.14 that are not about pillagers. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the 1.14 advancements, except the pillager ones. Requires a game restart. Default: true")
         @Config.Name("New Advancements")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:extras.enable_advancements")
         public boolean enableAdvancements = true;
 
-        @Config.Comment("Master toggle for the /teammsg, /schedule and /loot commands. When disabled, it is not registered and its recipes are removed. Requires a game restart. Default: true")
+        @Config.Comment("Adds the /teammsg, /schedule and /loot commands. Requires a game restart. Default: true")
         @Config.Name("New Commands")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:extras.enable_commands")
         public boolean enableCommands = true;
 
-        @Config.Comment("Master toggle for the new splash texts on the title screen. When disabled, only the splashes of the game are shown. Requires a game restart. Default: true")
+        @Config.Comment("Adds the new title screen splash texts. Requires a game restart. Default: true")
         @Config.Name("New Splash Texts")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:extras.enable_splash_texts")
@@ -1891,58 +1891,58 @@ public class Settings {
 
     public static class Compatibility {
 
-        @Config.Comment("When Unseen's Nether Backport is installed, turn off the content of the Nether Update that it has too, so that there are not two of each: netherite, blackstone, basalt, nether gold ore, chains, crying obsidian, soul soil, shroomlight, soul fire (with the soul torch, lantern and campfire), the respawn anchor, the lodestone, the crimson and warped plants and wood, Soul Speed, Pigstep, piglins, hoglins and striders. Your own options are not changed in the file. The target block, the snout banner pattern, the nether brick variants and the smaller changes (hoes, wither, dispensers, endermen, Mending) stay on. Set to false to keep both, with the doubles. Requires a game restart. Default: true")
+        @Config.Comment("With Unseen's Nether Backport installed, turns off the Nether Update content it also adds: netherite, blackstone, basalt, nether gold ore, chains, crying obsidian, soul soil, shroomlight, soul fire with its torch, lantern and campfire, the respawn anchor, lodestone, crimson and warped plants and wood, Soul Speed, Pigstep, piglins, hoglins and striders. The target block, snout pattern, nether brick variants and smaller tweaks (hoes, wither, dispensers, endermen, Mending) stay. Your config values aren't changed. Set to false to keep both and accept duplicates. Requires a game restart. Default: true")
         @Config.Name("Yield to Unseen's Nether Backport")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_unseens_nether_backport")
         public boolean yieldToUnseensNetherBackport = true;
 
-        @Config.Comment("When Depths Update is installed, turn off the content of the caves of 1.17 that it has too, so that there are not two of each and two deepslate layers in the same rock: deepslate (the blocks, their recipes, the way it is made in the world, and the deepslate versions of the ores of other mods), moss, amethyst (with calcite, smooth basalt, tinted glass and the geodes), the plants of the lush caves (with glow lichen), cave vines with glow berries, the dripleaf and lush caves. Your own options are not changed in the file. The candles and everything that is not from the caves of 1.17 stay on. If you turn one of those off in Depths Update, turn this off too, or neither mod has it. Set to false to keep both, with the doubles. Requires a game restart. Default: true")
+        @Config.Comment("With Depths Update installed, turns off the 1.17 cave content it also adds, avoiding duplicates and two deepslate layers: deepslate (blocks, recipes, generation and modded deepslate ores), moss, amethyst (with calcite, smooth basalt, tinted glass and geodes), lush cave plants and glow lichen, cave vines, dripleaf and lush caves. Candles and anything outside the 1.17 caves stay. Your config values aren't changed. If you turn any of these off in Depths Update, turn this off too, or neither mod will have it. Set to false to keep both and accept duplicates. Requires a game restart. Default: true")
         @Config.Name("Yield to Depths Update")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_depths_update")
         public boolean yieldToDepthsUpdate = true;
 
-        @Config.Comment("When Deeper Depths is installed, leave the deepslate blocks to it, so that there are not two of each: deepslate, cobbled, polished and chiseled deepslate, the deepslate bricks and tiles with their cracked versions, the stairs, slabs and walls, and reinforced deepslate, with their recipes. The deepslate layer and the deepslate ores of this mod stay, made of the deepslate of Deeper Depths, which has no ores and makes no layer of its own. Set to false to keep both, with the doubles. Requires a game restart. Default: true")
+        @Config.Comment("With Deeper Depths installed, leaves the deepslate blocks to it: deepslate, cobbled, polished and chiseled deepslate, bricks and tiles with their cracked versions, stairs, slabs, walls and reinforced deepslate, with their recipes. This mod's deepslate layer and ores stay, made of Deeper Depths' deepslate, since it has no ores or layer of its own. Set to false to keep both and accept duplicates. Requires a game restart. Default: true")
         @Config.Name("Yield to Deeper Depths")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_deeper_depths")
         public boolean yieldToDeeperDepths = true;
 
-        @Config.Comment("When Quark is installed, leave the spruce, birch, jungle, acacia and dark oak bookshelves to it, so that there are not two of each with the same recipe. The crimson and warped bookshelves stay. If you turn its bookshelves off in Quark, turn this off too, or neither mod has them. Requires a game restart. Default: true")
+        @Config.Comment("With Quark installed, leaves the spruce, birch, jungle, acacia and dark oak bookshelves to it, avoiding duplicate recipes. Crimson and warped bookshelves stay. If you turn Quark's bookshelves off, turn this off too, or neither mod will have them. Requires a game restart. Default: true")
         @Config.Name("Yield to Quark")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_quark")
         public boolean yieldToQuark = true;
 
-        @Config.Comment("Open worlds made with Future MC with this mod in its place: take Future MC out of the mods folder, and its blocks, items, tile entities (with their contents) and mobs become those of this mod, each chunk when it is first loaded. Content that this mod does not have (bees, honey, the trident, the scute, the nautilus shell, the globe banner pattern) stays in the save as with any removed mod; blue ice becomes packed ice, the new wooden trapdoors the oak one, and the fish buckets water buckets. Nothing is done while Future MC is installed. Back up the world first. Requires a game restart. Default: true")
+        @Config.Comment("Opens Future MC worlds with this mod in its place. Remove Future MC, and its blocks, items, tile entities (with contents) and mobs become this mod's as each chunk first loads. Content this mod lacks (bees, honey, trident, scute, nautilus shell, globe pattern) is left as missing content, as with any removed mod; blue ice becomes packed ice, the new wooden trapdoors become oak, and fish buckets become water buckets. Does nothing while Future MC is installed. Back up the world first. Requires a game restart. Default: true")
         @Config.Name("Convert Future MC Worlds")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.convert_future_mc_worlds")
         public boolean convertFutureMCWorlds = true;
 
-        @Config.Comment("Show the Brushing tab in Just Enough Items, with everything that the suspicious sand and gravel of each place can hold and the chance of each. Turn it off to keep what is buried a surprise. On a server, the server's setting counts, and players get it when they join. Default: true")
+        @Config.Comment("Shows a Brushing tab in JEI with what each place's suspicious sand and gravel can hold and the odds. Turn off to keep it a surprise. On a server, the server's setting applies and is sent to players when they join. Default: true")
         @Config.Name("Show Brushing in JEI")
         @Config.LangKey("settings.sisyphus:compatibility.show_brushing_in_jei")
         public boolean showBrushingInJei = true;
 
-        @Config.Comment("When Fletchery is installed, its fletching table, which has a screen, takes the place of the plain one of this mod, with the same recipe, in the recipes and in the villages. Set to false to keep the plain one. Requires a game restart. Default: true")
+        @Config.Comment("With Fletchery installed, its working fletching table replaces this mod's decorative one in recipes and villages, with the same recipe. Set to false to keep this mod's. Requires a game restart. Default: true")
         @Config.Name("Fletchery Integration")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.fletchery_integration")
         public boolean fletcheryIntegration = true;
 
-        @Config.Comment("When Oceanic Expanse is installed, ocean ruins get its drowned, which stay where they are put. Set to false to leave them out. Default: true")
+        @Config.Comment("With Oceanic Expanse installed, ocean ruins get its drowned, which stay where they spawn. Set to false to leave them out. Default: true")
         @Config.Name("Oceanic Expanse Integration")
         @Config.LangKey("settings.sisyphus:compatibility.oceanic_expanse_integration")
         public boolean oceanicExpanseIntegration = true;
 
-        @Config.Comment("When Expanded World Height makes the Overworld tall enough, raise new worlds by Terrain Shift blocks: the land, the sea, the ocean monuments and woodland mansions move up, the ores follow Ore Bands under World Generation, and the room left at the bottom is stone and deepslate down to the bedrock, as the deep layer of 1.18 and later. Worlds made before keep their shape. Default: true")
+        @Config.Comment("When Expanded World Height makes the Overworld tall enough, raises new worlds by Terrain Shift blocks. Land, sea, ocean monuments and woodland mansions move up, ores follow the bands under World Generation, and the space below is stone and deepslate down to bedrock, like the 1.18+ deep layer. Existing worlds keep their shape. Default: true")
         @Config.Name("Expanded World Height Integration")
         @Config.LangKey("settings.sisyphus:compatibility.expanded_world_height_integration")
         public boolean expandedWorldHeightIntegration = true;
 
-        @Config.Comment("How many blocks new worlds are raised by with Expanded World Height. At 64, y 0 of 1.18 and later is y 64 here, so the heights in this file, which count from there, are those of the latest Minecraft. It is never more than the height of the Overworld has room for. Only new worlds. Default: 64")
+        @Config.Comment("How many blocks new worlds are raised with Expanded World Height. At 64, y 0 of 1.18+ is y 64 here, so heights in this file match vanilla 1.18+. Capped at what the Overworld has room for. New worlds only. Default: 64")
         @Config.Name("Terrain Shift")
         @Config.RangeInt(min = 0, max = 192)
         @Config.LangKey("settings.sisyphus:compatibility.terrain_shift")
@@ -1951,12 +1951,12 @@ public class Settings {
 
     public static class Ores {
 
-        @Config.Comment("In worlds raised with Expanded World Height, make the ores of the Overworld from Bands in place of those of 1.12, which only reach the old bottom of the world. Raised worlds only; others keep the ores of 1.12. Default: true")
+        @Config.Comment("In worlds raised with Expanded World Height, generates Overworld ores from Bands instead of the 1.12 ores, which stop at the old world bottom. Unraised worlds keep 1.12 ores. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:ores.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("The ore bands of raised worlds, one per line: block, vein size, uniform or trapezoid, lowest height, highest height, tries per chunk, air discard chance and, if any, the biome types it is limited to. The block is a name with an optional metadata, as minecraft:stone:1. Heights count from the old bottom of the world, which is Terrain Shift blocks above the bedrock, so they can be negative and are the heights of the latest Minecraft at a shift of 64. A trapezoid is most common halfway and thins out to both ends; a height outside the world makes nothing, as in the latest Minecraft. Tries are a number, a range as 0-1, or 1/9 for one try in nine chunks. The air discard chance is how often a block of the vein that would touch air is left out. Biome types are those of the Forge biome dictionary, joined with |, as MOUNTAIN or MESA. Veins replace stone, granite, diorite and andesite, and below the deepslate level they turn to deepslate ores. The defaults are the ores of Minecraft 26.3, without copper and tuff, which this mod does not have.")
+        @Config.Comment("Ore bands for raised worlds, one per line: block, vein size, uniform or trapezoid, min height, max height, tries per chunk, air discard chance, and optional biome types. Blocks take optional metadata (minecraft:stone:1). Heights count from the old world bottom (Terrain Shift blocks above bedrock), so they can be negative and match 1.18+ heights at a shift of 64. Trapezoid peaks halfway and thins toward both ends; heights outside the world generate nothing. Tries are a number, a range (0-1) or a fraction (1/9 is one try per nine chunks). Air discard chance is how often a vein block touching air is skipped. Biome types are Forge biome dictionary types joined with | (MOUNTAIN, MESA). Veins replace stone, granite, diorite and andesite, and become deepslate ores below the deepslate level. Defaults are the Minecraft 26.3 ores minus copper and tuff.")
         @Config.Name("Bands")
         @Config.LangKey("settings.sisyphus:ores.bands")
         public String[] bands = {
@@ -1991,72 +1991,72 @@ public class Settings {
 
     public static class Caves {
 
-        @Config.Comment("In worlds raised with Expanded World Height, make the caves of the latest Minecraft from the bedrock up, in place of the caves and ravines of 1.12: big cheese caves with pillars, long spaghetti tunnels, thin noodle caves, cave entrances on the surface, underground lakes of water and lava at their own levels, and the tunnels and canyons of 1.18 and later. Raised worlds only; others keep the caves of 1.12. The big caves of lush and ice zones are carved either way. Default: true")
+        @Config.Comment("In worlds raised with Expanded World Height, generates 1.18+ caves from bedrock up instead of the 1.12 caves and ravines: cheese caves with pillars, spaghetti tunnels, noodle caves, surface entrances, aquifers, and the 1.18+ tunnels and canyons. Unraised worlds keep 1.12 caves. Lush and ice zone big caves are carved either way. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:caves.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("The huge open caverns. Default: true")
+        @Config.Comment("Huge open caverns. Default: true")
         @Config.Name("Cheese Caves")
         @Config.LangKey("settings.sisyphus:caves.cheese_caves")
         public boolean cheeseCaves = true;
 
-        @Config.Comment("The stone pillars from floor to ceiling in the cheese caves. Default: true")
+        @Config.Comment("Stone pillars from floor to ceiling in cheese caves. Default: true")
         @Config.Name("Pillars")
         @Config.LangKey("settings.sisyphus:caves.pillars")
         public boolean pillars = true;
 
-        @Config.Comment("The long, wide winding tunnels, some of which open onto the surface. Default: true")
+        @Config.Comment("Long, wide winding tunnels, some reaching the surface. Default: true")
         @Config.Name("Spaghetti Caves")
         @Config.LangKey("settings.sisyphus:caves.spaghetti_caves")
         public boolean spaghettiCaves = true;
 
-        @Config.Comment("The openings from the surface down into the caves, besides the spaghetti tunnels that reach it. Default: true")
+        @Config.Comment("Openings from the surface down into the caves, besides spaghetti tunnels that reach it. Default: true")
         @Config.Name("Cave Entrances")
         @Config.LangKey("settings.sisyphus:caves.cave_entrances")
         public boolean caveEntrances = true;
 
-        @Config.Comment("The thin, squiggly tunnels, one to five blocks wide. Default: true")
+        @Config.Comment("Thin, twisting tunnels one to five blocks wide. Default: true")
         @Config.Name("Noodle Caves")
         @Config.LangKey("settings.sisyphus:caves.noodle_caves")
         public boolean noodleCaves = true;
 
-        @Config.Comment("How big the noise caves are: 1 is the latest Minecraft, 2 makes the caverns, tunnels and pillars twice as large and further apart, 0.5 half as large. Default: 1.0")
+        @Config.Comment("Noise cave scale: 1 matches vanilla, 2 makes caverns, tunnels and pillars twice as large and further apart, 0.5 half as large. Default: 1.0")
         @Config.Name("Cave Size")
         @Config.RangeDouble(min = 0.5D, max = 2.0D)
         @Config.LangKey("settings.sisyphus:caves.cave_size")
         public double caveSize = 1.0D;
 
-        @Config.Comment("How much of the rock the big cheese caverns open: 100 is the latest Minecraft, higher makes them bigger and more common, lower rarer, and 0 leaves only a few. Default: 100.0")
+        @Config.Comment("How much rock cheese caverns hollow out: 100 matches vanilla, higher means bigger and more common caverns, 0 leaves only a few. Default: 100.0")
         @Config.Name("Cavern Openness")
         @Config.RangeDouble(min = 0.0D, max = 200.0D)
         @Config.LangKey("settings.sisyphus:caves.cavern_openness")
         public double cavernOpenness = 100.0D;
 
-        @Config.Comment("How many blocks of rock stay between the ground and the big caverns and flat tunnels under it. Cave entrances, the winding spaghetti tunnels and noodle caves still reach the surface. The latest Minecraft keeps about 9. Default: 9")
+        @Config.Comment("Minimum rock between the ground and the big caverns and flat tunnels below. Entrances, spaghetti and noodle caves still reach the surface. Vanilla keeps about 9. Default: 9")
         @Config.Name("Surface Rock")
         @Config.RangeInt(min = 3, max = 32)
         @Config.LangKey("settings.sisyphus:caves.surface_rock")
         public int surfaceRock = 9;
 
-        @Config.Comment("Fill the caves with water and lava at their own levels, with stone rims between them and lava lakes deep down. Turned off, the caves stay dry, with lava at the very bottom. Default: true")
+        @Config.Comment("Fills caves with water and lava at their own levels, with stone walls between and lava lakes deep down. When off, caves stay dry except for lava at the very bottom. Default: true")
         @Config.Name("Aquifers")
         @Config.LangKey("settings.sisyphus:caves.aquifers")
         public boolean aquifers = true;
 
-        @Config.Comment("In what percent of chunks the tunnels of 1.18 and later start, between the bottom and height 180. Default: 15.0")
+        @Config.Comment("Percent of chunks where 1.18+ tunnels start, between the bottom and Y 180. Default: 15.0")
         @Config.Name("Tunnel Chance")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:caves.tunnel_chance")
         public double tunnelChance = 15.0D;
 
-        @Config.Comment("In what percent of chunks more of those tunnels start, below height 47. Default: 7.0")
+        @Config.Comment("Percent of chunks where extra tunnels start, below Y 47. Default: 7.0")
         @Config.Name("Deep Tunnel Chance")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:caves.deep_tunnel_chance")
         public double deepTunnelChance = 7.0D;
 
-        @Config.Comment("In what percent of chunks a canyon starts, between heights 10 and 67. Default: 1.0")
+        @Config.Comment("Percent of chunks where a canyon starts, between Y 10 and 67. Default: 1.0")
         @Config.Name("Canyon Chance")
         @Config.RangeDouble(min = 0.0D, max = 100.0D)
         @Config.LangKey("settings.sisyphus:caves.canyon_chance")
