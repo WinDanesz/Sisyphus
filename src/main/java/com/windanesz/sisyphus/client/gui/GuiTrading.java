@@ -65,6 +65,7 @@ public class GuiTrading extends GuiMerchant {
     private static final int ROW_Y = 18;
     private static final int ROW_WIDTH = 88;
     private static final int ROW_HEIGHT = 20;
+    private static final int ROW_RESULT_X = 68;
     private static final int SCROLLER_X = 94;
     private static final int SCROLLER_HEIGHT = 27;
     private static final int SCROLL_BAR_HEIGHT = 139;
@@ -289,6 +290,18 @@ public class GuiTrading extends GuiMerchant {
         RenderHelper.disableStandardItemLighting();
     }
 
+    // Public for other mods to find by name (Wizardry marks undiscovered spells): where the offer's result is drawn, in the same
+    // coordinates as slot positions, or null while the offer is scrolled out of view
+    @Nullable
+    public int[] getOfferResultPosition(int index) {
+        for (GuiButton button : this.buttonList) {
+            if (isRow(button) && button.visible && this.rowIndex(button) == index) {
+                return new int[]{button.x - this.guiLeft + ROW_RESULT_X, button.y - this.guiTop + 1};
+            }
+        }
+        return null;
+    }
+
     private void drawRowItems(MerchantRecipe recipe, int index, int x, int y) {
         ItemStack costA = this.shownCost(recipe.getItemToBuy(), index, PacketTradeWildcards.FIRST_COST);
         int baseCount = index < this.baseCounts.length ? this.baseCounts[index] : 0;
@@ -308,8 +321,8 @@ public class GuiTrading extends GuiMerchant {
             this.itemRender.renderItemOverlays(this.fontRenderer, costB, x + 35, y);
         }
         this.drawSprite(recipe.isRecipeDisabled() ? TRADE_ARROW_OUT_OF_STOCK : TRADE_ARROW, x + 55, y + 3, 10, 9, 0);
-        this.itemRender.renderItemAndEffectIntoGUI(recipe.getItemToSell(), x + 68, y);
-        this.itemRender.renderItemOverlays(this.fontRenderer, recipe.getItemToSell(), x + 68, y);
+        this.itemRender.renderItemAndEffectIntoGUI(recipe.getItemToSell(), x + ROW_RESULT_X, y);
+        this.itemRender.renderItemOverlays(this.fontRenderer, recipe.getItemToSell(), x + ROW_RESULT_X, y);
     }
 
     private void drawSprite(ResourceLocation sprite, int x, int y, int width, int height, float z) {
