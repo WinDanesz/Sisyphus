@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.client.gui;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.entity.living.VillagerLevels;
+import com.windanesz.sisyphus.mixin.minecraft.client.AccessorGuiMerchant;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketSelectTrade;
 import net.minecraft.client.Minecraft;
@@ -52,6 +53,8 @@ public class GuiTrading extends GuiMerchant {
     private static final ResourceLocation EXPERIENCE_BAR_CURRENT = texture("villager/experience_bar_current");
     private static final ResourceLocation EXPERIENCE_BAR_RESULT = texture("villager/experience_bar_result");
 
+    // Clear of GuiMerchant's next and previous button ids, which other mods may listen for
+    private static final int FIRST_ROW_ID = 100;
     private static final int VISIBLE_ROWS = 7;
     private static final int ROW_X = 5;
     private static final int ROW_Y = 18;
@@ -121,7 +124,7 @@ public class GuiTrading extends GuiMerchant {
         super.initGui();
         this.buttonList.clear();
         for (int i = 0; i < VISIBLE_ROWS; i++) {
-            this.addButton(new GuiButton(i, this.guiLeft + ROW_X, this.guiTop + ROW_Y + i * ROW_HEIGHT, ROW_WIDTH, ROW_HEIGHT, ""));
+            this.addButton(new GuiButton(FIRST_ROW_ID + i, this.guiLeft + ROW_X, this.guiTop + ROW_Y + i * ROW_HEIGHT, ROW_WIDTH, ROW_HEIGHT, ""));
         }
         this.updateRows();
     }
@@ -139,12 +142,23 @@ public class GuiTrading extends GuiMerchant {
             this.selectedIndex = 0;
         }
         for (GuiButton button : this.buttonList) {
-            button.visible = this.scrollOff + button.id < count;
+            if (isRow(button)) {
+                button.visible = this.rowIndex(button) < count;
+            }
         }
+    }
+
+    private static boolean isRow(GuiButton button) {
+        return button.id >= FIRST_ROW_ID && button.id < FIRST_ROW_ID + VISIBLE_ROWS;
+    }
+
+    private int rowIndex(GuiButton button) {
+        return this.scrollOff + button.id - FIRST_ROW_ID;
     }
 
     private void selectTrade(int index) {
         this.selectedIndex = index;
+        ((AccessorGuiMerchant) this).sisyphus$setSelectedMerchantRecipe(index);
         this.hasSelectedTrade = true;
         ContainerMerchant container = (ContainerMerchant) this.inventorySlots;
         container.setCurrentRecipeIndex(index);
@@ -163,9 +177,8 @@ public class GuiTrading extends GuiMerchant {
 
     @Override
     protected void actionPerformed(GuiButton button) {
-        int index = this.scrollOff + button.id;
-        if (index < this.offerCount()) {
-            this.selectTrade(index);
+        if (isRow(button) && this.rowIndex(button) < this.offerCount()) {
+            this.selectTrade(this.rowIndex(button));
         }
     }
 
@@ -239,8 +252,8 @@ public class GuiTrading extends GuiMerchant {
         RenderHelper.enableGUIStandardItemLighting();
         GlStateManager.enableDepth();
         for (GuiButton button : this.buttonList) {
-            int index = this.scrollOff + button.id;
-            if (button.visible && index < recipes.size()) {
+            int index = this.rowIndex(button);
+            if (isRow(button) && button.visible && index < recipes.size()) {
                 this.drawRowItems(recipes.get(index), index, button.x - this.guiLeft, button.y - this.guiTop + 1);
             }
         }
@@ -349,8 +362,8 @@ public class GuiTrading extends GuiMerchant {
             return;
         }
         for (GuiButton button : this.buttonList) {
-            int index = this.scrollOff + button.id;
-            if (button.visible && button.isMouseOver() && index < recipes.size()) {
+            int index = this.rowIndex(button);
+            if (isRow(button) && button.visible && button.isMouseOver() && index < recipes.size()) {
                 MerchantRecipe recipe = recipes.get(index);
                 if (mouseX < button.x + 20) {
                     this.renderToolTip(recipe.getItemToBuy(), mouseX, mouseY);

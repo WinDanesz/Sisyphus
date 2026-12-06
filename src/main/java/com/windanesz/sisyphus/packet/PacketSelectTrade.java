@@ -8,13 +8,11 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.ContainerMerchant;
 import net.minecraft.inventory.InventoryMerchant;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTUtil;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.oredict.OreDictionary;
 
 /** <b>[Client -> Server]</b> */
 public class PacketSelectTrade implements IMessageHandler<PacketSelectTrade.Message, IMessage> {
@@ -31,6 +29,8 @@ public class PacketSelectTrade implements IMessageHandler<PacketSelectTrade.Mess
                     ContainerMerchant container = (ContainerMerchant) player.openContainer;
                     container.setCurrentRecipeIndex(message.index);
                     moveItems(container, player, message.index);
+                    // The client fills in the payment from its own copy of the trades, which mods don't always send as they are
+                    player.sendContainerToPlayer(container);
                 }
             });
         }
@@ -55,17 +55,17 @@ public class PacketSelectTrade implements IMessageHandler<PacketSelectTrade.Mess
         }
         if (payment.getStackInSlot(0).isEmpty() && payment.getStackInSlot(1).isEmpty()) {
             MerchantRecipe recipe = recipes.get(index);
-            fillPayment(container, payment, 0, recipe.getItemToBuy());
+            fillPayment(container, recipes, index, payment, 0);
             if (recipe.hasSecondItemToBuy()) {
-                fillPayment(container, payment, 1, recipe.getSecondItemToBuy());
+                fillPayment(container, recipes, index, payment, 1);
             }
         }
     }
 
-    private static void fillPayment(ContainerMerchant container, InventoryMerchant payment, int paymentSlot, ItemStack cost) {
+    private static void fillPayment(ContainerMerchant container, MerchantRecipeList recipes, int index, InventoryMerchant payment, int paymentSlot) {
         for (int i = FIRST_INVENTORY_SLOT; i < END_INVENTORY_SLOT; i++) {
             ItemStack stack = container.getSlot(i).getStack();
-            if (stack.isEmpty() || !matchesCost(stack, cost)) {
+            if (stack.isEmpty() || !matchesCost(recipes, index, paymentSlot, stack)) {
                 continue;
             }
             ItemStack current = payment.getStackInSlot(paymentSlot);
@@ -84,11 +84,21 @@ public class PacketSelectTrade implements IMessageHandler<PacketSelectTrade.Mess
         }
     }
 
-    // MerchantRecipeList.areItemStacksExactlyEqual, which is private, with wildcard metadata as in Wizardry's wizard trades
-    private static boolean matchesCost(ItemStack stack, ItemStack cost) {
-        boolean sameItem = cost.getMetadata() == OreDictionary.WILDCARD_VALUE ? stack.getItem() == cost.getItem() : ItemStack.areItemsEqual(stack, cost);
-        return sameItem
-                && (!cost.hasTagCompound() || stack.hasTagCompound() && NBTUtil.areNBTEquals(cost.getTagCompound(), stack.getTagCompound(), false));
+    // Asks the trade list itself, since mods change what a trade accepts by overriding canRecipeBeUsed (Wizardry's wildcard metadata)
+    private static boolean matchesCost(MerchantRecipeList recipes, int index, int paymentSlot, ItemStack stack) {
+        MerchantRecipe recipe = recipes.get(index);
+        ItemStack first = paymentSlot == 0 ? withCount(stack, recipe.getItemToBuy()) : recipe.getItemToBuy().copy();
+        ItemStack second = !recipe.hasSecondItemToBuy() ? ItemStack.EMPTY
+                : paymentSlot == 1 ? withCount(stack, recipe.getSecondItemToBuy()) : recipe.getSecondItemToBuy().copy();
+        MerchantRecipe used = recipes.canRecipeBeUsed(first, second, index);
+        // At index 0, vanilla searches every trade instead
+        return used != null && (index > 0 || used == recipe);
+    }
+
+    private static ItemStack withCount(ItemStack stack, ItemStack cost) {
+        ItemStack copy = stack.copy();
+        copy.setCount(cost.getCount());
+        return copy;
     }
 
     public static class Message implements IMessage {

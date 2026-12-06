@@ -58,6 +58,7 @@
     "client": [
         "forge.MixinConfigListEntry",
         "forge.MixinGuiConfigEntries",
+        "minecraft.client.AccessorGuiMerchant",
         "minecraft.client.MixinGuiMainMenu",
         "minecraft.client.MixinGuiMerchant",
         "minecraft.client.MixinLayerArmorBase",
