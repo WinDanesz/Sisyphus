@@ -1825,6 +1825,19 @@ public class Settings {
         @Config.Name("Minecarts")
         @Config.LangKey("settings.sisyphus:minecarts")
         public Minecarts minecarts = new Minecarts();
+
+        @Config.Comment("The trading screen, levels, jobs, prices and looks of villagers.")
+        @Config.Name("Villagers")
+        @Config.LangKey("settings.sisyphus:villagers")
+        public Villagers villagers = new Villagers();
+    }
+
+    public static class Villagers {
+
+        @Config.Comment("The 1.14 trading screen: every trade in a scrollable list, the villager's level and experience bar, and old prices struck through. Clicking a trade moves its payment from your inventory into the slots, and the Repeat Trade key (R by default) does it again. Items left in the payment slots go back into your inventory when you close it. Default: true")
+        @Config.Name("New Trading Screen")
+        @Config.LangKey("settings.sisyphus:villagers.enable_trading_screen")
+        public boolean enableTradingScreen = true;
     }
 
     public static class Minecarts {

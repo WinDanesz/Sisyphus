@@ -4,6 +4,7 @@ import com.windanesz.sisyphus.CommonProxy;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.capability.FreezeCapability;
 import com.windanesz.sisyphus.client.gui.GuiEditHangingSign;
+import com.windanesz.sisyphus.client.gui.GuiTrading;
 import com.windanesz.sisyphus.client.particle.ParticleCherryPetal;
 import com.windanesz.sisyphus.client.render.*;
 import com.windanesz.sisyphus.client.render.entity.*;
@@ -48,6 +49,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void init() {
+        ClientRegistry.registerKeyBinding(GuiTrading.REPEAT_TRADE);
         Block bubbleColumn = ModBlocks.get("bubble_column");
         if (bubbleColumn != Blocks.AIR) {
             // A bubble column is the colour of the water of the biome, as water is
