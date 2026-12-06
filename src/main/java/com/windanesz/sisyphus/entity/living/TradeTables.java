@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.capability.VillagerCapability;
+import com.windanesz.sisyphus.item.ItemLeatherHorseArmor;
 import com.windanesz.sisyphus.item.ItemSuspiciousStew;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
@@ -267,6 +268,11 @@ public final class TradeTables {
         if (modifier.has("random_dyes") && result.getItem() instanceof ItemArmor) {
             int dyes = 1 + (rand.nextFloat() < 0.75F ? 1 : 0) + (rand.nextFloat() < 0.75F ? 1 : 0);
             ((ItemArmor) result.getItem()).setColor(result, mixDyes(rand, dyes));
+            return result;
+        }
+        // Leather horse armor holds one dye rather than a mixed colour
+        if (modifier.has("random_dyes") && result.getItem() instanceof ItemLeatherHorseArmor) {
+            ItemLeatherHorseArmor.setDye(result, EnumDyeColor.byMetadata(rand.nextInt(16)));
             return result;
         }
         if (modifier.has("stew_effects")) {
