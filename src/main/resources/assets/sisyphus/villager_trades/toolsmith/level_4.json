@@ -1,0 +1,54 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:diamond_axe"
+      },
+      "max_uses": 3,
+      "xp": 15,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "enchant_with_levels": [
+          5,
+          19
+        ],
+        "add_cost": true
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 5
+      },
+      "gives": {
+        "item": "minecraft:diamond_shovel"
+      },
+      "max_uses": 3,
+      "xp": 15,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "enchant_with_levels": [
+          5,
+          19
+        ],
+        "add_cost": true
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:diamond"
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    }
+  ]
+}

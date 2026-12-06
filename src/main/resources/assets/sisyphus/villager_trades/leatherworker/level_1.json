@@ -1,0 +1,47 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:leather",
+        "count": 6
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:leather_leggings"
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "random_dyes": true
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 7
+      },
+      "gives": {
+        "item": "minecraft:leather_chestplate"
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "random_dyes": true
+      }
+    }
+  ]
+}

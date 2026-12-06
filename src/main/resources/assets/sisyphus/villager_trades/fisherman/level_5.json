@@ -1,0 +1,90 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:fish",
+        "data": 3,
+        "count": 4
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:boat"
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05,
+      "types": [
+        "plains"
+      ]
+    },
+    {
+      "wants": {
+        "item": "minecraft:spruce_boat"
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05,
+      "types": [
+        "taiga",
+        "snow"
+      ]
+    },
+    {
+      "wants": {
+        "item": "minecraft:jungle_boat"
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05,
+      "types": [
+        "desert",
+        "jungle"
+      ]
+    },
+    {
+      "wants": {
+        "item": "minecraft:acacia_boat"
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05,
+      "types": [
+        "savanna"
+      ]
+    },
+    {
+      "wants": {
+        "item": "minecraft:dark_oak_boat"
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05,
+      "types": [
+        "swamp"
+      ]
+    }
+  ]
+}

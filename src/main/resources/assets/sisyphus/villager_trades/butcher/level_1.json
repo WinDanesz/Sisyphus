@@ -1,0 +1,52 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:chicken",
+        "count": 14
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:porkchop",
+        "count": 7
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:rabbit",
+        "count": 4
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:rabbit_stew"
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.05
+    }
+  ]
+}

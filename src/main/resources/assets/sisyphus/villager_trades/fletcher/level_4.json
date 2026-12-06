@@ -1,0 +1,36 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:feather",
+        "count": 24
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 2
+      },
+      "gives": {
+        "item": "minecraft:bow"
+      },
+      "max_uses": 3,
+      "xp": 15,
+      "price_multiplier": 0.05,
+      "modifier": {
+        "enchant_with_levels": [
+          5,
+          19
+        ],
+        "add_cost": true
+      }
+    }
+  ]
+}

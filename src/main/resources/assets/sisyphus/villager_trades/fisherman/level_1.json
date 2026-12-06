@@ -1,0 +1,45 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:string",
+        "count": 20
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:coal",
+        "count": 10
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:fish",
+        "count": 6
+      },
+      "additional_wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:cooked_fish",
+        "count": 6
+      },
+      "max_uses": 16,
+      "xp": 1,
+      "price_multiplier": 0.05
+    }
+  ]
+}

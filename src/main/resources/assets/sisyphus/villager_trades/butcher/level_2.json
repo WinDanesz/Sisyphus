@@ -1,0 +1,41 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:coal",
+        "count": 15
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:cooked_porkchop",
+        "count": 5
+      },
+      "max_uses": 16,
+      "xp": 5,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:cooked_chicken",
+        "count": 8
+      },
+      "max_uses": 16,
+      "xp": 5,
+      "price_multiplier": 0.05
+    }
+  ]
+}

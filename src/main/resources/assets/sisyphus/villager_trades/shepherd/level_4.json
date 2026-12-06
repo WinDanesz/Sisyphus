@@ -1,0 +1,297 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "sisyphus:brown_dye",
+        "or": {
+          "item": "minecraft:dye",
+          "data": 3
+        },
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:dye",
+        "data": 5,
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "sisyphus:blue_dye",
+        "or": {
+          "item": "minecraft:dye",
+          "data": 4
+        },
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:dye",
+        "data": 2,
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:dye",
+        "data": 13,
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:dye",
+        "data": 6,
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 15
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 14
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 13
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 12
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 11
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 10
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 9
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 8
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 7
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 6
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 5
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 4
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 3
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 2
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 1
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "minecraft:banner",
+        "data": 0
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    }
+  ]
+}

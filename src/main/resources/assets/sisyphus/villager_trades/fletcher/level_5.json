@@ -1,0 +1,56 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:tripwire_hook",
+        "count": 8
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "sisyphus:crossbow"
+      },
+      "max_uses": 3,
+      "xp": 15,
+      "price_multiplier": 0.05,
+      "modifier": {
+        "enchant_with_levels": [
+          5,
+          19
+        ],
+        "add_cost": true
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 2
+      },
+      "additional_wants": {
+        "item": "minecraft:arrow",
+        "count": 5
+      },
+      "gives": {
+        "item": "minecraft:tipped_arrow",
+        "count": 5
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05,
+      "modifier": {
+        "random_potion": true
+      }
+    }
+  ]
+}

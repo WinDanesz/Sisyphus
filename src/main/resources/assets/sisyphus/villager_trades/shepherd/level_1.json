@@ -1,0 +1,69 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:wool",
+        "data": 0,
+        "count": 18
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:wool",
+        "data": 12,
+        "count": 18
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:wool",
+        "data": 7,
+        "count": 18
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:wool",
+        "data": 15,
+        "count": 18
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 2
+      },
+      "gives": {
+        "item": "minecraft:shears"
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.05
+    }
+  ]
+}

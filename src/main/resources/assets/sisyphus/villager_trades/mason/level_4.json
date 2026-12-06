@@ -1,0 +1,385 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:quartz",
+        "count": 12
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 0
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 1
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 2
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 3
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 4
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 5
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 6
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 7
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 8
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 9
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 10
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 11
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 12
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 13
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 14
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stained_hardened_clay",
+        "data": 15
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:white_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:orange_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:magenta_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:light_blue_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:yellow_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:lime_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:pink_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:gray_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:silver_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:cyan_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:purple_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:blue_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:brown_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:green_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:red_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:black_glazed_terracotta"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    }
+  ]
+}

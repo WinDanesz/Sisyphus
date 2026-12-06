@@ -1,0 +1,184 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:glass_pane",
+        "count": 11
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 10,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "swamp",
+        "snow",
+        "plains"
+      ],
+      "modifier": {
+        "explorer_map": "village_taiga",
+        "radius": 100
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "taiga",
+        "snow",
+        "jungle"
+      ],
+      "modifier": {
+        "explorer_map": "swamp_hut",
+        "radius": 100
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "taiga",
+        "swamp"
+      ],
+      "modifier": {
+        "explorer_map": "village_snowy",
+        "radius": 100
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "plains",
+        "jungle",
+        "desert"
+      ],
+      "modifier": {
+        "explorer_map": "village_savanna",
+        "radius": 100
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "taiga",
+        "snow",
+        "savanna",
+        "desert"
+      ],
+      "modifier": {
+        "explorer_map": "village_plains",
+        "radius": 100
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "swamp",
+        "savanna",
+        "desert"
+      ],
+      "modifier": {
+        "explorer_map": "jungle_temple",
+        "radius": 100
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "additional_wants": {
+        "item": "minecraft:compass"
+      },
+      "gives": {
+        "item": "minecraft:filled_map"
+      },
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.2,
+      "types": [
+        "savanna",
+        "jungle"
+      ],
+      "modifier": {
+        "explorer_map": "village_desert",
+        "radius": 100
+      }
+    }
+  ]
+}

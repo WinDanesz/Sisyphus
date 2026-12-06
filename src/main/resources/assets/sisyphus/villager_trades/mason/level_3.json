@@ -1,0 +1,83 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:stone",
+        "data": 1,
+        "count": 16
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 20,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:stone",
+        "data": 5,
+        "count": 16
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 20,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:stone",
+        "data": 3,
+        "count": 16
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 20,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stone",
+        "data": 6,
+        "count": 4
+      },
+      "max_uses": 16,
+      "xp": 10,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stone",
+        "data": 4,
+        "count": 4
+      },
+      "max_uses": 16,
+      "xp": 10,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:stone",
+        "data": 2,
+        "count": 4
+      },
+      "max_uses": 16,
+      "xp": 10,
+      "price_multiplier": 0.05
+    }
+  ]
+}

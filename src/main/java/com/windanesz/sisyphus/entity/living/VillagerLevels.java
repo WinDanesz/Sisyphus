@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.entity.living;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.capability.VillagerCapability;
+import com.windanesz.sisyphus.entity.ai.VillagerAIShowTrades;
 import com.windanesz.sisyphus.mixin.minecraft.entity.AccessorEntityVillager;
 import com.windanesz.sisyphus.mixin.minecraft.inventory.AccessorContainerMerchant;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
@@ -17,8 +18,11 @@ import net.minecraft.inventory.ContainerMerchant;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.server.SPacketCustomPayload;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
+import net.minecraft.world.biome.Biome;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -86,6 +90,11 @@ public final class VillagerLevels {
             access.sisyphus$setBuyingList(offers);
         }
         int from = offers.size();
+        String job = job(villager);
+        if (TradeTables.has(job)) {
+            TradeTables.addOffers(villager, job, level, offers);
+            return;
+        }
         VillagerCareer career = villager.getProfessionForge().getCareer(Math.max(0, access.sisyphus$getCareerId() - 1));
         // A career's tiers past the fifth all come at the last level
         int tier = level - 1;
@@ -102,6 +111,36 @@ public final class VillagerLevels {
         for (int i = from; i < offers.size(); i++) {
             ((TradeOffer) offers.get(i)).sisyphus$setBaseCount(offers.get(i).getItemToBuy().getCount());
         }
+    }
+
+    // Taken from the biome the first time it is needed
+    public static String typeOf(VillagerCapability data, EntityVillager villager) {
+        if (data.getType() == null) {
+            data.setType(typeOf(villager.world.getBiome(new BlockPos(villager))));
+        }
+        return data.getType();
+    }
+
+    public static String typeOf(Biome biome) {
+        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SNOWY)) {
+            return "snow";
+        }
+        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SANDY) || BiomeDictionary.hasType(biome, BiomeDictionary.Type.MESA)) {
+            return "desert";
+        }
+        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.JUNGLE)) {
+            return "jungle";
+        }
+        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SAVANNA)) {
+            return "savanna";
+        }
+        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SWAMP)) {
+            return "swamp";
+        }
+        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.CONIFEROUS) || BiomeDictionary.hasType(biome, BiomeDictionary.Type.MOUNTAIN)) {
+            return "taiga";
+        }
+        return "plains";
     }
 
     public static void rewardTradeXp(EntityVillager villager, MerchantRecipe recipe, @Nullable EntityPlayer player) {
@@ -177,7 +216,12 @@ public final class VillagerLevels {
             return;
         }
         VillagerCapability data = VillagerCapability.get(event.getEntity());
-        if (data == null || data.isConverted()) {
+        if (data == null) {
+            return;
+        }
+        typeOf(data, (EntityVillager) event.getEntity());
+        VillagerAIShowTrades.addTo((EntityVillager) event.getEntity());
+        if (data.isConverted()) {
             return;
         }
         AccessorEntityVillager access = (AccessorEntityVillager) event.getEntity();

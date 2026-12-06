@@ -1,0 +1,59 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:writable_book",
+        "count": 2
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 0
+      },
+      "additional_wants": {
+        "item": "minecraft:book"
+      },
+      "gives": {
+        "item": "minecraft:enchanted_book"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "enchant_book": true
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 5
+      },
+      "gives": {
+        "item": "minecraft:clock"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 4
+      },
+      "gives": {
+        "item": "minecraft:compass"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    }
+  ]
+}

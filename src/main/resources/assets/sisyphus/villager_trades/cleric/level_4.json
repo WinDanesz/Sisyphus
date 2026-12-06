@@ -1,0 +1,29 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:glass_bottle",
+        "count": 9
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 5
+      },
+      "gives": {
+        "item": "minecraft:ender_pearl"
+      },
+      "max_uses": 12,
+      "xp": 15,
+      "price_multiplier": 0.05
+    }
+  ]
+}

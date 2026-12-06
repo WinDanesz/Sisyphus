@@ -1,0 +1,29 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:mutton",
+        "count": 7
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 20,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:beef",
+        "count": 10
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 20,
+      "price_multiplier": 0.05
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:paper",
+        "count": 24
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 12,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 7
+      },
+      "gives": {
+        "item": "minecraft:map"
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.05
+    }
+  ]
+}

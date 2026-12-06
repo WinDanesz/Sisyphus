@@ -1,0 +1,45 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:stick",
+        "count": 32
+      },
+      "gives": {
+        "item": "minecraft:emerald"
+      },
+      "max_uses": 16,
+      "xp": 2,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:arrow",
+        "count": 16
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:gravel",
+        "count": 10
+      },
+      "additional_wants": {
+        "item": "minecraft:emerald"
+      },
+      "gives": {
+        "item": "minecraft:flint",
+        "count": 10
+      },
+      "max_uses": 12,
+      "xp": 1,
+      "price_multiplier": 0.05
+    }
+  ]
+}

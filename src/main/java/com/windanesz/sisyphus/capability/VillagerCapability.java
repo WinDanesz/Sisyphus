@@ -32,6 +32,8 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
 
     private int level = 1;
     private int xp;
+    @Nullable
+    private String type;
     private boolean converted;
     // Set by a trade and handled on the villager's next tick, as in vanilla
     @Nullable
@@ -76,6 +78,15 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.xp = xp;
     }
 
+    @Nullable
+    public String getType() {
+        return this.type;
+    }
+
+    public void setType(@Nullable String type) {
+        this.type = type;
+    }
+
     public boolean isConverted() {
         return this.converted;
     }
@@ -105,6 +116,9 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         NBTTagCompound compound = new NBTTagCompound();
         compound.setInteger("Level", this.level);
         compound.setInteger("Xp", this.xp);
+        if (this.type != null) {
+            compound.setString("Type", this.type);
+        }
         compound.setBoolean("Converted", this.converted);
         return compound;
     }
@@ -113,6 +127,7 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
     public void deserializeNBT(NBTTagCompound compound) {
         this.level = compound.hasKey("Level") ? Math.max(1, Math.min(5, compound.getInteger("Level"))) : 1;
         this.xp = compound.getInteger("Xp");
+        this.type = compound.hasKey("Type") ? compound.getString("Type") : null;
         this.converted = compound.getBoolean("Converted");
     }
 

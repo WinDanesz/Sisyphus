@@ -1,0 +1,29 @@
+{
+  "amount": 3,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "sisyphus:yellow_candle"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "gives": {
+        "item": "sisyphus:red_candle"
+      },
+      "max_uses": 12,
+      "xp": 30,
+      "price_multiplier": 0.05
+    }
+  ]
+}

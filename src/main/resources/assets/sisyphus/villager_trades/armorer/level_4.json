@@ -1,0 +1,43 @@
+{
+  "amount": 2,
+  "trades": [
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 14
+      },
+      "gives": {
+        "item": "minecraft:diamond_leggings"
+      },
+      "max_uses": 3,
+      "xp": 15,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "enchant_with_levels": [
+          5,
+          19
+        ],
+        "add_cost": true
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      "gives": {
+        "item": "minecraft:diamond_boots"
+      },
+      "max_uses": 3,
+      "xp": 15,
+      "price_multiplier": 0.2,
+      "modifier": {
+        "enchant_with_levels": [
+          5,
+          19
+        ],
+        "add_cost": true
+      }
+    }
+  ]
+}
