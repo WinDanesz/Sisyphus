@@ -244,6 +244,10 @@ public final class TradeTables {
         if (modifier.has("enchant_book")) {
             List<Enchantment> tradeable = new ArrayList<>();
             for (Enchantment enchantment : ForgeRegistries.ENCHANTMENTS.getValuesCollection()) {
+                // Other mods turn this off for enchantments that must never be on a book, such as Wizardry's imbuements
+                if (!enchantment.isAllowedOnBooks()) {
+                    continue;
+                }
                 if (!enchantment.isTreasureEnchantment() || TRADEABLE_TREASURE.contains(String.valueOf(enchantment.getRegistryName()))) {
                     tradeable.add(enchantment);
                 }
