@@ -14,6 +14,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import net.minecraftforge.oredict.OreDictionary;
 
 /** <b>[Client -> Server]</b> */
 public class PacketSelectTrade implements IMessageHandler<PacketSelectTrade.Message, IMessage> {
@@ -83,9 +84,10 @@ public class PacketSelectTrade implements IMessageHandler<PacketSelectTrade.Mess
         }
     }
 
-    // MerchantRecipeList.areItemStacksExactlyEqual, which is private
+    // MerchantRecipeList.areItemStacksExactlyEqual, which is private, with wildcard metadata as in Wizardry's wizard trades
     private static boolean matchesCost(ItemStack stack, ItemStack cost) {
-        return ItemStack.areItemsEqual(stack, cost)
+        boolean sameItem = cost.getMetadata() == OreDictionary.WILDCARD_VALUE ? stack.getItem() == cost.getItem() : ItemStack.areItemsEqual(stack, cost);
+        return sameItem
                 && (!cost.hasTagCompound() || stack.hasTagCompound() && NBTUtil.areNBTEquals(cost.getTagCompound(), stack.getTagCompound(), false));
     }
 
