@@ -13,6 +13,7 @@ import com.windanesz.sisyphus.packet.PacketMerchantInfo;
 import com.windanesz.sisyphus.registry.ModSounds;
 import com.windanesz.sisyphus.util.JobSiteIndex;
 import io.netty.buffer.Unpooled;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.monster.EntityZombieVillager;
 import net.minecraft.entity.passive.EntityVillager;
@@ -90,7 +91,11 @@ public final class VillagerLevels {
      */
     @Nullable
     public static String job(EntityVillager villager) {
-        VillagerProfession profession = villager.getProfessionForge();
+        return job(villager.getProfessionForge(), ((AccessorEntityVillager) villager).sisyphus$getCareerId());
+    }
+
+    @Nullable
+    public static String job(VillagerProfession profession, int careerId) {
         if (profession == UNEMPLOYED) {
             return "unemployed";
         }
@@ -100,7 +105,7 @@ public final class VillagerLevels {
         if (profession.getRegistryName() == null || !"minecraft".equals(profession.getRegistryName().getNamespace())) {
             return null;
         }
-        String career = profession.getCareer(Math.max(0, ((AccessorEntityVillager) villager).sisyphus$getCareerId() - 1)).getName();
+        String career = profession.getCareer(Math.max(0, careerId - 1)).getName();
         switch (career) {
             case "armor":
                 return "armorer";
@@ -282,9 +287,9 @@ public final class VillagerLevels {
     }
 
     // Taken from the biome the first time it is needed
-    public static String typeOf(VillagerCapability data, EntityVillager villager) {
+    public static String typeOf(VillagerCapability data, Entity entity) {
         if (data.getType() == null) {
-            data.setType(typeOf(villager.world.getBiome(new BlockPos(villager))));
+            data.setType(typeOf(entity.world.getBiome(new BlockPos(entity))));
         }
         return data.getType();
     }
@@ -385,6 +390,10 @@ public final class VillagerLevels {
         if (from == null || to == null) {
             return;
         }
+        if (!enabled()) {
+            to.setType(from.getType());
+            return;
+        }
         to.deserializeNBT(from.serializeNBT());
         to.setJobSite(null, 0);
         zombie.setForgeProfession(villager.getProfessionForge());
@@ -405,7 +414,7 @@ public final class VillagerLevels {
             return;
         }
         NBTTagCompound trades = from.getTrades();
-        if (trades != null) {
+        if (trades != null && enabled()) {
             to.deserializeNBT(from.serializeNBT());
             to.setTrades(null);
             to.setConverted(true);
@@ -435,7 +444,10 @@ public final class VillagerLevels {
         if (data == null) {
             return;
         }
-        typeOf(data, (EntityVillager) event.getEntity());
+        typeOf(data, event.getEntity());
+        if (!enabled()) {
+            return;
+        }
         VillagerAIShowTrades.addTo((EntityVillager) event.getEntity());
         VillagerAIFindJobSite.addTo((EntityVillager) event.getEntity());
         VillagerAIWorkAtJobSite.addTo((EntityVillager) event.getEntity());
@@ -460,7 +472,7 @@ public final class VillagerLevels {
 
     @SubscribeEvent
     public static void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
-        if (event.getEntityLiving().world.isRemote || !(event.getEntityLiving() instanceof EntityVillager)) {
+        if (event.getEntityLiving().world.isRemote || !(event.getEntityLiving() instanceof EntityVillager) || !enabled()) {
             return;
         }
         VillagerCapability data = VillagerCapability.get(event.getEntityLiving());
@@ -480,7 +492,7 @@ public final class VillagerLevels {
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        VillagerCapability data = event.getEntityLiving().world.isRemote ? null : VillagerCapability.get(event.getEntityLiving());
+        VillagerCapability data = event.getEntityLiving().world.isRemote || !enabled() ? null : VillagerCapability.get(event.getEntityLiving());
         JobSiteIndex index = JobSiteIndex.of(event.getEntityLiving().world);
         if (data != null && data.getJobSite() != null && index != null) {
             index.release(data.getJobSite(), event.getEntityLiving().getUniqueID());

@@ -3,6 +3,7 @@ package com.windanesz.sisyphus;
 import com.windanesz.sisyphus.packet.PacketFreezeSync;
 import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
 import com.windanesz.sisyphus.packet.PacketMerchantInfo;
+import com.windanesz.sisyphus.packet.PacketVillagerAppearance;
 import com.windanesz.sisyphus.packet.PacketMinecartSteps;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
 import net.minecraft.world.World;
@@ -37,5 +38,8 @@ public class CommonProxy {
     }
 
     public void handleMerchantInfoPacket(PacketMerchantInfo.Message message) {
+    }
+
+    public void handleVillagerAppearancePacket(PacketVillagerAppearance.Message message) {
     }
 }

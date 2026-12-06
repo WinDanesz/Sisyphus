@@ -57,6 +57,11 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
     @Nullable
     private UUID lastTradedPlayer;
     private boolean traded;
+    // The appearance last sent to clients, and on the client the job it was told about ("" for a modded profession)
+    @Nullable
+    private String appearance;
+    @Nullable
+    private String job;
 
     public VillagerCapability() {
     }
@@ -181,6 +186,24 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.trades = trades;
     }
 
+    @Nullable
+    public String getAppearance() {
+        return this.appearance;
+    }
+
+    public void setAppearance(@Nullable String appearance) {
+        this.appearance = appearance;
+    }
+
+    @Nullable
+    public String getJob() {
+        return this.job;
+    }
+
+    public void setJob(@Nullable String job) {
+        this.job = job;
+    }
+
     public void markTraded(@Nullable UUID player) {
         this.lastTradedPlayer = player;
         this.traded = true;
@@ -265,7 +288,7 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
 
     @SubscribeEvent
     public static void onAttach(AttachCapabilitiesEvent<Entity> event) {
-        if (Settings.isContentEnabled("villager_levels") && (event.getObject() instanceof EntityVillager || event.getObject() instanceof EntityZombieVillager)) {
+        if ((Settings.isContentEnabled("villager_levels") || Settings.gameplay.villagers.enableOutfits) && (event.getObject() instanceof EntityVillager || event.getObject() instanceof EntityZombieVillager)) {
             event.addCapability(KEY, new Provider());
         }
     }

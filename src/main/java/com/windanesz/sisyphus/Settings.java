@@ -1853,6 +1853,12 @@ public class Settings {
         @Config.Name("Villager Reputation")
         @Config.LangKey("settings.sisyphus:villagers.enable_reputation")
         public boolean enableReputation = true;
+
+        @Config.Comment("Villagers and zombie villagers dress for their biome and profession, wear a badge for their level, and use the new baby models. Requires a game restart. Default: true")
+        @Config.Name("Villager Outfits")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:villagers.enable_outfits")
+        public boolean enableOutfits = true;
     }
 
     public static class Minecarts {

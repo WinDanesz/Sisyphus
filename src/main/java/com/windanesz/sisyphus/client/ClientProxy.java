@@ -3,6 +3,7 @@ package com.windanesz.sisyphus.client;
 import com.windanesz.sisyphus.CommonProxy;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.capability.FreezeCapability;
+import com.windanesz.sisyphus.capability.VillagerCapability;
 import com.windanesz.sisyphus.client.gui.GuiEditHangingSign;
 import com.windanesz.sisyphus.client.gui.GuiTrading;
 import com.windanesz.sisyphus.client.particle.ParticleCherryPetal;
@@ -21,6 +22,7 @@ import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
 import com.windanesz.sisyphus.packet.PacketMerchantInfo;
 import com.windanesz.sisyphus.packet.PacketMinecartSteps;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
+import com.windanesz.sisyphus.packet.PacketVillagerAppearance;
 import com.windanesz.sisyphus.packet.ServerSettings;
 import com.windanesz.sisyphus.registry.ModBlocks;
 import com.windanesz.sisyphus.registry.ModEnchantments;
@@ -34,7 +36,10 @@ import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.client.renderer.entity.RenderTippedArrow;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.EnumEnchantmentType;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.EntityPigZombie;
+import net.minecraft.entity.monster.EntityZombieVillager;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Blocks;
 import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.tileentity.TileEntitySign;
@@ -124,6 +129,20 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void handleVillagerAppearancePacket(PacketVillagerAppearance.Message message) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            Entity entity = mc.world == null ? null : mc.world.getEntityByID(message.entityId);
+            VillagerCapability data = VillagerCapability.get(entity);
+            if (data != null) {
+                data.setType(message.type);
+                data.setJob(message.job);
+                data.setLevel(message.level);
+            }
+        });
+    }
+
+    @Override
     public void handleHangingSignEditorPacket(PacketHangingSignEditor.Message message) {
         Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(() -> {
@@ -201,6 +220,10 @@ public class ClientProxy extends CommonProxy {
         }
         if (Settings.mobs.enableStriders) {
             RenderingRegistry.registerEntityRenderingHandler(EntityStrider.class, RenderStrider::new);
+        }
+        if (Settings.gameplay.villagers.enableOutfits) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityVillager.class, RenderModernVillager::new);
+            RenderingRegistry.registerEntityRenderingHandler(EntityZombieVillager.class, RenderModernZombieVillager::new);
         }
         if (Settings.mobs.enableFrostbite) {
             RenderingRegistry.registerEntityRenderingHandler(EntityFrostbite.class, RenderFrostbite::new);
