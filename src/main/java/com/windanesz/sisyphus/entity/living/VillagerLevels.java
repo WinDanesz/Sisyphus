@@ -339,6 +339,7 @@ public final class VillagerLevels {
         if (!isTradingWith(player, villager)) {
             return;
         }
+        VillagerReputation.updatePrices(villager, player);
         MerchantRecipeList offers = villager.getRecipes(player);
         if (offers != null) {
             PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
@@ -417,6 +418,9 @@ public final class VillagerLevels {
             return;
         }
         if (data.takeTraded()) {
+            if (data.getLastTradedPlayer() != null) {
+                VillagerReputation.add((EntityVillager) event.getEntityLiving(), data.getLastTradedPlayer(), VillagerReputation.Gossip.TRADING, 2);
+            }
             event.getEntityLiving().world.setEntityState(event.getEntityLiving(), (byte) 14);
         }
         if (event.getEntityLiving().ticksExisted % 20 == 0) {

@@ -2,11 +2,13 @@ package com.windanesz.sisyphus.capability;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.entity.living.VillagerReputation;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.EntityZombieVillager;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTUtil;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
@@ -22,6 +24,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
@@ -43,6 +47,9 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
     private long lastRestock;
     private int restocksToday;
     private long lastRestockDay;
+    private final Map<UUID, int[]> gossips = new HashMap<>();
+    private long lastGossipDecay;
+    private long lastGossipTime;
     // Set by a trade and handled on the villager's next tick, as in vanilla
     @Nullable
     private UUID lastTradedPlayer;
@@ -141,6 +148,27 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.lastRestockDay = lastRestockDay;
     }
 
+    // Per player, the value of each gossip type, indexed as VillagerReputation.Gossip
+    public Map<UUID, int[]> getGossips() {
+        return this.gossips;
+    }
+
+    public long getLastGossipDecay() {
+        return this.lastGossipDecay;
+    }
+
+    public void setLastGossipDecay(long lastGossipDecay) {
+        this.lastGossipDecay = lastGossipDecay;
+    }
+
+    public long getLastGossipTime() {
+        return this.lastGossipTime;
+    }
+
+    public void setLastGossipTime(long lastGossipTime) {
+        this.lastGossipTime = lastGossipTime;
+    }
+
     public void markTraded(@Nullable UUID player) {
         this.lastTradedPlayer = player;
         this.traded = true;
@@ -174,6 +202,20 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         compound.setLong("LastRestock", this.lastRestock);
         compound.setInteger("RestocksToday", this.restocksToday);
         compound.setLong("LastRestockDay", this.lastRestockDay);
+        NBTTagList gossips = new NBTTagList();
+        for (Map.Entry<UUID, int[]> entry : this.gossips.entrySet()) {
+            for (int type = 0; type < entry.getValue().length; type++) {
+                if (entry.getValue()[type] > 0) {
+                    NBTTagCompound gossip = new NBTTagCompound();
+                    gossip.setTag("Target", NBTUtil.createUUIDTag(entry.getKey()));
+                    gossip.setString("Type", VillagerReputation.Gossip.values()[type].getName());
+                    gossip.setInteger("Value", entry.getValue()[type]);
+                    gossips.appendTag(gossip);
+                }
+            }
+        }
+        compound.setTag("Gossips", gossips);
+        compound.setLong("LastGossipDecay", this.lastGossipDecay);
         return compound;
     }
 
@@ -192,6 +234,17 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.lastRestock = compound.getLong("LastRestock");
         this.restocksToday = compound.getInteger("RestocksToday");
         this.lastRestockDay = compound.getLong("LastRestockDay");
+        this.gossips.clear();
+        NBTTagList gossips = compound.getTagList("Gossips", 10);
+        for (int i = 0; i < gossips.tagCount(); i++) {
+            NBTTagCompound gossip = gossips.getCompoundTagAt(i);
+            VillagerReputation.Gossip type = VillagerReputation.Gossip.byName(gossip.getString("Type"));
+            if (type != null) {
+                this.gossips.computeIfAbsent(NBTUtil.getUUIDFromTag(gossip.getCompoundTag("Target")), uuid -> new int[VillagerReputation.Gossip.values().length])
+                        [type.ordinal()] = gossip.getInteger("Value");
+            }
+        }
+        this.lastGossipDecay = compound.getLong("LastGossipDecay");
     }
 
     @SubscribeEvent

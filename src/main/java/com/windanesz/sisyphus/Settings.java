@@ -190,6 +190,8 @@ public class Settings {
                 return mobs.enableWanderingTrader;
             case "villager_levels":
                 return gameplay.villagers.enableLevels;
+            case "villager_reputation":
+                return gameplay.villagers.enableLevels && gameplay.villagers.enableReputation;
             case "splash_texts":
                 return extras.enableSplashTexts;
             case "netherite":
@@ -1846,6 +1848,11 @@ public class Settings {
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:villagers.enable_levels")
         public boolean enableLevels = true;
+
+        @Config.Comment("Villagers remember players: trading lowers prices a little, curing a zombie villager lowers them a lot, and hurting or killing villagers raises them. Villagers share what they know. Needs Villager Levels and Jobs. Default: true")
+        @Config.Name("Villager Reputation")
+        @Config.LangKey("settings.sisyphus:villagers.enable_reputation")
+        public boolean enableReputation = true;
     }
 
     public static class Minecarts {

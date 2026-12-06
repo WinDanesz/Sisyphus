@@ -2,6 +2,7 @@ package com.windanesz.sisyphus.mixin.minecraft.entity;
 
 import com.windanesz.sisyphus.capability.VillagerCapability;
 import com.windanesz.sisyphus.entity.living.VillagerLevels;
+import com.windanesz.sisyphus.entity.living.VillagerReputation;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.passive.EntityVillager;
@@ -130,6 +131,14 @@ public abstract class MixinEntityVillager extends EntityAgeable {
     private void sisyphus$sendMerchantInfo(EntityPlayer player, EnumHand hand, CallbackInfoReturnable<Boolean> cir) {
         if (player instanceof EntityPlayerMP) {
             VillagerLevels.sendInfo((EntityPlayerMP) player, (EntityVillager) (Object) this);
+        }
+    }
+
+    // Before the trade screen opens, so the offers it gets already carry this player's prices
+    @Inject(method = "setCustomer", at = @At("HEAD"))
+    private void sisyphus$setCustomer(EntityPlayer player, CallbackInfo ci) {
+        if (VillagerLevels.enabled() && !this.world.isRemote) {
+            VillagerReputation.updatePrices((EntityVillager) (Object) this, player);
         }
     }
 
