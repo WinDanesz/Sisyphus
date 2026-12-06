@@ -44,9 +44,11 @@ import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerCareer;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
@@ -118,6 +120,17 @@ public final class VillagerLevels {
             default:
                 return career;
         }
+    }
+
+    // The two professions of this mod come only from spawn eggs, breeding and job sites, never from 1.12's random picks
+    public static VillagerProfession randomProfession(Random rand) {
+        List<VillagerProfession> professions = new ArrayList<>();
+        for (VillagerProfession profession : ForgeRegistries.VILLAGER_PROFESSIONS) {
+            if (profession != UNEMPLOYED && profession != MASON) {
+                professions.add(profession);
+            }
+        }
+        return professions.get(rand.nextInt(professions.size()));
     }
 
     public static boolean isEmployed(@Nullable String job) {
@@ -360,7 +373,7 @@ public final class VillagerLevels {
 
     public static void sendInfo(EntityPlayerMP player, EntityVillager villager) {
         VillagerCapability data = VillagerCapability.get(villager);
-        if (data == null || !isTradingWith(player, villager)) {
+        if (data == null || !enabled() || !isTradingWith(player, villager)) {
             return;
         }
         MerchantRecipeList offers = villager.getRecipes(player);

@@ -49,6 +49,7 @@
         "minecraft.worldgen.MixinDesertPyramid",
         "minecraft.worldgen.MixinStructureMineshaftCorridor",
         "minecraft.worldgen.MixinStructureOceanMonumentStart",
+        "minecraft.worldgen.MixinVillage",
         "minecraft.worldgen.MixinVillagePieces",
         "minecraft.worldgen.MixinWoodlandMansionStart",
         "minecraft.worldgen.MixinWorldGenDesertWells"
