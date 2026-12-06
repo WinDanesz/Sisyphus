@@ -2,6 +2,7 @@ package com.windanesz.sisyphus;
 
 import com.windanesz.biomesbelow.api.CaveZones;
 import com.windanesz.sisyphus.capability.FreezeCapability;
+import com.windanesz.sisyphus.capability.VillagerCapability;
 import com.windanesz.sisyphus.command.CommandRegistry;
 import com.windanesz.sisyphus.integration.ModdedDeepslateOres;
 import com.windanesz.sisyphus.integration.deeperdepths.SBDeeperDepthsIntegration;
@@ -69,6 +70,7 @@ public class SisyphusBackport {
         SBJEIIntegration.init();
         ModTileEntities.register();
         FreezeCapability.register();
+        VillagerCapability.register();
         MinecraftForge.TERRAIN_GEN_BUS.register(NoiseCaves.VanillaCaves.class);
         MinecraftForge.TERRAIN_GEN_BUS.register(WorldGenFossils.class);
         MinecraftForge.ORE_GEN_BUS.register(WorldGenOres.class);

@@ -1,0 +1,208 @@
+package com.windanesz.sisyphus.entity.living;
+
+import com.windanesz.sisyphus.Settings;
+import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.capability.VillagerCapability;
+import com.windanesz.sisyphus.mixin.minecraft.entity.AccessorEntityVillager;
+import com.windanesz.sisyphus.mixin.minecraft.inventory.AccessorContainerMerchant;
+import com.windanesz.sisyphus.packet.ModPacketHandler;
+import com.windanesz.sisyphus.packet.PacketMerchantInfo;
+import io.netty.buffer.Unpooled;
+import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.MobEffects;
+import net.minecraft.inventory.ContainerMerchant;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.server.SPacketCustomPayload;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.village.MerchantRecipe;
+import net.minecraft.village.MerchantRecipeList;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerCareer;
+import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
+
+import javax.annotation.Nullable;
+import java.util.List;
+
+@Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
+public final class VillagerLevels {
+
+    public static final int[] LEVEL_XP = {0, 10, 70, 150, 250};
+    public static final int MAX_LEVEL = 5;
+
+    @GameRegistry.ObjectHolder(SisyphusBackport.MODID + ":unemployed")
+    public static final VillagerProfession UNEMPLOYED = null;
+    @GameRegistry.ObjectHolder(SisyphusBackport.MODID + ":mason")
+    public static final VillagerProfession MASON = null;
+
+    private VillagerLevels() {
+    } // no instances
+
+    public static boolean enabled() {
+        return Settings.isContentEnabled("villager_levels");
+    }
+
+    /**
+     * The modern job of a villager, or null for a modded profession.
+     */
+    @Nullable
+    public static String job(EntityVillager villager) {
+        VillagerProfession profession = villager.getProfessionForge();
+        if (profession == UNEMPLOYED) {
+            return "unemployed";
+        }
+        if (profession == MASON) {
+            return "mason";
+        }
+        if (profession.getRegistryName() == null || !"minecraft".equals(profession.getRegistryName().getNamespace())) {
+            return null;
+        }
+        String career = profession.getCareer(Math.max(0, ((AccessorEntityVillager) villager).sisyphus$getCareerId() - 1)).getName();
+        switch (career) {
+            case "armor":
+                return "armorer";
+            case "weapon":
+                return "weaponsmith";
+            case "tool":
+                return "toolsmith";
+            case "leather":
+                return "leatherworker";
+            default:
+                return career;
+        }
+    }
+
+    public static void addTrades(EntityVillager villager, int level) {
+        AccessorEntityVillager access = (AccessorEntityVillager) villager;
+        MerchantRecipeList offers = access.sisyphus$getBuyingList();
+        if (offers == null) {
+            offers = new MerchantRecipeList();
+            access.sisyphus$setBuyingList(offers);
+        }
+        int from = offers.size();
+        VillagerCareer career = villager.getProfessionForge().getCareer(Math.max(0, access.sisyphus$getCareerId() - 1));
+        // A career's tiers past the fifth all come at the last level
+        int tier = level - 1;
+        do {
+            List<EntityVillager.ITradeList> trades = career.getTrades(tier);
+            if (trades == null) {
+                break;
+            }
+            for (EntityVillager.ITradeList trade : trades) {
+                trade.addMerchantRecipe(villager, offers, villager.getRNG());
+            }
+            tier++;
+        } while (level >= MAX_LEVEL);
+        for (int i = from; i < offers.size(); i++) {
+            ((TradeOffer) offers.get(i)).sisyphus$setBaseCount(offers.get(i).getItemToBuy().getCount());
+        }
+    }
+
+    public static void rewardTradeXp(EntityVillager villager, MerchantRecipe recipe, @Nullable EntityPlayer player) {
+        VillagerCapability data = VillagerCapability.get(villager);
+        if (data == null) {
+            return;
+        }
+        int orbXp = 3 + villager.getRNG().nextInt(4);
+        data.setXp(data.getXp() + ((TradeOffer) recipe).sisyphus$getXp());
+        data.markTraded(player == null ? null : player.getUniqueID());
+        boolean levelUp = data.getLevel() < MAX_LEVEL && data.getXp() >= LEVEL_XP[data.getLevel()];
+        if (levelUp) {
+            data.setLevel(data.getLevel() + 1);
+            addTrades(villager, data.getLevel());
+            villager.addPotionEffect(new PotionEffect(MobEffects.REGENERATION, 200, 0));
+            orbXp += 5;
+        }
+        if (recipe.getRewardsExp()) {
+            villager.world.spawnEntity(new EntityXPOrb(villager.world, villager.posX, villager.posY + 0.5D, villager.posZ, orbXp));
+        }
+        if (player instanceof EntityPlayerMP) {
+            if (levelUp) {
+                sendOffers((EntityPlayerMP) player, villager);
+            } else {
+                sendInfo((EntityPlayerMP) player, villager);
+            }
+        }
+    }
+
+    public static void sendOffers(EntityPlayerMP player, EntityVillager villager) {
+        if (!isTradingWith(player, villager)) {
+            return;
+        }
+        MerchantRecipeList offers = villager.getRecipes(player);
+        if (offers != null) {
+            PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
+            buffer.writeInt(player.openContainer.windowId);
+            offers.writeToBuf(buffer);
+            player.connection.sendPacket(new SPacketCustomPayload("MC|TrList", buffer));
+        }
+        sendInfo(player, villager);
+    }
+
+    public static void sendInfo(EntityPlayerMP player, EntityVillager villager) {
+        VillagerCapability data = VillagerCapability.get(villager);
+        if (data == null || !isTradingWith(player, villager)) {
+            return;
+        }
+        MerchantRecipeList offers = villager.getRecipes(player);
+        int size = offers == null ? 0 : offers.size();
+        int[] baseCounts = new int[size];
+        int[] offerXp = new int[size];
+        for (int i = 0; i < size; i++) {
+            MerchantRecipe offer = offers.get(i);
+            int base = ((TradeOffer) offer).sisyphus$getBaseCount();
+            baseCounts[i] = base > 0 ? base : offer.getItemToBuy().getCount();
+            offerXp[i] = ((TradeOffer) offer).sisyphus$getXp();
+        }
+        String job = job(villager);
+        boolean modern = job != null && !"nitwit".equals(job);
+        ModPacketHandler.net.sendTo(new PacketMerchantInfo.Message(player.openContainer.windowId, data.getLevel(), data.getXp(), modern, job != null, baseCounts,
+                offerXp), player);
+    }
+
+    private static boolean isTradingWith(EntityPlayerMP player, EntityVillager villager) {
+        return player.openContainer instanceof ContainerMerchant && ((AccessorContainerMerchant) player.openContainer).sisyphus$getMerchant() == villager;
+    }
+
+    // A villager from before this feature keeps its trades and gets the level its career had reached
+    @SubscribeEvent
+    public static void onJoinWorld(EntityJoinWorldEvent event) {
+        if (event.getWorld().isRemote || !(event.getEntity() instanceof EntityVillager)) {
+            return;
+        }
+        VillagerCapability data = VillagerCapability.get(event.getEntity());
+        if (data == null || data.isConverted()) {
+            return;
+        }
+        AccessorEntityVillager access = (AccessorEntityVillager) event.getEntity();
+        MerchantRecipeList offers = access.sisyphus$getBuyingList();
+        if (offers != null) {
+            int level = Math.max(1, Math.min(MAX_LEVEL, access.sisyphus$getCareerLevel()));
+            data.setLevel(level);
+            data.setXp(LEVEL_XP[level - 1]);
+            for (MerchantRecipe offer : offers) {
+                TradeOffer trade = (TradeOffer) offer;
+                trade.sisyphus$setPriceMultiplier(0.05F);
+                trade.sisyphus$setBaseCount(offer.getItemToBuy().getCount());
+            }
+        }
+        data.setConverted(true);
+    }
+
+    @SubscribeEvent
+    public static void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
+        if (event.getEntityLiving().world.isRemote || !(event.getEntityLiving() instanceof EntityVillager)) {
+            return;
+        }
+        VillagerCapability data = VillagerCapability.get(event.getEntityLiving());
+        if (data != null && data.takeTraded()) {
+            event.getEntityLiving().world.setEntityState(event.getEntityLiving(), (byte) 14);
+        }
+    }
+}

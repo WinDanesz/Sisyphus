@@ -18,6 +18,7 @@ import com.windanesz.sisyphus.entity.projectile.EntityThrowingDisc;
 import com.windanesz.sisyphus.item.ItemLeatherHorseArmor;
 import com.windanesz.sisyphus.packet.PacketFreezeSync;
 import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
+import com.windanesz.sisyphus.packet.PacketMerchantInfo;
 import com.windanesz.sisyphus.packet.PacketMinecartSteps;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
 import com.windanesz.sisyphus.packet.ServerSettings;
@@ -107,6 +108,17 @@ public class ClientProxy extends CommonProxy {
             MinecartMovement movement = mc.world == null ? null : MinecartMovement.of(mc.world.getEntityByID(message.entityId));
             if (movement != null) {
                 movement.receiveSteps(message.steps);
+            }
+        });
+    }
+
+    @Override
+    public void handleMerchantInfoPacket(PacketMerchantInfo.Message message) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            if (mc.currentScreen instanceof GuiTrading && ((GuiTrading) mc.currentScreen).inventorySlots.windowId == message.windowId) {
+                ((GuiTrading) mc.currentScreen).setMerchantInfo(message.level, message.xp, message.showProgressBar, message.canRestock, message.baseCounts,
+                        message.offerXp);
             }
         });
     }

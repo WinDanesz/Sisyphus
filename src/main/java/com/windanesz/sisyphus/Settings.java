@@ -188,6 +188,8 @@ public class Settings {
                 return extras.enableCommands;
             case "wandering_trader":
                 return mobs.enableWanderingTrader;
+            case "villager_levels":
+                return gameplay.villagers.enableLevels;
             case "splash_texts":
                 return extras.enableSplashTexts;
             case "netherite":
@@ -1838,6 +1840,12 @@ public class Settings {
         @Config.Name("New Trading Screen")
         @Config.LangKey("settings.sisyphus:villagers.enable_trading_screen")
         public boolean enableTradingScreen = true;
+
+        @Config.Comment("Villagers as in 1.14 and later: they take their job from a job site block, gain experience and five levels by trading, offer the current vanilla trades, restock at their job site up to twice a day, raise prices on trades in demand, and keep it all when turned into zombie villagers. Existing villagers keep their trades, but need a job site block to restock. Requires a game restart. Default: true")
+        @Config.Name("Villager Levels and Jobs")
+        @Config.RequiresMcRestart
+        @Config.LangKey("settings.sisyphus:villagers.enable_levels")
+        public boolean enableLevels = true;
     }
 
     public static class Minecarts {

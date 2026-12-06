@@ -24,6 +24,7 @@ public final class ModPacketHandler {
         registerMessage(PacketMinecartSteps.class, PacketMinecartSteps.Message.class);
         registerMessage(PacketBundleSelect.class, PacketBundleSelect.Message.class);
         registerMessage(PacketSelectTrade.class, PacketSelectTrade.Message.class);
+        registerMessage(PacketMerchantInfo.class, PacketMerchantInfo.Message.class);
     }
 
     private static <REQ extends IMessage, REPLY extends IMessage> void registerMessage(Class<? extends IMessageHandler<REQ, REPLY>> packet, Class<REQ> message) {

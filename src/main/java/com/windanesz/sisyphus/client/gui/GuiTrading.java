@@ -2,6 +2,7 @@ package com.windanesz.sisyphus.client.gui;
 
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.entity.living.VillagerLevels;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketSelectTrade;
 import net.minecraft.client.Minecraft;
@@ -51,7 +52,6 @@ public class GuiTrading extends GuiMerchant {
     private static final ResourceLocation EXPERIENCE_BAR_CURRENT = texture("villager/experience_bar_current");
     private static final ResourceLocation EXPERIENCE_BAR_RESULT = texture("villager/experience_bar_result");
 
-    private static final int[] LEVEL_XP = {0, 10, 70, 150, 250};
     private static final int VISIBLE_ROWS = 7;
     private static final int ROW_X = 5;
     private static final int ROW_Y = 18;
@@ -307,11 +307,11 @@ public class GuiTrading extends GuiMerchant {
         int left = this.guiLeft + 136;
         int top = this.guiTop + 16;
         this.drawSprite(EXPERIENCE_BAR_BACKGROUND, left, top, 102, 5, 0);
-        int minXp = LEVEL_XP[this.level - 1];
+        int minXp = VillagerLevels.LEVEL_XP[this.level - 1];
         if (this.xp < minXp) {
             return;
         }
-        float multiplier = 102.0F / (LEVEL_XP[this.level] - minXp);
+        float multiplier = 102.0F / (VillagerLevels.LEVEL_XP[this.level] - minXp);
         int width = Math.min(MathHelper.floor(multiplier * (this.xp - minXp)), 102);
         this.drawBarPart(EXPERIENCE_BAR_CURRENT, left, top, 0, width);
         int futureXp = this.futureXp();

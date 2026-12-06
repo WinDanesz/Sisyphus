@@ -38,6 +38,8 @@ import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.EntityEntryBuilder;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerCareer;
+import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.registries.IForgeRegistry;
 
@@ -51,6 +53,21 @@ public final class ModEntities {
     private static EnumCreatureType lavaCreature;
 
     private ModEntities() {
+    }
+
+    // Their own 1.12 skin is the plain villager; Villager Outfits gives them their modern look
+    @SubscribeEvent
+    public static void registerProfessions(RegistryEvent.Register<VillagerProfession> event) {
+        if (!Settings.isContentEnabled("villager_levels")) {
+            return;
+        }
+        VillagerProfession unemployed = new VillagerProfession(SisyphusBackport.MODID + ":unemployed", "minecraft:textures/entity/villager/villager.png",
+                "minecraft:textures/entity/zombie_villager/zombie_villager.png");
+        new VillagerCareer(unemployed, "unemployed");
+        VillagerProfession mason = new VillagerProfession(SisyphusBackport.MODID + ":mason", "minecraft:textures/entity/villager/villager.png",
+                "minecraft:textures/entity/zombie_villager/zombie_villager.png");
+        new VillagerCareer(mason, "mason");
+        event.getRegistry().registerAll(unemployed, mason);
     }
 
     @SubscribeEvent
