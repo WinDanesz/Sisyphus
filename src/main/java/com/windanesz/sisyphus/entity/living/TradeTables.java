@@ -88,6 +88,30 @@ public final class TradeTables {
         }
     }
 
+    public static List<Enchantment> tradeableEnchantments() {
+        List<Enchantment> tradeable = new ArrayList<>();
+        for (Enchantment enchantment : ForgeRegistries.ENCHANTMENTS.getValuesCollection()) {
+            // Other mods turn this off for enchantments that must never be on a book, such as Wizardry's imbuements
+            if (!enchantment.isAllowedOnBooks()) {
+                continue;
+            }
+            if (!enchantment.isTreasureEnchantment() || TRADEABLE_TREASURE.contains(String.valueOf(enchantment.getRegistryName()))) {
+                tradeable.add(enchantment);
+            }
+        }
+        return tradeable;
+    }
+
+    public static List<PotionType> tradeablePotions() {
+        List<PotionType> potions = new ArrayList<>();
+        for (PotionType type : ForgeRegistries.POTION_TYPES.getValuesCollection()) {
+            if (type.getRegistryName() != null && TRADEABLE_POTIONS.contains(type.getRegistryName().getPath())) {
+                potions.add(type);
+            }
+        }
+        return potions;
+    }
+
     public static Map<String, Level[]> tables() {
         if (tables == null) {
             Map<String, Level[]> loaded = new HashMap<>();
@@ -133,11 +157,11 @@ public final class TradeTables {
         @Nullable
         public final Stack additionalWants;
         public final Stack gives;
-        private final int maxUses;
-        private final int xp;
+        public final int maxUses;
+        public final int xp;
         private final float priceMultiplier;
         @Nullable
-        private final Set<String> types;
+        public final Set<String> types;
         @Nullable
         public final JsonObject modifier;
 
@@ -243,22 +267,13 @@ public final class TradeTables {
             return enchanted;
         }
         if (modifier.has("enchant_book")) {
-            List<Enchantment> tradeable = new ArrayList<>();
-            for (Enchantment enchantment : ForgeRegistries.ENCHANTMENTS.getValuesCollection()) {
-                // Other mods turn this off for enchantments that must never be on a book, such as Wizardry's imbuements
-                if (!enchantment.isAllowedOnBooks()) {
-                    continue;
-                }
-                if (!enchantment.isTreasureEnchantment() || TRADEABLE_TREASURE.contains(String.valueOf(enchantment.getRegistryName()))) {
-                    tradeable.add(enchantment);
-                }
-            }
+            List<Enchantment> tradeable = tradeableEnchantments();
             if (tradeable.isEmpty()) {
                 return null;
             }
             Enchantment enchantment = tradeable.get(rand.nextInt(tradeable.size()));
             int level = enchantment.getMinLevel() + rand.nextInt(enchantment.getMaxLevel() - enchantment.getMinLevel() + 1);
-            int cost = 2 + rand.nextInt(5 + level * 10) + 3 * level;
+            int cost = bookCost(level, rand.nextInt(5 + level * 10));
             extraCost[0] = enchantment.isTreasureEnchantment() ? cost * 2 : cost;
             return ItemEnchantedBook.getEnchantedItemStack(new EnchantmentData(enchantment, level));
         }
@@ -277,25 +292,30 @@ public final class TradeTables {
         }
         if (modifier.has("stew_effects")) {
             JsonArray effects = modifier.getAsJsonArray("stew_effects");
-            JsonArray effect = effects.get(rand.nextInt(effects.size())).getAsJsonArray();
-            Potion potion = Potion.getPotionFromResourceLocation(effect.get(0).getAsString());
-            if (potion == null) {
-                return null;
-            }
-            int seconds = effect.get(1).getAsInt();
-            ItemSuspiciousStew.addEffect(result, potion, potion.isInstant() ? seconds : seconds * 20);
-            return result;
+            return withStewEffect(result, effects.get(rand.nextInt(effects.size())).getAsJsonArray());
         }
         if (modifier.has("random_potion")) {
-            List<PotionType> potions = new ArrayList<>();
-            for (PotionType type : ForgeRegistries.POTION_TYPES.getValuesCollection()) {
-                if (type.getRegistryName() != null && TRADEABLE_POTIONS.contains(type.getRegistryName().getPath())) {
-                    potions.add(type);
-                }
-            }
+            List<PotionType> potions = tradeablePotions();
             return potions.isEmpty() ? null : PotionUtils.addPotionToItemStack(result, potions.get(rand.nextInt(potions.size())));
         }
         return null;
+    }
+
+    // An entry of stew_effects is [effect, seconds]
+    @Nullable
+    public static ItemStack withStewEffect(ItemStack stew, JsonArray effect) {
+        Potion potion = Potion.getPotionFromResourceLocation(effect.get(0).getAsString());
+        if (potion == null) {
+            return null;
+        }
+        int seconds = effect.get(1).getAsInt();
+        ItemSuspiciousStew.addEffect(stew, potion, potion.isInstant() ? seconds : seconds * 20);
+        return stew;
+    }
+
+    // The extra emeralds of an enchanted book; roll is below 5 + level * 10
+    public static int bookCost(int level, int roll) {
+        return 2 + roll + 3 * level;
     }
 
     // As RecipesArmorDyes mixes dyes into undyed leather
@@ -323,34 +343,40 @@ public final class TradeTables {
         return (r << 16) + (g << 8) + b;
     }
 
+    public static String mapName(String destination) {
+        switch (destination) {
+            case "swamp_hut":
+                return "filled_map.explorer_swamp";
+            case "jungle_temple":
+                return "filled_map.explorer_jungle";
+            default:
+                return "filled_map." + destination;
+        }
+    }
+
     @Nullable
     private static ItemStack explorerMap(EntityVillager villager, String destination, int radius) {
         World world = villager.world;
         BlockPos from = new BlockPos(villager);
         BlockPos target;
         MapDecoration.Type icon = MapDecoration.Type.TARGET_X;
-        String name;
         switch (destination) {
             case "monument":
                 target = world.findNearestStructure("Monument", from, true);
                 icon = MapDecoration.Type.MONUMENT;
-                name = "filled_map.monument";
                 break;
             case "mansion":
                 target = world.findNearestStructure("Mansion", from, true);
                 icon = MapDecoration.Type.MANSION;
-                name = "filled_map.mansion";
                 break;
             case "swamp_hut":
                 target = findOnGrid(world, from, SCATTERED_FEATURE_SALT, radius, pos -> world.getBiomeProvider().getBiome(pos) == Biomes.SWAMPLAND);
-                name = "filled_map.explorer_swamp";
                 break;
             case "jungle_temple":
                 target = findOnGrid(world, from, SCATTERED_FEATURE_SALT, radius, pos -> {
                     Biome biome = world.getBiomeProvider().getBiome(pos);
                     return biome == Biomes.JUNGLE || biome == Biomes.JUNGLE_HILLS;
                 });
-                name = "filled_map.explorer_jungle";
                 break;
             default:
                 String type = destination.substring("village_".length());
@@ -364,7 +390,6 @@ public final class TradeTables {
                 // The same biome check as MapGenVillage
                 target = biomes.isEmpty() ? null
                         : findOnGrid(world, from, VILLAGE_SALT, radius, pos -> world.getBiomeProvider().areBiomesViable(pos.getX(), pos.getZ(), 0, biomes));
-                name = "filled_map." + destination;
         }
         if (target == null) {
             return null;
@@ -372,7 +397,7 @@ public final class TradeTables {
         ItemStack map = ItemMap.setupNewMap(world, target.getX(), target.getZ(), (byte) 2, true, true);
         ItemMap.renderBiomePreviewMap(world, map);
         MapData.addTargetDecoration(map, target, "+", icon);
-        map.setTranslatableName(name);
+        map.setTranslatableName(mapName(destination));
         return map;
     }
 

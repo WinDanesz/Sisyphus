@@ -4,6 +4,8 @@ import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.client.gui.GuiGrindstone;
 import com.windanesz.sisyphus.client.gui.GuiSmithing;
+import com.windanesz.sisyphus.entity.living.TradeTables;
+import com.windanesz.sisyphus.entity.living.VillagerLevels;
 import com.windanesz.sisyphus.inventory.*;
 import com.windanesz.sisyphus.item.ArchaeologyLoot;
 import com.windanesz.sisyphus.item.ArmorTrims;
@@ -13,6 +15,7 @@ import com.windanesz.sisyphus.recipe.CookingRecipes;
 import com.windanesz.sisyphus.recipe.SmithingRecipes;
 import com.windanesz.sisyphus.recipe.StonecutterRecipes;
 import com.windanesz.sisyphus.tileentity.TileEntityCampfire;
+import com.windanesz.sisyphus.util.JobSiteIndex;
 import com.windanesz.sisyphus.worldgen.ArchaeologySites;
 import mezz.jei.api.*;
 import mezz.jei.api.ingredients.VanillaTypes;
@@ -31,6 +34,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.BannerPattern;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.oredict.OreDictionary;
 
 import javax.annotation.Nullable;
@@ -109,6 +113,34 @@ public class SBJEIPlugin implements IModPlugin {
             Block block = Block.REGISTRY.getObject(new ResourceLocation(SisyphusBackport.MODID, name));
             if (block != Blocks.AIR) {
                 registry.addRecipeCatalyst(new ItemStack(block), uid);
+            }
+        }
+    }
+
+    private static void addTrading(IModRegistry registry) {
+        for (String job : TradeTables.JOBS) {
+            List<TradingRecipe> recipes = new ArrayList<>();
+            TradeTables.Level[] levels = TradeTables.tables().get(job);
+            for (int i = 0; i < levels.length; i++) {
+                for (TradeTables.Trade trade : levels[i].trades) {
+                    TradingRecipe recipe = TradingRecipe.of(trade, i + 1);
+                    if (recipe != null) {
+                        recipes.add(recipe);
+                    }
+                }
+            }
+            String uid = TradingCategory.uid(job);
+            registry.handleRecipes(TradingRecipe.class, recipe -> recipe, uid);
+            registry.addRecipes(recipes, uid);
+            for (Block block : JobSiteIndex.blocksFor(job)) {
+                ItemStack stack = new ItemStack(block);
+                // Brewing stands and cauldrons are placed by items that aren't ItemBlocks
+                if (stack.isEmpty()) {
+                    stack = block.getItem(null, BlockPos.ORIGIN, block.getDefaultState());
+                }
+                if (!stack.isEmpty()) {
+                    registry.addRecipeCatalyst(stack, uid);
+                }
             }
         }
     }
@@ -283,6 +315,11 @@ public class SBJEIPlugin implements IModPlugin {
         if (Settings.isContentEnabled("archaeology")) {
             registry.addRecipeCategories(new BrushingCategory(gui));
         }
+        if (VillagerLevels.enabled()) {
+            for (String job : TradeTables.JOBS) {
+                registry.addRecipeCategories(new TradingCategory(gui, job));
+            }
+        }
     }
 
     @Override
@@ -318,6 +355,9 @@ public class SBJEIPlugin implements IModPlugin {
         }
         if (Settings.isContentEnabled("archaeology")) {
             addBrushing(registry);
+        }
+        if (VillagerLevels.enabled()) {
+            addTrading(registry);
         }
     }
 

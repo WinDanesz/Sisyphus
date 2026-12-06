@@ -25,8 +25,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -87,6 +89,16 @@ public final class JobSiteIndex {
     @Nullable
     public static String jobOf(Block block) {
         return jobBlocks().get(block);
+    }
+
+    public static List<Block> blocksFor(String job) {
+        List<Block> blocks = new ArrayList<>();
+        for (Map.Entry<Block, String> entry : jobBlocks().entrySet()) {
+            if (entry.getValue().equals(job)) {
+                blocks.add(entry.getKey());
+            }
+        }
+        return blocks;
     }
 
     @Nullable
