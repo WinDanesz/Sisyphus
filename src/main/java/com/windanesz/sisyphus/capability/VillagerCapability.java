@@ -7,8 +7,10 @@ import net.minecraft.entity.monster.EntityZombieVillager;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTUtil;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.CapabilityManager;
@@ -35,6 +37,12 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
     @Nullable
     private String type;
     private boolean converted;
+    @Nullable
+    private BlockPos jobSite;
+    private int jobSiteDimension;
+    private long lastRestock;
+    private int restocksToday;
+    private long lastRestockDay;
     // Set by a trade and handled on the villager's next tick, as in vanilla
     @Nullable
     private UUID lastTradedPlayer;
@@ -95,6 +103,44 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.converted = converted;
     }
 
+    @Nullable
+    public BlockPos getJobSite() {
+        return this.jobSite;
+    }
+
+    public int getJobSiteDimension() {
+        return this.jobSiteDimension;
+    }
+
+    public void setJobSite(@Nullable BlockPos jobSite, int dimension) {
+        this.jobSite = jobSite;
+        this.jobSiteDimension = dimension;
+    }
+
+    public long getLastRestock() {
+        return this.lastRestock;
+    }
+
+    public void setLastRestock(long lastRestock) {
+        this.lastRestock = lastRestock;
+    }
+
+    public int getRestocksToday() {
+        return this.restocksToday;
+    }
+
+    public void setRestocksToday(int restocksToday) {
+        this.restocksToday = restocksToday;
+    }
+
+    public long getLastRestockDay() {
+        return this.lastRestockDay;
+    }
+
+    public void setLastRestockDay(long lastRestockDay) {
+        this.lastRestockDay = lastRestockDay;
+    }
+
     public void markTraded(@Nullable UUID player) {
         this.lastTradedPlayer = player;
         this.traded = true;
@@ -120,6 +166,14 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
             compound.setString("Type", this.type);
         }
         compound.setBoolean("Converted", this.converted);
+        if (this.jobSite != null) {
+            NBTTagCompound site = NBTUtil.createPosTag(this.jobSite);
+            site.setInteger("Dimension", this.jobSiteDimension);
+            compound.setTag("JobSite", site);
+        }
+        compound.setLong("LastRestock", this.lastRestock);
+        compound.setInteger("RestocksToday", this.restocksToday);
+        compound.setLong("LastRestockDay", this.lastRestockDay);
         return compound;
     }
 
@@ -129,6 +183,15 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.xp = compound.getInteger("Xp");
         this.type = compound.hasKey("Type") ? compound.getString("Type") : null;
         this.converted = compound.getBoolean("Converted");
+        if (compound.hasKey("JobSite", 10)) {
+            this.jobSite = NBTUtil.getPosFromTag(compound.getCompoundTag("JobSite"));
+            this.jobSiteDimension = compound.getCompoundTag("JobSite").getInteger("Dimension");
+        } else {
+            this.jobSite = null;
+        }
+        this.lastRestock = compound.getLong("LastRestock");
+        this.restocksToday = compound.getInteger("RestocksToday");
+        this.lastRestockDay = compound.getLong("LastRestockDay");
     }
 
     @SubscribeEvent

@@ -187,6 +187,8 @@ public final class ModSounds {
         mobSounds("piglin", "admiring_item", "ambient", "angry", "celebrate", "converted_to_zombified", "death", "hurt", "jealous", "retreat", "step");
         mobSounds("strider", "ambient", "death", "eat", "happy", "hurt", "retreat", "saddle", "step", "step_lava");
         mobSounds("zoglin", "ambient", "angry", "attack", "death", "hurt", "step");
+        mobSounds("villager", "work_armorer", "work_butcher", "work_cartographer", "work_cleric", "work_farmer", "work_fisherman", "work_fletcher",
+                "work_leatherworker", "work_librarian", "work_mason", "work_shepherd", "work_toolsmith", "work_weaponsmith");
 
         // Polished deepslate and the tiles play the deepslate and bricks recordings, set up in sounds.json as in vanilla
         blockSounds("deepslate", "deepslate_bricks", "polished_deepslate", "deepslate_tiles");

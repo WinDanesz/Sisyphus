@@ -2,6 +2,8 @@ package com.windanesz.sisyphus.entity.living;
 
 public interface TradeOffer {
 
+    void sisyphus$resetUses();
+
     int sisyphus$getXp();
 
     void sisyphus$setXp(int xp);

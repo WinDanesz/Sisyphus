@@ -3,11 +3,15 @@ package com.windanesz.sisyphus.entity.living;
 import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.SisyphusBackport;
 import com.windanesz.sisyphus.capability.VillagerCapability;
+import com.windanesz.sisyphus.entity.ai.VillagerAIFindJobSite;
 import com.windanesz.sisyphus.entity.ai.VillagerAIShowTrades;
+import com.windanesz.sisyphus.entity.ai.VillagerAIWorkAtJobSite;
 import com.windanesz.sisyphus.mixin.minecraft.entity.AccessorEntityVillager;
 import com.windanesz.sisyphus.mixin.minecraft.inventory.AccessorContainerMerchant;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketMerchantInfo;
+import com.windanesz.sisyphus.registry.ModSounds;
+import com.windanesz.sisyphus.util.JobSiteIndex;
 import io.netty.buffer.Unpooled;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.passive.EntityVillager;
@@ -15,30 +19,56 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.ContainerMerchant;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.server.SPacketCustomPayload;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerCareer;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 
 import javax.annotation.Nullable;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
 public final class VillagerLevels {
 
     public static final int[] LEVEL_XP = {0, 10, 70, 150, 250};
     public static final int MAX_LEVEL = 5;
+    private static final int RESTOCKS_PER_DAY = 2;
+    private static final Map<String, String[]> JOB_PROFESSIONS = new HashMap<>();
+
+    static {
+        JOB_PROFESSIONS.put("armorer", new String[]{"minecraft:smith", "armor"});
+        JOB_PROFESSIONS.put("butcher", new String[]{"minecraft:butcher", "butcher"});
+        JOB_PROFESSIONS.put("cartographer", new String[]{"minecraft:librarian", "cartographer"});
+        JOB_PROFESSIONS.put("cleric", new String[]{"minecraft:priest", "cleric"});
+        JOB_PROFESSIONS.put("farmer", new String[]{"minecraft:farmer", "farmer"});
+        JOB_PROFESSIONS.put("fisherman", new String[]{"minecraft:farmer", "fisherman"});
+        JOB_PROFESSIONS.put("fletcher", new String[]{"minecraft:farmer", "fletcher"});
+        JOB_PROFESSIONS.put("leatherworker", new String[]{"minecraft:butcher", "leather"});
+        JOB_PROFESSIONS.put("librarian", new String[]{"minecraft:librarian", "librarian"});
+        JOB_PROFESSIONS.put("mason", new String[]{SisyphusBackport.MODID + ":mason", "mason"});
+        JOB_PROFESSIONS.put("shepherd", new String[]{"minecraft:farmer", "shepherd"});
+        JOB_PROFESSIONS.put("toolsmith", new String[]{"minecraft:smith", "tool"});
+        JOB_PROFESSIONS.put("weaponsmith", new String[]{"minecraft:smith", "weapon"});
+        JOB_PROFESSIONS.put("unemployed", new String[]{SisyphusBackport.MODID + ":unemployed", "unemployed"});
+    }
 
     @GameRegistry.ObjectHolder(SisyphusBackport.MODID + ":unemployed")
     public static final VillagerProfession UNEMPLOYED = null;
@@ -79,6 +109,141 @@ public final class VillagerLevels {
                 return "leatherworker";
             default:
                 return career;
+        }
+    }
+
+    public static boolean isEmployed(@Nullable String job) {
+        return job != null && !"unemployed".equals(job) && !"nitwit".equals(job);
+    }
+
+    // A villager that has never traded can still lose or change its job
+    public static boolean isNovice(VillagerCapability data) {
+        return data.getXp() == 0 && data.getLevel() <= 1;
+    }
+
+    public static boolean canTakeJob(String job) {
+        return JOB_PROFESSIONS.containsKey(job) && ForgeRegistries.VILLAGER_PROFESSIONS.containsKey(new ResourceLocation(JOB_PROFESSIONS.get(job)[0]));
+    }
+
+    // Changing the job clears the offers, and a new job starts with its first level's trades
+    public static void setJob(EntityVillager villager, String job) {
+        String[] names = JOB_PROFESSIONS.get(job);
+        if (names == null || !canTakeJob(job)) {
+            return;
+        }
+        VillagerProfession profession = ForgeRegistries.VILLAGER_PROFESSIONS.getValue(new ResourceLocation(names[0]));
+        int career = 0;
+        for (int i = 0; i < 16; i++) {
+            if (profession.getCareer(i).getName().equals(names[1])) {
+                career = i;
+                break;
+            }
+        }
+        AccessorEntityVillager access = (AccessorEntityVillager) villager;
+        villager.setProfession(profession);
+        access.sisyphus$setCareerId(career + 1);
+        access.sisyphus$setBuyingList(new MerchantRecipeList());
+        VillagerCapability data = VillagerCapability.get(villager);
+        if (data != null) {
+            data.setLevel(1);
+            data.setXp(0);
+        }
+        addTrades(villager, 1);
+    }
+
+    public static void playWorkSound(EntityVillager villager, String job) {
+        float pitch = villager.isChild() ? (villager.getRNG().nextFloat() - villager.getRNG().nextFloat()) * 0.2F + 1.5F
+                : (villager.getRNG().nextFloat() - villager.getRNG().nextFloat()) * 0.2F + 1.0F;
+        villager.playSound(ModSounds.event("entity.villager.work_" + job), 1.0F, pitch);
+    }
+
+    public static void restockIfDue(EntityVillager villager, VillagerCapability data) {
+        MerchantRecipeList offers = ((AccessorEntityVillager) villager).sisyphus$getBuyingList();
+        if (offers == null) {
+            return;
+        }
+        long time = villager.world.getTotalWorldTime();
+        long day = villager.world.getWorldTime();
+        boolean newDay = time > data.getLastRestock() + 12000L;
+        if (data.getLastRestockDay() > 0) {
+            newDay |= day / 24000L > data.getLastRestockDay() / 24000L;
+        }
+        data.setLastRestockDay(day);
+        if (newDay) {
+            data.setLastRestock(time);
+            // Catch up on the restocks missed while no one was around
+            int missed = RESTOCKS_PER_DAY - data.getRestocksToday();
+            if (missed > 0) {
+                for (MerchantRecipe offer : offers) {
+                    ((TradeOffer) offer).sisyphus$resetUses();
+                }
+            }
+            for (int i = 0; i < missed; i++) {
+                updateDemand(offers);
+            }
+            data.setRestocksToday(0);
+            refreshTrader(villager);
+        }
+        boolean allowed = data.getRestocksToday() == 0 || data.getRestocksToday() < RESTOCKS_PER_DAY && time > data.getLastRestock() + 2400L;
+        boolean needed = false;
+        for (MerchantRecipe offer : offers) {
+            needed |= offer.getToolUses() > 0;
+        }
+        if (allowed && needed) {
+            updateDemand(offers);
+            for (MerchantRecipe offer : offers) {
+                ((TradeOffer) offer).sisyphus$resetUses();
+            }
+            data.setLastRestock(time);
+            data.setRestocksToday(data.getRestocksToday() + 1);
+            refreshTrader(villager);
+        }
+    }
+
+    private static void updateDemand(MerchantRecipeList offers) {
+        for (MerchantRecipe offer : offers) {
+            TradeOffer trade = (TradeOffer) offer;
+            trade.sisyphus$setDemand(trade.sisyphus$getDemand() + offer.getToolUses() - (offer.getMaxTradeUses() - offer.getToolUses()));
+            updatePrice(offer);
+        }
+    }
+
+    // Written into the first cost's count, so 1.12's trade check and the offer packet both use it
+    public static void updatePrice(MerchantRecipe offer) {
+        TradeOffer trade = (TradeOffer) offer;
+        int base = trade.sisyphus$getBaseCount();
+        if (base <= 0) {
+            return;
+        }
+        ItemStack cost = offer.getItemToBuy();
+        int demand = Math.max(0, MathHelper.floor(base * trade.sisyphus$getDemand() * trade.sisyphus$getPriceMultiplier()));
+        cost.setCount(MathHelper.clamp(base + demand + trade.sisyphus$getSpecialPriceDiff(), 1, cost.getMaxStackSize()));
+    }
+
+    private static void refreshTrader(EntityVillager villager) {
+        if (villager.getCustomer() instanceof EntityPlayerMP) {
+            sendOffers((EntityPlayerMP) villager.getCustomer(), villager);
+        }
+    }
+
+    // A site that lost its block is released, and a novice who loses its site loses its job too
+    private static void checkJobSite(EntityVillager villager, VillagerCapability data) {
+        BlockPos site = data.getJobSite();
+        if (site == null) {
+            return;
+        }
+        JobSiteIndex index = JobSiteIndex.of(villager.world);
+        if (index == null || data.getJobSiteDimension() != villager.dimension || !villager.world.isBlockLoaded(site)) {
+            return;
+        }
+        String job = job(villager);
+        if (job != null && job.equals(index.jobAt(site)) && index.claim(site, villager.getUniqueID())) {
+            return;
+        }
+        index.release(site, villager.getUniqueID());
+        data.setJobSite(null, 0);
+        if (isEmployed(job) && isNovice(data)) {
+            setJob(villager, "unemployed");
         }
     }
 
@@ -221,6 +386,8 @@ public final class VillagerLevels {
         }
         typeOf(data, (EntityVillager) event.getEntity());
         VillagerAIShowTrades.addTo((EntityVillager) event.getEntity());
+        VillagerAIFindJobSite.addTo((EntityVillager) event.getEntity());
+        VillagerAIWorkAtJobSite.addTo((EntityVillager) event.getEntity());
         if (data.isConverted()) {
             return;
         }
@@ -229,7 +396,8 @@ public final class VillagerLevels {
         if (offers != null) {
             int level = Math.max(1, Math.min(MAX_LEVEL, access.sisyphus$getCareerLevel()));
             data.setLevel(level);
-            data.setXp(LEVEL_XP[level - 1]);
+            // Never zero, so it keeps its job like a villager that has traded
+            data.setXp(Math.max(1, LEVEL_XP[level - 1]));
             for (MerchantRecipe offer : offers) {
                 TradeOffer trade = (TradeOffer) offer;
                 trade.sisyphus$setPriceMultiplier(0.05F);
@@ -245,8 +413,23 @@ public final class VillagerLevels {
             return;
         }
         VillagerCapability data = VillagerCapability.get(event.getEntityLiving());
-        if (data != null && data.takeTraded()) {
+        if (data == null) {
+            return;
+        }
+        if (data.takeTraded()) {
             event.getEntityLiving().world.setEntityState(event.getEntityLiving(), (byte) 14);
+        }
+        if (event.getEntityLiving().ticksExisted % 20 == 0) {
+            checkJobSite((EntityVillager) event.getEntityLiving(), data);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        VillagerCapability data = event.getEntityLiving().world.isRemote ? null : VillagerCapability.get(event.getEntityLiving());
+        JobSiteIndex index = JobSiteIndex.of(event.getEntityLiving().world);
+        if (data != null && data.getJobSite() != null && index != null) {
+            index.release(data.getJobSite(), event.getEntityLiving().getUniqueID());
         }
     }
 }

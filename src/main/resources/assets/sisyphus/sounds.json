@@ -9185,5 +9185,163 @@
             }
         ],
         "subtitle": "subtitles.item.bundle.remove_one"
+    },
+    "entity.villager.work_armorer": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/blastfurnace/blastfurnace1",
+            "sisyphus:block/blastfurnace/blastfurnace2",
+            "sisyphus:block/blastfurnace/blastfurnace3",
+            "sisyphus:block/blastfurnace/blastfurnace4",
+            "sisyphus:block/blastfurnace/blastfurnace5"
+        ],
+        "subtitle": "subtitles.entity.villager.work_armorer"
+    },
+    "entity.villager.work_butcher": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/smoker/smoker1",
+            "sisyphus:block/smoker/smoker2",
+            "sisyphus:block/smoker/smoker3",
+            "sisyphus:block/smoker/smoker4",
+            "sisyphus:block/smoker/smoker5"
+        ],
+        "subtitle": "subtitles.entity.villager.work_butcher"
+    },
+    "entity.villager.work_cartographer": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:ui/cartography_table/drawmap1",
+            "sisyphus:ui/cartography_table/drawmap2",
+            "sisyphus:ui/cartography_table/drawmap3"
+        ],
+        "subtitle": "subtitles.entity.villager.work_cartographer"
+    },
+    "entity.villager.work_cleric": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/brewing_stand/brew1",
+            "sisyphus:block/brewing_stand/brew2"
+        ],
+        "subtitle": "subtitles.entity.villager.work_cleric"
+    },
+    "entity.villager.work_farmer": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/composter/fill_success1",
+            "sisyphus:block/composter/fill_success2",
+            "sisyphus:block/composter/fill_success3",
+            "sisyphus:block/composter/fill_success4"
+        ],
+        "subtitle": "subtitles.entity.villager.work_farmer"
+    },
+    "entity.villager.work_fisherman": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/barrel/open1",
+            "sisyphus:block/barrel/open2"
+        ],
+        "subtitle": "subtitles.entity.villager.work_fisherman"
+    },
+    "entity.villager.work_fletcher": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/fletching_table/fletching_table1",
+            "sisyphus:block/fletching_table/fletching_table2"
+        ],
+        "subtitle": "subtitles.entity.villager.work_fletcher"
+    },
+    "entity.villager.work_leatherworker": {
+        "category": "neutral",
+        "sounds": [
+            {
+                "name": "sisyphus:block/cauldron/dye1",
+                "volume": 0.9
+            },
+            {
+                "name": "sisyphus:block/cauldron/dye2",
+                "volume": 0.9
+            },
+            {
+                "name": "sisyphus:block/cauldron/dye3",
+                "volume": 0.9
+            }
+        ],
+        "subtitle": "subtitles.entity.villager.work_leatherworker"
+    },
+    "entity.villager.work_librarian": {
+        "category": "neutral",
+        "sounds": [
+            {
+                "name": "sisyphus:item/book/open_flip1",
+                "volume": 2.0
+            },
+            {
+                "name": "sisyphus:item/book/open_flip2",
+                "volume": 2.0
+            },
+            {
+                "name": "sisyphus:item/book/open_flip3",
+                "volume": 2.0
+            }
+        ],
+        "subtitle": "subtitles.entity.villager.work_librarian"
+    },
+    "entity.villager.work_mason": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:ui/stonecutter/cut1",
+            {
+                "name": "sisyphus:ui/stonecutter/cut1",
+                "pitch": 0.92
+            },
+            "sisyphus:ui/stonecutter/cut2",
+            {
+                "name": "sisyphus:ui/stonecutter/cut2",
+                "pitch": 0.92
+            }
+        ],
+        "subtitle": "subtitles.entity.villager.work_mason"
+    },
+    "entity.villager.work_shepherd": {
+        "category": "neutral",
+        "sounds": [
+            {
+                "name": "sisyphus:ui/loom/take_result1",
+                "volume": 0.5
+            },
+            {
+                "name": "sisyphus:ui/loom/take_result2",
+                "volume": 0.5
+            }
+        ],
+        "subtitle": "subtitles.entity.villager.work_shepherd"
+    },
+    "entity.villager.work_toolsmith": {
+        "category": "neutral",
+        "sounds": [
+            "sisyphus:block/smithing_table/smithing_table1",
+            "sisyphus:block/smithing_table/smithing_table2",
+            "sisyphus:block/smithing_table/smithing_table3"
+        ],
+        "subtitle": "subtitles.entity.villager.work_toolsmith"
+    },
+    "entity.villager.work_weaponsmith": {
+        "category": "neutral",
+        "sounds": [
+            {
+                "name": "sisyphus:block/grindstone/grindstone1",
+                "volume": 0.5
+            },
+            {
+                "name": "sisyphus:block/grindstone/grindstone2",
+                "volume": 0.5
+            },
+            {
+                "name": "sisyphus:block/grindstone/grindstone3",
+                "volume": 0.5
+            }
+        ],
+        "subtitle": "subtitles.entity.villager.work_weaponsmith"
     }
 }

@@ -4,6 +4,7 @@ import com.windanesz.sisyphus.entity.living.TradeOffer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.village.MerchantRecipe;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -12,6 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MerchantRecipe.class)
 public abstract class MixinMerchantRecipe implements TradeOffer {
+
+    @Shadow
+    private int toolUses;
 
     @Unique
     private int sisyphus$xp = 1;
@@ -39,6 +43,11 @@ public abstract class MixinMerchantRecipe implements TradeOffer {
         compound.setFloat("priceMultiplier", this.sisyphus$priceMultiplier);
         compound.setInteger("demand", this.sisyphus$demand);
         compound.setInteger("baseCount", this.sisyphus$baseCount);
+    }
+
+    @Override
+    public void sisyphus$resetUses() {
+        this.toolUses = 0;
     }
 
     @Override
