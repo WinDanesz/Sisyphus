@@ -59,15 +59,15 @@ public class LayerVillagerOutfit<T extends EntityLiving> implements LayerRendere
         String professionHat = job == null ? "none" : this.hat(this.texture("profession", job));
         boolean typeHatVisible = "none".equals(professionHat) || "partial".equals(professionHat) && !"full".equals(typeHat);
         head.showModel = typeHatVisible;
-        this.renderPass(entity, this.texture(entity.isChild() ? "baby" : "type", type), limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+        this.renderPass(1, entity, this.texture(entity.isChild() ? "baby" : "type", type), limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
         head.showModel = true;
         if (job == null || "unemployed".equals(job) || entity.isChild()) {
             return;
         }
-        this.renderPass(entity, this.texture("profession", job), limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+        this.renderPass(2, entity, this.texture("profession", job), limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
         if (!"nitwit".equals(job)) {
             String badge = BADGES[MathHelper.clamp(data.getLevel(), 1, BADGES.length) - 1];
-            this.renderPass(entity, this.texture("profession_level", badge), limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+            this.renderPass(3, entity, this.texture("profession_level", badge), limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
         }
     }
 
@@ -79,11 +79,16 @@ public class LayerVillagerOutfit<T extends EntityLiving> implements LayerRendere
         return model instanceof ModelBiped ? ((ModelBiped) model).bipedHead : null;
     }
 
-    private void renderPass(T entity, ResourceLocation texture, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch,
-                            float scale) {
+    private void renderPass(int pass, T entity, ResourceLocation texture, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
+                            float headPitch, float scale) {
         this.renderer.bindTexture(texture);
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        // Each pass redraws the same faces, and some drivers don't give them the exact same depth, so the rotated arms z-fight without this
+        GlStateManager.enablePolygonOffset();
+        GlStateManager.doPolygonOffset(-pass, -pass);
         this.renderer.getMainModel().render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+        GlStateManager.doPolygonOffset(0.0F, 0.0F);
+        GlStateManager.disablePolygonOffset();
     }
 
     private ResourceLocation texture(String kind, String name) {
