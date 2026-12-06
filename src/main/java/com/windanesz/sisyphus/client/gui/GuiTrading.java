@@ -6,6 +6,7 @@ import com.windanesz.sisyphus.entity.living.VillagerLevels;
 import com.windanesz.sisyphus.mixin.minecraft.client.AccessorGuiMerchant;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketSelectTrade;
+import com.windanesz.sisyphus.packet.PacketTradeWildcards;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.Gui;
@@ -20,6 +21,7 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.ContainerMerchant;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
@@ -36,6 +38,9 @@ import org.lwjgl.input.Mouse;
 
 import javax.annotation.Nullable;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Mod.EventBusSubscriber(value = Side.CLIENT, modid = SisyphusBackport.MODID)
 public class GuiTrading extends GuiMerchant {
@@ -65,6 +70,11 @@ public class GuiTrading extends GuiMerchant {
     private static final int SCROLL_BAR_HEIGHT = 139;
     private static final int LABEL_COLOR = 0x404040;
 
+    // Arrives before the screen opens
+    private static int wildcardWindowId = -1;
+    private static byte[] wildcards = new byte[0];
+
+    private final Map<Item, List<ItemStack>> variants = new HashMap<>();
     private int selectedIndex;
     private boolean hasSelectedTrade;
     private int scrollOff;
@@ -98,6 +108,25 @@ public class GuiTrading extends GuiMerchant {
         Slot slot = this.inventorySlots.inventorySlots.get(index);
         slot.xPos = x;
         slot.yPos = y;
+    }
+
+    public static void setWildcards(int windowId, byte[] flags) {
+        wildcardWindowId = windowId;
+        wildcards = flags;
+    }
+
+    // A price that takes any metadata cycles through the item's variants, as JEI shows them
+    private ItemStack shownCost(ItemStack cost, int index, int flag) {
+        if (this.inventorySlots.windowId != wildcardWindowId || index >= wildcards.length || (wildcards[index] & flag) == 0) {
+            return cost;
+        }
+        List<ItemStack> list = this.variants.computeIfAbsent(cost.getItem(), PacketTradeWildcards::variants);
+        if (list.size() < 2) {
+            return cost;
+        }
+        ItemStack shown = list.get((int) (Minecraft.getSystemTime() / 1000L % list.size())).copy();
+        shown.setCount(cost.getCount());
+        return shown;
     }
 
     public void setMerchantInfo(int level, int xp, boolean showProgressBar, boolean canRestock, int[] baseCounts, int[] offerXp) {
@@ -261,7 +290,7 @@ public class GuiTrading extends GuiMerchant {
     }
 
     private void drawRowItems(MerchantRecipe recipe, int index, int x, int y) {
-        ItemStack costA = recipe.getItemToBuy();
+        ItemStack costA = this.shownCost(recipe.getItemToBuy(), index, PacketTradeWildcards.FIRST_COST);
         int baseCount = index < this.baseCounts.length ? this.baseCounts[index] : 0;
         this.itemRender.renderItemAndEffectIntoGUI(costA, x + 5, y);
         if (baseCount <= 0 || baseCount == costA.getCount()) {
@@ -274,8 +303,9 @@ public class GuiTrading extends GuiMerchant {
             this.drawSprite(DISCOUNT_STRIKETHROUGH, x + 5 + 7, y + 12, 9, 2, 300);
         }
         if (recipe.hasSecondItemToBuy()) {
-            this.itemRender.renderItemAndEffectIntoGUI(recipe.getSecondItemToBuy(), x + 35, y);
-            this.itemRender.renderItemOverlays(this.fontRenderer, recipe.getSecondItemToBuy(), x + 35, y);
+            ItemStack costB = this.shownCost(recipe.getSecondItemToBuy(), index, PacketTradeWildcards.SECOND_COST);
+            this.itemRender.renderItemAndEffectIntoGUI(costB, x + 35, y);
+            this.itemRender.renderItemOverlays(this.fontRenderer, costB, x + 35, y);
         }
         this.drawSprite(recipe.isRecipeDisabled() ? TRADE_ARROW_OUT_OF_STOCK : TRADE_ARROW, x + 55, y + 3, 10, 9, 0);
         this.itemRender.renderItemAndEffectIntoGUI(recipe.getItemToSell(), x + 68, y);
@@ -366,10 +396,10 @@ public class GuiTrading extends GuiMerchant {
             if (isRow(button) && button.visible && button.isMouseOver() && index < recipes.size()) {
                 MerchantRecipe recipe = recipes.get(index);
                 if (mouseX < button.x + 20) {
-                    this.renderToolTip(recipe.getItemToBuy(), mouseX, mouseY);
+                    this.renderToolTip(this.shownCost(recipe.getItemToBuy(), index, PacketTradeWildcards.FIRST_COST), mouseX, mouseY);
                 } else if (mouseX < button.x + 50 && mouseX > button.x + 30) {
                     if (recipe.hasSecondItemToBuy()) {
-                        this.renderToolTip(recipe.getSecondItemToBuy(), mouseX, mouseY);
+                        this.renderToolTip(this.shownCost(recipe.getSecondItemToBuy(), index, PacketTradeWildcards.SECOND_COST), mouseX, mouseY);
                     }
                 } else if (mouseX > button.x + 65) {
                     this.renderToolTip(recipe.getItemToSell(), mouseX, mouseY);

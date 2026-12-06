@@ -22,6 +22,7 @@ import com.windanesz.sisyphus.packet.PacketHangingSignEditor;
 import com.windanesz.sisyphus.packet.PacketMerchantInfo;
 import com.windanesz.sisyphus.packet.PacketMinecartSteps;
 import com.windanesz.sisyphus.packet.PacketServerSettings;
+import com.windanesz.sisyphus.packet.PacketTradeWildcards;
 import com.windanesz.sisyphus.packet.PacketVillagerAppearance;
 import com.windanesz.sisyphus.packet.ServerSettings;
 import com.windanesz.sisyphus.registry.ModBlocks;
@@ -126,6 +127,11 @@ public class ClientProxy extends CommonProxy {
                         message.offerXp);
             }
         });
+    }
+
+    @Override
+    public void handleTradeWildcardsPacket(PacketTradeWildcards.Message message) {
+        Minecraft.getMinecraft().addScheduledTask(() -> GuiTrading.setWildcards(message.windowId, message.flags));
     }
 
     @Override

@@ -10,6 +10,7 @@ import com.windanesz.sisyphus.mixin.minecraft.entity.AccessorEntityVillager;
 import com.windanesz.sisyphus.mixin.minecraft.inventory.AccessorContainerMerchant;
 import com.windanesz.sisyphus.packet.ModPacketHandler;
 import com.windanesz.sisyphus.packet.PacketMerchantInfo;
+import com.windanesz.sisyphus.packet.PacketTradeWildcards;
 import com.windanesz.sisyphus.registry.ModSounds;
 import com.windanesz.sisyphus.util.JobSiteIndex;
 import io.netty.buffer.Unpooled;
@@ -367,6 +368,7 @@ public final class VillagerLevels {
             buffer.writeInt(player.openContainer.windowId);
             offers.writeToBuf(buffer);
             player.connection.sendPacket(new SPacketCustomPayload("MC|TrList", buffer));
+            PacketTradeWildcards.send(player, (ContainerMerchant) player.openContainer);
         }
         sendInfo(player, villager);
     }
