@@ -50,6 +50,9 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
     private final Map<UUID, int[]> gossips = new HashMap<>();
     private long lastGossipDecay;
     private long lastGossipTime;
+    // A zombie villager's offers and career, kept for when it is cured
+    @Nullable
+    private NBTTagCompound trades;
     // Set by a trade and handled on the villager's next tick, as in vanilla
     @Nullable
     private UUID lastTradedPlayer;
@@ -169,6 +172,15 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         this.lastGossipTime = lastGossipTime;
     }
 
+    @Nullable
+    public NBTTagCompound getTrades() {
+        return this.trades;
+    }
+
+    public void setTrades(@Nullable NBTTagCompound trades) {
+        this.trades = trades;
+    }
+
     public void markTraded(@Nullable UUID player) {
         this.lastTradedPlayer = player;
         this.traded = true;
@@ -216,6 +228,9 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
         }
         compound.setTag("Gossips", gossips);
         compound.setLong("LastGossipDecay", this.lastGossipDecay);
+        if (this.trades != null) {
+            compound.setTag("Trades", this.trades);
+        }
         return compound;
     }
 
@@ -245,6 +260,7 @@ public class VillagerCapability implements INBTSerializable<NBTTagCompound> {
             }
         }
         this.lastGossipDecay = compound.getLong("LastGossipDecay");
+        this.trades = compound.hasKey("Trades", 10) ? compound.getCompoundTag("Trades") : null;
     }
 
     @SubscribeEvent

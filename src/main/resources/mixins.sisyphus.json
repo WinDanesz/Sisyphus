@@ -29,6 +29,8 @@
         "minecraft.entity.MixinEntityMinecartTNT",
         "minecraft.entity.MixinEntitySlime",
         "minecraft.entity.MixinEntityVillager",
+        "minecraft.entity.MixinEntityZombie",
+        "minecraft.entity.MixinEntityZombieVillager",
         "minecraft.inventory.AccessorContainer",
         "minecraft.inventory.AccessorContainerMerchant",
         "minecraft.inventory.MixinContainer",

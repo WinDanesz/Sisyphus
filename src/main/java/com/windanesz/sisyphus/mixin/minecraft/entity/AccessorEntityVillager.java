@@ -17,6 +17,9 @@ public interface AccessorEntityVillager {
     @Accessor("careerLevel")
     int sisyphus$getCareerLevel();
 
+    @Accessor("careerLevel")
+    void sisyphus$setCareerLevel(int careerLevel);
+
     @Accessor("buyingList")
     MerchantRecipeList sisyphus$getBuyingList();
 

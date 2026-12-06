@@ -14,12 +14,14 @@ import com.windanesz.sisyphus.registry.ModSounds;
 import com.windanesz.sisyphus.util.JobSiteIndex;
 import io.netty.buffer.Unpooled;
 import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.monster.EntityZombieVillager;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.ContainerMerchant;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.server.SPacketCustomPayload;
 import net.minecraft.potion.PotionEffect;
@@ -44,6 +46,7 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = SisyphusBackport.MODID)
 public final class VillagerLevels {
@@ -373,6 +376,53 @@ public final class VillagerLevels {
 
     private static boolean isTradingWith(EntityPlayerMP player, EntityVillager villager) {
         return player.openContainer instanceof ContainerMerchant && ((AccessorContainerMerchant) player.openContainer).sisyphus$getMerchant() == villager;
+    }
+
+    // Its job site is forgotten, as in vanilla
+    public static void infect(EntityVillager villager, EntityZombieVillager zombie) {
+        VillagerCapability from = VillagerCapability.get(villager);
+        VillagerCapability to = VillagerCapability.get(zombie);
+        if (from == null || to == null) {
+            return;
+        }
+        to.deserializeNBT(from.serializeNBT());
+        to.setJobSite(null, 0);
+        zombie.setForgeProfession(villager.getProfessionForge());
+        AccessorEntityVillager access = (AccessorEntityVillager) villager;
+        NBTTagCompound trades = new NBTTagCompound();
+        if (access.sisyphus$getBuyingList() != null) {
+            trades.setTag("Offers", access.sisyphus$getBuyingList().getRecipiesAsTags());
+        }
+        trades.setInteger("Career", access.sisyphus$getCareerId());
+        trades.setInteger("CareerLevel", access.sisyphus$getCareerLevel());
+        to.setTrades(trades);
+    }
+
+    public static void cure(EntityZombieVillager zombie, EntityVillager villager, @Nullable UUID player) {
+        VillagerCapability from = VillagerCapability.get(zombie);
+        VillagerCapability to = VillagerCapability.get(villager);
+        if (from == null || to == null) {
+            return;
+        }
+        NBTTagCompound trades = from.getTrades();
+        if (trades != null) {
+            to.deserializeNBT(from.serializeNBT());
+            to.setTrades(null);
+            to.setConverted(true);
+            AccessorEntityVillager access = (AccessorEntityVillager) villager;
+            access.sisyphus$setCareerId(trades.getInteger("Career"));
+            access.sisyphus$setCareerLevel(trades.getInteger("CareerLevel"));
+            if (trades.hasKey("Offers", 10)) {
+                access.sisyphus$setBuyingList(new MerchantRecipeList(trades.getCompoundTag("Offers")));
+            }
+            // It may have been killed while someone was trading with it
+            VillagerReputation.updatePrices(villager, null);
+        } else if (from.getType() != null) {
+            to.setType(from.getType());
+        }
+        if (player != null) {
+            VillagerReputation.onCured(villager, player);
+        }
     }
 
     // A villager from before this feature keeps its trades and gets the level its career had reached
