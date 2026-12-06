@@ -126,7 +126,13 @@ public final class VillagerReputation {
         int reputation = player == null || !enabled() ? 0 : reputation(data, player.getUniqueID());
         for (MerchantRecipe offer : offers) {
             TradeOffer trade = (TradeOffer) offer;
-            trade.sisyphus$setSpecialPriceDiff(-MathHelper.floor(reputation * trade.sisyphus$getPriceMultiplier()));
+            int diff = -MathHelper.floor(reputation * trade.sisyphus$getPriceMultiplier());
+            int maxDiscount = Settings.gameplay.villagers.maxReputationDiscount;
+            // Left alone at 100, where vanilla lets a discount also cancel out demand
+            if (diff < 0 && maxDiscount < 100) {
+                diff = Math.max(diff, -MathHelper.floor(trade.sisyphus$getBaseCount() * maxDiscount / 100.0F));
+            }
+            trade.sisyphus$setSpecialPriceDiff(diff);
             VillagerLevels.updatePrice(offer);
         }
     }

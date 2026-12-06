@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.windanesz.sisyphus.SisyphusBackport;
+import com.windanesz.sisyphus.Settings;
 import com.windanesz.sisyphus.capability.VillagerCapability;
 import com.windanesz.sisyphus.item.ItemLeatherHorseArmor;
 import com.windanesz.sisyphus.item.ItemSuspiciousStew;
@@ -31,12 +32,16 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.structure.MapGenVillage;
 import net.minecraft.world.storage.MapData;
 import net.minecraft.world.storage.MapDecoration;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import javax.annotation.Nullable;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -92,7 +97,7 @@ public final class TradeTables {
         List<Enchantment> tradeable = new ArrayList<>();
         for (Enchantment enchantment : ForgeRegistries.ENCHANTMENTS.getValuesCollection()) {
             // Other mods turn this off for enchantments that must never be on a book, such as Wizardry's imbuements
-            if (!enchantment.isAllowedOnBooks()) {
+            if (!enchantment.isAllowedOnBooks() || isBlacklisted(enchantment)) {
                 continue;
             }
             if (!enchantment.isTreasureEnchantment() || TRADEABLE_TREASURE.contains(String.valueOf(enchantment.getRegistryName()))) {
@@ -100,6 +105,16 @@ public final class TradeTables {
             }
         }
         return tradeable;
+    }
+
+    public static boolean isBlacklisted(Enchantment enchantment) {
+        String name = String.valueOf(enchantment.getRegistryName());
+        for (String entry : Settings.gameplay.villagers.enchantmentBlacklist) {
+            if (name.equals(entry.trim())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static List<PotionType> tradeablePotions() {
@@ -118,13 +133,27 @@ public final class TradeTables {
             for (String job : JOBS) {
                 Level[] levels = new Level[VillagerLevels.MAX_LEVEL];
                 for (int i = 0; i < levels.length; i++) {
-                    levels[i] = new Level(read("/assets/" + SisyphusBackport.MODID + "/villager_trades/" + job + "/level_" + (i + 1) + ".json"));
+                    levels[i] = load(job, i + 1);
                 }
                 loaded.put(job, levels);
             }
             tables = loaded;
         }
         return tables;
+    }
+
+    // A pack's own table in the config folder wins; a broken one is logged and the built-in table used instead
+    private static Level load(String job, int level) {
+        String name = job + "/level_" + level + ".json";
+        File custom = new File(Loader.instance().getConfigDir(), "sisyphus/villager_trades/" + name);
+        if (custom.isFile()) {
+            try (Reader reader = new InputStreamReader(new FileInputStream(custom), StandardCharsets.UTF_8)) {
+                return new Level(new JsonParser().parse(reader).getAsJsonObject());
+            } catch (IOException | RuntimeException e) {
+                SisyphusBackport.logger.error("Could not read {}, using the built-in trades", custom, e);
+            }
+        }
+        return new Level(read("/assets/" + SisyphusBackport.MODID + "/villager_trades/" + name));
     }
 
     private static JsonObject read(String path) {
@@ -258,6 +287,10 @@ public final class TradeTables {
             int min = range.get(0).getAsInt();
             int levels = min + rand.nextInt(range.get(1).getAsInt() - min + 1);
             ItemStack enchanted = EnchantmentHelper.addRandomEnchantment(rand, result, levels, false);
+            Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(enchanted);
+            if (enchantments.keySet().removeIf(TradeTables::isBlacklisted)) {
+                EnchantmentHelper.setEnchantments(enchantments, enchanted);
+            }
             if (!enchanted.isItemEnchanted()) {
                 return null;
             }

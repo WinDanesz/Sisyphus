@@ -1843,16 +1843,38 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:villagers.enable_trading_screen")
         public boolean enableTradingScreen = true;
 
-        @Config.Comment("Villagers take jobs from job site blocks, level up by trading and restock at their job site, as in 1.14. Existing villagers keep their trades but need a job site block to restock. Requires a game restart. Default: true")
+        @Config.Comment("Villagers take jobs from job site blocks, level up by trading and restock at their job site, as in 1.14. Existing villagers keep their trades but need a job site block to restock. A table in config/sisyphus/villager_trades/<job>/level_<1-5>.json replaces the built-in one. Requires a game restart. Default: true")
         @Config.Name("Villager Levels and Jobs")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:villagers.enable_levels")
         public boolean enableLevels = true;
 
+        @Config.Comment("How many times a day a villager can restock at its job site. 0 means trades never come back once used up. Default: 2")
+        @Config.Name("Restocks per Day")
+        @Config.RangeInt(min = 0, max = 10)
+        @Config.LangKey("settings.sisyphus:villagers.restocks_per_day")
+        public int restocksPerDay = 2;
+
+        @Config.Comment("Prices go up on trades that keep selling out and come back down when they don't. Default: true")
+        @Config.Name("Prices Rise with Demand")
+        @Config.LangKey("settings.sisyphus:villagers.enable_demand")
+        public boolean enableDemand = true;
+
         @Config.Comment("Villagers remember players: trading lowers prices a little, curing a zombie villager lowers them a lot, and hurting or killing villagers raises them. Villagers share what they know. Needs Villager Levels and Jobs. Default: true")
         @Config.Name("Villager Reputation")
         @Config.LangKey("settings.sisyphus:villagers.enable_reputation")
         public boolean enableReputation = true;
+
+        @Config.Comment("The most good reputation can take off a price, in percent. Lower it to stop curing zombie villagers from bringing trades down to one emerald. Default: 100")
+        @Config.Name("Max Reputation Discount")
+        @Config.RangeInt(min = 0, max = 100)
+        @Config.LangKey("settings.sisyphus:villagers.max_reputation_discount")
+        public int maxReputationDiscount = 100;
+
+        @Config.Comment("Enchantments villagers never sell, on books or tools, such as minecraft:mending. Default: none")
+        @Config.Name("Enchantments Villagers Don't Sell")
+        @Config.LangKey("settings.sisyphus:villagers.enchantment_blacklist")
+        public String[] enchantmentBlacklist = new String[0];
 
         @Config.Comment("Villagers and zombie villagers dress for their biome and profession, wear a badge for their level, and use the new baby models. Requires a game restart. Default: true")
         @Config.Name("Villager Outfits")

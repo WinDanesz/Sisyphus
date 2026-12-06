@@ -57,7 +57,6 @@ public final class VillagerLevels {
 
     public static final int[] LEVEL_XP = {0, 10, 70, 150, 250};
     public static final int MAX_LEVEL = 5;
-    private static final int RESTOCKS_PER_DAY = 2;
     private static final Map<String, String[]> JOB_PROFESSIONS = new HashMap<>();
 
     static {
@@ -191,10 +190,11 @@ public final class VillagerLevels {
             newDay |= day / 24000L > data.getLastRestockDay() / 24000L;
         }
         data.setLastRestockDay(day);
+        int perDay = Settings.gameplay.villagers.restocksPerDay;
         if (newDay) {
             data.setLastRestock(time);
             // Catch up on the restocks missed while no one was around
-            int missed = RESTOCKS_PER_DAY - data.getRestocksToday();
+            int missed = perDay - data.getRestocksToday();
             if (missed > 0) {
                 for (MerchantRecipe offer : offers) {
                     ((TradeOffer) offer).sisyphus$resetUses();
@@ -206,7 +206,7 @@ public final class VillagerLevels {
             data.setRestocksToday(0);
             refreshTrader(villager);
         }
-        boolean allowed = data.getRestocksToday() == 0 || data.getRestocksToday() < RESTOCKS_PER_DAY && time > data.getLastRestock() + 2400L;
+        boolean allowed = data.getRestocksToday() < perDay && (data.getRestocksToday() == 0 || time > data.getLastRestock() + 2400L);
         boolean needed = false;
         for (MerchantRecipe offer : offers) {
             needed |= offer.getToolUses() > 0;
@@ -238,7 +238,8 @@ public final class VillagerLevels {
             return;
         }
         ItemStack cost = offer.getItemToBuy();
-        int demand = Math.max(0, MathHelper.floor(base * trade.sisyphus$getDemand() * trade.sisyphus$getPriceMultiplier()));
+        int demand = !Settings.gameplay.villagers.enableDemand ? 0
+                : Math.max(0, MathHelper.floor(base * trade.sisyphus$getDemand() * trade.sisyphus$getPriceMultiplier()));
         cost.setCount(MathHelper.clamp(base + demand + trade.sisyphus$getSpecialPriceDiff(), 1, cost.getMaxStackSize()));
     }
 
