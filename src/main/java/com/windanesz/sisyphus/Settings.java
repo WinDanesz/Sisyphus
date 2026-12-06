@@ -510,7 +510,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:building_blocks.enable_brittle_ice")
         public boolean enableBrittleIce = true;
 
-        @Config.Comment("Adds 1.17 powder snow, its bucket and cauldron. You sink in, slow down and freeze unless you wear leather armor, and leather boots let you walk on and climb it. It cancels fall damage. Zombies, husks and skeletons stuck in it turn into frostbites, zombies and strays respectively. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.17 powder snow, its bucket and cauldron. You sink in it and freeze unless you wear leather armor, and leather boots let you walk on it. Requires a game restart. Default: true")
         @Config.Name("Powder Snow")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:building_blocks.enable_powder_snow")
@@ -1079,7 +1079,7 @@ public class Settings {
 
     public static class WorldGeneration {
 
-        @Config.Comment("Places the 1.14 workstations in new villages: lectern and cartography table in the library, blast furnace, smithing table and grindstone at the blacksmith, smoker at the butcher, loom and barrel in the big house, fletching table and stonecutter in small huts, a composter at each field and a bell in the well. Each needs its block to be on. Default: true")
+        @Config.Comment("Places the 1.14 workstations and a bell in new villages. Each needs its block to be on. Default: true")
         @Config.Name("Workstations in Villages")
         @Config.LangKey("settings.sisyphus:world_generation.enable_village_workstations")
         public boolean enableVillageWorkstations = true;
@@ -1259,7 +1259,7 @@ public class Settings {
 
     public static class RuinedPortals {
 
-        @Config.Comment("Generates 1.16 ruined portals: broken obsidian and crying obsidian frames on netherrack, with a gold chest. They vary by biome: half buried in deserts, overgrown in jungles, sunk in oceans and swamps, deep in mountains or underground, and blackstone in the Nether. Off when Unseen's Nether Backport is installed, unless Yield to Unseen's Nether Backport is off. Default: true")
+        @Config.Comment("Generates 1.16 ruined portals with a gold chest, looking different in each biome. Off when Unseen's Nether Backport is installed, unless Yield to Unseen's Nether Backport is off. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:ruined_portals.enabled")
         public boolean enabled = true;
@@ -1375,7 +1375,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:fossils.deep_rarity")
         public int deepRarity = 64;
 
-        @Config.Comment("Lowest Y a deep diamond fossil aims for. It's buried 15 to 24 blocks below that, but never within 10 blocks of bedrock. Like Lowest Height, it counts from the old world bottom, so at a Terrain Shift of 64 the default -64 is y 0. In unraised worlds the defaults are below the world, so there are no diamond fossils. Default: -64")
+        @Config.Comment("Lowest Y for deep diamond fossils, counted from the old world bottom like Lowest Height (-64 is y 0 at a Terrain Shift of 64). Unraised worlds have no diamond fossils at the default. Default: -64")
         @Config.Name("Deep Lowest Height")
         @Config.RangeInt(min = -64, max = 512)
         @Config.LangKey("settings.sisyphus:fossils.deep_min_height")
@@ -1599,7 +1599,7 @@ public class Settings {
 
     public static class LushCaves {
 
-        @Config.Comment("Generates lush caves in the Overworld: zones about a hundred blocks across, roughly one fourteenth of the world, with big caves covered in moss, cave vines, spore blossoms, azaleas, pools and dripleaf, and rooted azalea trees. Their caves use the Lush Caves biome. Each part needs its content to be on. Default: true")
+        @Config.Comment("Generates 1.17 lush caves in the Overworld: moss-covered caves with cave vines, spore blossoms, dripleaf and azaleas. Each part needs its content to be on. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:lush_caves.enabled")
         public boolean enabled = true;
@@ -1753,7 +1753,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:gameplay.enable_enchanting_table_light")
         public boolean enableEnchantingTableLight = true;
 
-        @Config.Comment("Adds 1.13 bubble columns: water sources over soul sand push things up and over magma blocks pull them down, boats on top rock and then get launched or sunk, and columns refill air. Magma no longer dries up water above it. Needs MixinBooter or FermiumBooter. Existing water becomes a column once a neighboring block changes. Requires a game restart. Default: true")
+        @Config.Comment("Adds 1.13 bubble columns over soul sand and magma blocks, which push things up or pull them down and refill air. Needs MixinBooter or FermiumBooter. Requires a game restart. Default: true")
         @Config.Name("Bubble Columns")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:gameplay.enable_bubble_columns")
@@ -1838,12 +1838,12 @@ public class Settings {
 
     public static class Villagers {
 
-        @Config.Comment("The 1.14 trading screen: every trade in a scrollable list, the villager's level and experience bar, and old prices struck through. Clicking a trade moves its payment from your inventory into the slots, and the Repeat Trade key (R by default) does it again. Items left in the payment slots go back into your inventory when you close it. Default: true")
+        @Config.Comment("The 1.14 trading screen, with every trade in a list and the villager's level. Clicking a trade fills in its payment, and the Repeat Trade key (R) does it again. Default: true")
         @Config.Name("New Trading Screen")
         @Config.LangKey("settings.sisyphus:villagers.enable_trading_screen")
         public boolean enableTradingScreen = true;
 
-        @Config.Comment("Villagers as in 1.14 and later: they take their job from a job site block, gain experience and five levels by trading, offer the current vanilla trades, restock at their job site up to twice a day, raise prices on trades in demand, and keep it all when turned into zombie villagers. Existing villagers keep their trades, but need a job site block to restock. Requires a game restart. Default: true")
+        @Config.Comment("Villagers take jobs from job site blocks, level up by trading and restock at their job site, as in 1.14. Existing villagers keep their trades but need a job site block to restock. Requires a game restart. Default: true")
         @Config.Name("Villager Levels and Jobs")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:villagers.enable_levels")
@@ -1863,7 +1863,7 @@ public class Settings {
 
     public static class Minecarts {
 
-        @Config.Comment("Minecarts move as in the 1.21 Minecart Improvements experiment: smooth on track, turning through curves, keeping speed off ramps and tilting in the air, settling between slopes, and no stacking. Off by default, as in vanilla, since it changes how existing tracks behave. Vanilla minecarts only. Requires a game restart. Default: false")
+        @Config.Comment("Minecarts move as in the 1.21 Minecart Improvements experiment, smoother through curves and over slopes. Off by default, since it changes how existing tracks behave. Vanilla minecarts only. Requires a game restart. Default: false")
         @Config.Name("Improved Movement")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:minecarts.enable_improved_movement")
@@ -1925,19 +1925,19 @@ public class Settings {
 
     public static class Compatibility {
 
-        @Config.Comment("With Unseen's Nether Backport installed, turns off the Nether Update content it also adds: netherite, blackstone, basalt, nether gold ore, chains, crying obsidian, soul soil, shroomlight, soul fire with its torch, lantern and campfire, the respawn anchor, lodestone, crimson and warped plants and wood, Soul Speed, Pigstep, piglins, hoglins and striders. The target block, snout pattern, nether brick variants and smaller tweaks (hoes, wither, dispensers, endermen, Mending) stay. Your config values aren't changed. Set to false to keep both and accept duplicates. Requires a game restart. Default: true")
+        @Config.Comment("With Unseen's Nether Backport installed, turns off the Nether Update content it also adds. Set to false to keep both. Requires a game restart. Default: true")
         @Config.Name("Yield to Unseen's Nether Backport")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_unseens_nether_backport")
         public boolean yieldToUnseensNetherBackport = true;
 
-        @Config.Comment("With Depths Update installed, turns off the 1.17 cave content it also adds, avoiding duplicates and two deepslate layers: deepslate (blocks, recipes, generation and modded deepslate ores), moss, amethyst (with calcite, smooth basalt, tinted glass and geodes), lush cave plants and glow lichen, cave vines, dripleaf and lush caves. Candles and anything outside the 1.17 caves stay. Your config values aren't changed. If you turn any of these off in Depths Update, turn this off too, or neither mod will have it. Set to false to keep both and accept duplicates. Requires a game restart. Default: true")
+        @Config.Comment("With Depths Update installed, turns off the 1.17 cave content it also adds, so there aren't two deepslate layers. If you turn any of that off in Depths Update, turn this off too. Set to false to keep both. Requires a game restart. Default: true")
         @Config.Name("Yield to Depths Update")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_depths_update")
         public boolean yieldToDepthsUpdate = true;
 
-        @Config.Comment("With Deeper Depths installed, leaves the deepslate blocks to it: deepslate, cobbled, polished and chiseled deepslate, bricks and tiles with their cracked versions, stairs, slabs, walls and reinforced deepslate, with their recipes. This mod's deepslate layer and ores stay, made of Deeper Depths' deepslate, since it has no ores or layer of its own. Set to false to keep both and accept duplicates. Requires a game restart. Default: true")
+        @Config.Comment("With Deeper Depths installed, leaves the deepslate blocks to it. This mod's deepslate layer and ores stay, made of its deepslate. Set to false to keep both. Requires a game restart. Default: true")
         @Config.Name("Yield to Deeper Depths")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_deeper_depths")
@@ -1949,7 +1949,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:compatibility.yield_to_quark")
         public boolean yieldToQuark = true;
 
-        @Config.Comment("Opens Future MC worlds with this mod in its place. Remove Future MC, and its blocks, items, tile entities (with contents) and mobs become this mod's as each chunk first loads. Content this mod lacks (bees, honey, trident, scute, nautilus shell, globe pattern) is left as missing content, as with any removed mod; blue ice becomes packed ice, the new wooden trapdoors become oak, and fish buckets become water buckets. Does nothing while Future MC is installed. Back up the world first. Requires a game restart. Default: true")
+        @Config.Comment("Converts Future MC worlds: remove Future MC and its content becomes this mod's as chunks load. Content this mod lacks, such as bees and tridents, is lost. Back up the world first. Requires a game restart. Default: true")
         @Config.Name("Convert Future MC Worlds")
         @Config.RequiresMcRestart
         @Config.LangKey("settings.sisyphus:compatibility.convert_future_mc_worlds")
@@ -1971,7 +1971,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:compatibility.oceanic_expanse_integration")
         public boolean oceanicExpanseIntegration = true;
 
-        @Config.Comment("When Expanded World Height makes the Overworld tall enough, raises new worlds by Terrain Shift blocks. Land, sea, ocean monuments and woodland mansions move up, ores follow the bands under World Generation, and the space below is stone and deepslate down to bedrock, like the 1.18+ deep layer. Existing worlds keep their shape. Default: true")
+        @Config.Comment("When Expanded World Height makes the Overworld tall enough, raises new worlds by Terrain Shift blocks and fills the space below with stone and deepslate, like 1.18+. Existing worlds keep their shape. Default: true")
         @Config.Name("Expanded World Height Integration")
         @Config.LangKey("settings.sisyphus:compatibility.expanded_world_height_integration")
         public boolean expandedWorldHeightIntegration = true;
@@ -1990,7 +1990,7 @@ public class Settings {
         @Config.LangKey("settings.sisyphus:ores.enabled")
         public boolean enabled = true;
 
-        @Config.Comment("Ore bands for raised worlds, one per line: block, vein size, uniform or trapezoid, min height, max height, tries per chunk, air discard chance, and optional biome types. Blocks take optional metadata (minecraft:stone:1). Heights count from the old world bottom (Terrain Shift blocks above bedrock), so they can be negative and match 1.18+ heights at a shift of 64. Trapezoid peaks halfway and thins toward both ends; heights outside the world generate nothing. Tries are a number, a range (0-1) or a fraction (1/9 is one try per nine chunks). Air discard chance is how often a vein block touching air is skipped. Biome types are Forge biome dictionary types joined with | (MOUNTAIN, MESA). Veins replace stone, granite, diorite and andesite, and become deepslate ores below the deepslate level. Defaults are the Minecraft 26.3 ores minus copper and tuff.")
+        @Config.Comment("One ore band per line: block (with optional metadata), vein size, uniform or trapezoid, min height, max height, tries per chunk, air discard chance, and optional biome types joined with | (MOUNTAIN|MESA). Heights count from the old world bottom, so they match 1.18+ heights at a Terrain Shift of 64. Tries can be a number, a range (0-1) or a fraction (1/9). Defaults are the 26.3 ores minus copper and tuff.")
         @Config.Name("Bands")
         @Config.LangKey("settings.sisyphus:ores.bands")
         public String[] bands = {
@@ -2025,7 +2025,7 @@ public class Settings {
 
     public static class Caves {
 
-        @Config.Comment("In worlds raised with Expanded World Height, generates 1.18+ caves from bedrock up instead of the 1.12 caves and ravines: cheese caves with pillars, spaghetti tunnels, noodle caves, surface entrances, aquifers, and the 1.18+ tunnels and canyons. Unraised worlds keep 1.12 caves. Lush and ice zone big caves are carved either way. Default: true")
+        @Config.Comment("In worlds raised with Expanded World Height, generates 1.18+ caves from bedrock up instead of the 1.12 caves and ravines. Unraised worlds keep 1.12 caves. Default: true")
         @Config.Name("Enabled")
         @Config.LangKey("settings.sisyphus:caves.enabled")
         public boolean enabled = true;
