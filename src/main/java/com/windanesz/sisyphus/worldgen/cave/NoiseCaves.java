@@ -6,14 +6,17 @@ import com.windanesz.sisyphus.worldgen.OctaveNoise;
 import com.windanesz.sisyphus.worldgen.TerrainShiftManager;
 import com.windanesz.sisyphus.worldgen.TerrainSurface;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.MapGenBase;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
+import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -124,6 +127,7 @@ public final class NoiseCaves {
         Pass pass = new Pass(noises, primer, chunkX, chunkZ, shift, height, biomes, aquifer);
         pass.run();
         pass.applyMask(CaveCarvers.mask(world.getSeed(), chunkX, chunkZ, -shift, height, settings.tunnelChance, settings.deepTunnelChance, settings.canyonChance));
+        mixFluids(primer, height);
         passNanos += System.nanoTime() - start;
         passes++;
     }
@@ -138,6 +142,67 @@ public final class NoiseCaves {
             current = null;
             passNanos = 0L;
             passes = 0;
+        }
+    }
+
+    // Fluids in a primer never get a block update, so the lava the aquifers leave against water is mixed here as an update would
+    static void mixFluids(ChunkPrimer primer, int height) {
+        for (int lx = 0; lx < 16; lx++) {
+            for (int lz = 0; lz < 16; lz++) {
+                for (int wy = 0; wy < height; wy++) {
+                    IBlockState state = primer.getBlockState(lx, wy, lz);
+                    if (!lava(state)) {
+                        continue;
+                    }
+                    if (water(primer, lx, wy + 1, lz, height) || water(primer, lx - 1, wy, lz, height) || water(primer, lx + 1, wy, lz, height)
+                            || water(primer, lx, wy, lz - 1, height) || water(primer, lx, wy, lz + 1, height)) {
+                        primer.setBlockState(lx, wy, lz, mixed(state));
+                    } else if (water(primer, lx, wy - 1, lz, height)) {
+                        primer.setBlockState(lx, wy - 1, lz, Blocks.STONE.getDefaultState());
+                    }
+                }
+            }
+        }
+    }
+
+    private static boolean water(ChunkPrimer primer, int lx, int wy, int lz, int height) {
+        return lx >= 0 && lx < 16 && lz >= 0 && lz < 16 && wy >= 0 && wy < height && primer.getBlockState(lx, wy, lz).getMaterial() == Material.WATER;
+    }
+
+    private static boolean lava(IBlockState state) {
+        return state.getBlock() == Blocks.LAVA || state.getBlock() == Blocks.FLOWING_LAVA;
+    }
+
+    // BlockLiquid.checkForMixing
+    private static IBlockState mixed(IBlockState lava) {
+        return (lava.getValue(BlockLiquid.LEVEL) == 0 ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).getDefaultState();
+    }
+
+    // The primer can't see the next chunk, so lava against its water is mixed once the four chunks of the population are there
+    @SubscribeEvent
+    public static void onPopulate(PopulateChunkEvent.Pre event) {
+        World world = event.getWorld();
+        if (!active(world)) {
+            return;
+        }
+        int seamX = event.getChunkX() * 16 + 16;
+        int seamZ = event.getChunkZ() * 16 + 16;
+        int height = world.getHeight();
+        for (int i = 0; i < 16; i++) {
+            for (int y = 0; y < height; y++) {
+                mixAcross(world, new BlockPos(seamX - 1, y, seamZ - 8 + i), new BlockPos(seamX, y, seamZ - 8 + i));
+                mixAcross(world, new BlockPos(seamX - 8 + i, y, seamZ - 1), new BlockPos(seamX - 8 + i, y, seamZ));
+            }
+        }
+    }
+
+    private static void mixAcross(World world, BlockPos a, BlockPos b) {
+        IBlockState stateA = world.getBlockState(a);
+        IBlockState stateB = world.getBlockState(b);
+        if (lava(stateA) && stateB.getMaterial() == Material.WATER) {
+            world.setBlockState(a, mixed(stateA), 2);
+        } else if (stateA.getMaterial() == Material.WATER && lava(stateB)) {
+            world.setBlockState(b, mixed(stateB), 2);
         }
     }
 
